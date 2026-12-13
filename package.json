@@ -16,9 +16,12 @@
     "lint": "pnpm --filter www lint",
     "build": "pnpm registry:build && pnpm --filter www build",
     "smoke": "bash scripts/smoke.sh",
-    "check": "pnpm registry:validate && pnpm typecheck && pnpm lint && pnpm build && pnpm smoke"
+    "check": "pnpm registry:validate && pnpm typecheck && pnpm lint && pnpm build && pnpm test:ui && pnpm smoke",
+    "test:ui": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "culori": "4.0.2",
     "shadcn": "4.24.1"
   }

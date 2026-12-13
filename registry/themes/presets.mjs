@@ -250,7 +250,7 @@ export const presets = [
       "muted-foreground": "oklch(0.5 0.01 265)",
       accent: "oklch(0.95 0.005 265)",
       "accent-foreground": "oklch(0.2 0.004 265)",
-      destructive: "oklch(0.56 0.21 25)",
+      destructive: "oklch(0.54 0.21 25)",
       border: "oklch(0.9 0.005 265)",
       input: "oklch(0.86 0.006 265)",
       ring: "oklch(0.6 0.17 255)",

@@ -16,11 +16,14 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 
 ## Commands
 
-- `pnpm check` is the gate: registry validation, typecheck, lint, build and the
+- `pnpm check` is the gate: registry validation, typecheck, lint, build, browser checks and the
   fresh-install smoke test. Run it before you say a task is done.
 - `pnpm dev` builds the registry and starts the site.
 - `pnpm themes:build` after editing presets; `pnpm themes:report` prints every contrast ratio.
 - `/specimen` on the site shows every preset in light and dark.
+- `pnpm test:ui` runs Playwright and axe against the latest production build.
+  Install Chromium once with `pnpm exec playwright install chromium --only-shell`.
+  Review screenshots with `pnpm exec playwright show-report`.
 - `pnpm registry:sync` after adding or removing a block folder (`include` takes no globs).
 - `SMOKE_KEEP=1 pnpm smoke` keeps the fresh test app so you can inspect it.
 
