@@ -1,0 +1,49 @@
+# Fitwright
+
+A shadcn-compatible block library. Blocks are source files users install with
+the standard `shadcn` CLI; there is no runtime package, CLI or installer of our own.
+
+## Layout
+
+- `registry/` is the source of truth. One folder per item under `registry/blocks/<name>/`,
+  each with its own `registry.json` chunk listing that item.
+- `apps/www/` is the Next.js site. It renders blocks straight from `registry/` and
+  serves the built JSON at `/r/<name>.json`.
+- `scripts/` holds the registry sync and the fresh-install smoke test.
+
+## Commands
+
+- `pnpm check` is the gate: registry validation, typecheck, lint, build and the
+  fresh-install smoke test. Run it before you say a task is done.
+- `pnpm dev` builds the registry and starts the site.
+- `pnpm registry:sync` after adding or removing a block folder (`include` takes no globs).
+- `SMOKE_KEEP=1 pnpm smoke` keeps the fresh test app so you can inspect it.
+
+## Registry conventions
+
+- File `path`s in a chunk are relative to that chunk's folder.
+- Primitives come from shadcn through `registryDependencies` (`"button"`). Write our own
+  only when shadcn has none.
+- A block that uses another Fitwright item imports it as
+  `@/registry/blocks/<name>/<file>` and lists `"@fitwright/<name>"` in
+  `registryDependencies`. The CLI rewrites the import on install.
+- Base UI is the only primitive library (`@base-ui/react`).
+
+## Block rules
+
+1. Tokens only: no raw colours, radii or shadows inside a block.
+2. Content as props: text, links and images arrive typed, with realistic defaults.
+3. Composable: blocks share one section shell, so any two stack cleanly.
+4. Quiet by default: motion explains a change and respects `prefers-reduced-motion`.
+5. Copy-paste safe: no hidden providers, global CSS tricks or private helpers.
+
+## Originality
+
+Never reproduce another library's or product's markup, copy or artwork (including
+shadcnblocks, ReUI, Tailark, shadcn/studio and Vercel). Borrow principles only.
+
+## Next.js
+
+The Next.js version here is newer than most training data. Read
+`apps/www/AGENTS.md` and the guides in `apps/www/node_modules/next/dist/docs/`
+before writing Next.js code.

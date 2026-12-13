@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - registry
+
+# One version of React across the site and the registry source, so the
+# registry typechecks against exactly what the site renders.
+catalog:
+  react: 19.3.1
+  react-dom: 19.3.1
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0

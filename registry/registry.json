@@ -1,0 +1,9 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fitwright",
+  "homepage": "https://fitwright.dev",
+  "include": [
+    "blocks/smoke-block/registry.json",
+    "blocks/smoke-shell/registry.json"
+  ]
+}

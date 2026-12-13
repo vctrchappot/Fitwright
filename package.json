@@ -1,0 +1,22 @@
+{
+  "name": "fitwright",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm registry:build && pnpm --filter www dev",
+    "registry:sync": "node scripts/sync-registry.mjs",
+    "registry:build": "node scripts/sync-registry.mjs --check && shadcn build registry/registry.json --output apps/www/public/r",
+    "registry:validate": "node scripts/sync-registry.mjs --check && shadcn registry validate registry/registry.json",
+    "typecheck": "pnpm --filter www typecheck",
+    "lint": "pnpm --filter www lint",
+    "build": "pnpm registry:build && pnpm --filter www build",
+    "smoke": "bash scripts/smoke.sh",
+    "check": "pnpm registry:validate && pnpm typecheck && pnpm lint && pnpm build && pnpm smoke"
+  },
+  "devDependencies": {
+    "shadcn": "4.24.1"
+  }
+}
