@@ -26,7 +26,7 @@ ${presets.map((p) => `- pnpm dlx shadcn add @fitwright/preset-${p.name} — ${p.
 ${catalog.map((i) => `- [${i.name}](${origin}${i.path}) — ${i.description} [Registry item](${origin}${i.source})\n  ${i.command}`).join("\n")}
 
 ## Composition
-Use saas-landing for a software product or service-landing for a studio. Replace the example contact address and figures. Place the navbar before main and the footer after it. Use one hero with an h1. Match the navigation and action hrefs to section IDs on the page.
+Use saas-landing for a software product, service-landing for a studio or pricing-page for a usage-based plan finder. Replace the example contact address and figures. Place the navbar before main and the footer after it. Use one hero with an h1. Match the navigation and action hrefs to section IDs on the page.
 `,
     { headers: { "Content-Type": "text/plain; charset=utf-8" } }
   )

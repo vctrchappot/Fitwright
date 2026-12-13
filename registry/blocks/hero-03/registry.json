@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-03",
+      "type": "registry:block",
+      "title": "Compact pricing hero",
+      "description": "Introduce a pricing model with a short headline and a pair of fine-line illustrations.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "hero-03.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-03/hero-03.tsx"
+        }
+      ]
+    }
+  ]
+}

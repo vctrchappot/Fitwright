@@ -6,7 +6,7 @@ test.use({ permissions: ["clipboard-read", "clipboard-write"] })
 test("browse and preview", async ({ page }, info) => {
   await page.goto("/")
   const cards = page.getByRole("article")
-  await expect(cards).toHaveCount(13)
+  await expect(cards).toHaveCount(17)
   for (const frame of await page.locator("iframe").all()) {
     await frame.scrollIntoViewIfNeeded()
     await expect(frame.contentFrame().locator("[data-preset]")).toBeVisible()
@@ -24,7 +24,7 @@ test("browse and preview", async ({ page }, info) => {
   await expect(cards).toHaveCount(3)
   await page.getByRole("searchbox").fill("missing")
   await page.getByText("Clear filters").click()
-  await expect(cards).toHaveCount(13)
+  await expect(cards).toHaveCount(17)
   await page.getByRole("link", { name: "Pricing comparison" }).click()
   await expect(page).toHaveURL(/blocks\/pricing-01$/)
   const preview = page.frameLocator("iframe")
@@ -65,7 +65,7 @@ test("registry discovery and documentation", async ({
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain(baseURL + "/r/{name}.json")
-  for (const name of ["saas-landing", "service-landing"]) {
+  for (const name of ["saas-landing", "service-landing", "pricing-page"]) {
     await page
       .getByRole("navigation")
       .getByRole("link", { name: "Templates", exact: true })

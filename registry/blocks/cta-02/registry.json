@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "cta-02",
+      "type": "registry:block",
+      "title": "Sales contact banner",
+      "description": "Offer a direct sales enquiry for customers with custom requirements.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "cta-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/cta-02/cta-02.tsx"
+        }
+      ]
+    }
+  ]
+}

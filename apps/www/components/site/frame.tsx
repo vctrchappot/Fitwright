@@ -46,7 +46,9 @@ export function Frame({
     }
   }, [])
   const h =
-    thumbnail && name.endsWith("-landing") ? Math.min(height, 900) : height
+    thumbnail && (name.endsWith("-landing") || name === "pricing-page")
+      ? Math.min(height, 900)
+      : height
   return (
     <div
       ref={host}

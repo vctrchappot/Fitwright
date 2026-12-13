@@ -56,8 +56,10 @@ export default function Docs() {
             The <Link href={template.path}>SaaS landing page</Link> includes all
             ten Relayline blocks. For a studio, try the{" "}
             <Link href="/blocks/service-landing">service landing page</Link> and
-            replace the sample email and metrics. To install just one section,
-            use the command on its <Link href="/">block page</Link> instead.
+            replace the sample email and metrics. For usage-based plans, try the{" "}
+            <Link href="/blocks/pricing-page">pricing page</Link>. To install
+            just one section, use the command on its{" "}
+            <Link href="/">block page</Link> instead.
           </p>
           <Snippet value={template.command} label="Copy template command" />
           <p>

@@ -1,5 +1,10 @@
 import { notFound } from "next/navigation"
 
+import { Hero03 } from "@/registry/blocks/hero-03/hero-03"
+import { Pricing02 } from "@/registry/blocks/pricing-02/pricing-02"
+import { Testimonials02 } from "@/registry/blocks/testimonials-02/testimonials-02"
+import { Cta02 } from "@/registry/blocks/cta-02/cta-02"
+import { PricingPage } from "@/registry/blocks/pricing-page/pricing-page"
 import { Hero02 } from "@/registry/blocks/hero-02/hero-02"
 import { Bento01 } from "@/registry/blocks/bento-01/bento-01"
 import { Stats01 } from "@/registry/blocks/stats-01/stats-01"
@@ -28,6 +33,20 @@ const examples = new Map([
         label: "Explore our services",
         href: "/preview/service-landing#services",
       }}
+    />,
+  ],
+  ["hero-03", <Hero03 key="hero-03" />],
+  [
+    "pricing-02",
+    <Pricing02 key="pricing-02" enquiryEmail="sales@example.com" />,
+  ],
+  ["testimonials-02", <Testimonials02 key="testimonials-02" />],
+  ["cta-02", <Cta02 key="cta-02" />],
+  [
+    "pricing-page",
+    <PricingPage
+      key="pricing-page"
+      pricing={{ enquiryEmail: "sales@example.com" }}
     />,
   ],
   ["bento-01", <Bento01 key="services" />],

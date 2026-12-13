@@ -107,7 +107,7 @@ export function Gallery({ items }: { items: Item[] }) {
           </article>
         ))}
         {visible.length === items.length && (
-          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-8 sm:col-span-2 lg:p-12">
+          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 xl:p-8">
             <p className="font-mono text-xs tracking-label text-primary uppercase">
               Templates
             </p>

@@ -73,6 +73,12 @@ For a service business, install `@fitwright/service-landing` and render
 a service grid. Replace the example studio details and set `cta.action.href`
 to your contact address before publishing.
 
+For a dedicated pricing page, install `@fitwright/pricing-page` and render
+`PricingPage`. Set `pricing.tiers` to your usage ranges, full monthly and
+annual prices, features and signup URLs. The defaults assume a `/signup`
+route. Set `pricing.enquiryEmail` to send plan enquiries by email instead.
+Replace the sample testimonial and `contact.action.href` before publishing.
+
 To install individual sections instead, choose the items you need.
 
 ```bash
@@ -80,6 +86,7 @@ pnpm dlx shadcn add @fitwright/navbar-01 @fitwright/hero-01 @fitwright/logo-clou
 pnpm dlx shadcn add @fitwright/feature-grid-01 @fitwright/feature-split-01
 pnpm dlx shadcn add @fitwright/testimonials-01 @fitwright/pricing-01 @fitwright/faq-01
 pnpm dlx shadcn add @fitwright/cta-01 @fitwright/footer-01
+pnpm dlx shadcn add @fitwright/hero-03 @fitwright/pricing-02 @fitwright/testimonials-02 @fitwright/cta-02
 pnpm dlx shadcn add @fitwright/hero-02 @fitwright/stats-01 @fitwright/bento-01
 ```
 

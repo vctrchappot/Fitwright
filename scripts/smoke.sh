@@ -106,6 +106,17 @@ export default function Page() {
 }
 EOF
 
+step "Install the pricing page"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/pricing-page -y)
+mkdir -p "$APP/app/pricing"
+cat > "$APP/app/pricing/page.tsx" <<'EOF'
+import { PricingPage } from "@/components/fitwright/pricing-page/pricing-page"
+
+export default function Page() {
+  return <PricingPage />
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"

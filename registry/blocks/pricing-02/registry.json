@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "pricing-02",
+      "type": "registry:block",
+      "title": "Interactive plan finder",
+      "description": "Recommend a plan by usage and switch between monthly and yearly totals.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "pricing-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/pricing-02/pricing-02.tsx"
+        }
+      ]
+    }
+  ]
+}

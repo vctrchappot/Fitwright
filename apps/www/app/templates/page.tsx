@@ -42,7 +42,7 @@ export default function Templates() {
                   href={
                     template.name === "saas-landing"
                       ? "/demo"
-                      : "/preview/service-landing"
+                      : `/preview/${template.name}`
                   }
                   className="underline underline-offset-4"
                 >

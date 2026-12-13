@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "pricing-page",
+      "type": "registry:block",
+      "title": "Pricing page",
+      "description": "Help visitors choose a plan, compare billing periods and ask about custom pricing.",
+      "registryDependencies": [
+        "@fitwright/navbar-01",
+        "@fitwright/hero-03",
+        "@fitwright/pricing-02",
+        "@fitwright/testimonials-02",
+        "@fitwright/faq-01",
+        "@fitwright/cta-02",
+        "@fitwright/footer-01"
+      ],
+      "files": [
+        {
+          "path": "pricing-page.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/pricing-page/pricing-page.tsx"
+        }
+      ]
+    }
+  ]
+}

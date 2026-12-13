@@ -1,3 +1,8 @@
+import hero03 from "@/registry/blocks/hero-03/registry.json"
+import pricing02 from "@/registry/blocks/pricing-02/registry.json"
+import testimonials02 from "@/registry/blocks/testimonials-02/registry.json"
+import cta02 from "@/registry/blocks/cta-02/registry.json"
+import pricingPage from "@/registry/blocks/pricing-page/registry.json"
 import hero02 from "@/registry/blocks/hero-02/registry.json"
 import bento01 from "@/registry/blocks/bento-01/registry.json"
 import stats01 from "@/registry/blocks/stats-01/registry.json"
@@ -37,6 +42,10 @@ export const blocks = [
   entry(hero02, "Hero", "Hero02"),
   entry(bento01, "Features", "Bento01"),
   entry(stats01, "Social proof", "Stats01"),
+  entry(hero03, "Hero", "Hero03"),
+  entry(pricing02, "Conversion", "Pricing02"),
+  entry(testimonials02, "Social proof", "Testimonials02"),
+  entry(cta02, "Conversion", "Cta02"),
   entry(split, "Features", "FeatureSplit01"),
   entry(stories, "Social proof", "Testimonials01"),
   entry(action, "Conversion", "Cta01"),
@@ -48,6 +57,7 @@ export const blocks = [
 export const template = entry(landing, "Template", "SaasLanding")
 export const templates = [
   template,
+  entry(pricingPage, "Template", "PricingPage"),
   entry(serviceLanding, "Template", "ServiceLanding"),
 ]
 export const catalog = [...blocks, ...templates]
