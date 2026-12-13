@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "footer-01",
+      "type": "registry:block",
+      "title": "Compact footer",
+      "description": "Finish a single-page site with a wordmark and a short row of links.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "footer-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/footer-01/footer-01.tsx"
+        }
+      ]
+    }
+  ]
+}

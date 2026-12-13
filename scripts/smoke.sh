@@ -3,7 +3,7 @@
 #
 # Creates a brand-new Next.js app the way a user would (shadcn init, npm),
 # points it at the locally built registry, installs the default preset and the
-# hero with the standard `shadcn add`, renders it, typechecks and builds,
+# SaaS landing page with the standard `shadcn add`, renders it, typechecks and builds,
 # then switches preset twice and builds again.
 #
 #   pnpm smoke                 run it
@@ -89,25 +89,21 @@ expect "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono loaded in layout"
 expect "$LAYOUT_FILE" '"font-sans"' "html uses the sans font"
 reject "$LAYOUT_FILE" '"font-mono"' "html does not use the mono font"
 
-step "Install @fitwright/hero-01"
-(cd "$APP" && fresh "$SHADCN" add @fitwright/hero-01 -y)
-
-step "Install the marketing batch"
-(cd "$APP" && fresh "$SHADCN" add @fitwright/navbar-01 @fitwright/logo-cloud-01 @fitwright/feature-grid-01 @fitwright/feature-split-01 -y)
+step "Install @fitwright/saas-landing with all ten blocks"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/saas-landing -y)
+for block in logo-cloud-01 testimonials-01; do
+  expect "$APP/components/fitwright/$block/$block.tsx" "@/components/fitwright/customer-marks/customer-marks" "shared marks installed for $block"
+done
 
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"
 expect "$BLOCK_FILE" "@/components/fitwright/section-header/section-header" "section header import rewritten"
 cat > "$APP/app/page.tsx" <<EOF
-import { Navbar01 } from "@/components/fitwright/navbar-01/navbar-01"
-import { LogoCloud01 } from "@/components/fitwright/logo-cloud-01/logo-cloud-01"
-import { FeatureGrid01 } from "@/components/fitwright/feature-grid-01/feature-grid-01"
-import { FeatureSplit01 } from "@/components/fitwright/feature-split-01/feature-split-01"
-import { Hero01 } from "@/components/fitwright/hero-01/hero-01"
+import { SaasLanding } from "@/components/fitwright/saas-landing/saas-landing"
 
 export default function Page() {
-  return <><Navbar01 /><main><Hero01 /><LogoCloud01 /><FeatureGrid01 /><FeatureSplit01 /></main></>
+  return <SaasLanding />
 }
 EOF
 

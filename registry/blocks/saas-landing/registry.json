@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "saas-landing",
+      "type": "registry:block",
+      "title": "SaaS landing page",
+      "description": "A complete monitoring product page composed of ten independently editable marketing blocks.",
+      "registryDependencies": [
+        "@fitwright/navbar-01",
+        "@fitwright/hero-01",
+        "@fitwright/logo-cloud-01",
+        "@fitwright/feature-grid-01",
+        "@fitwright/feature-split-01",
+        "@fitwright/testimonials-01",
+        "@fitwright/pricing-01",
+        "@fitwright/faq-01",
+        "@fitwright/cta-01",
+        "@fitwright/footer-01"
+      ],
+      "files": [
+        {
+          "path": "saas-landing.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/saas-landing/saas-landing.tsx"
+        }
+      ]
+    }
+  ]
+}

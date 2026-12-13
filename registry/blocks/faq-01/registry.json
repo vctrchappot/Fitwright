@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "faq-01",
+      "type": "registry:block",
+      "title": "Frequently asked questions",
+      "description": "Answer common questions in a two-column accordion before the closing action.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "accordion"
+      ],
+      "files": [
+        {
+          "path": "faq-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/faq-01/faq-01.tsx"
+        }
+      ]
+    }
+  ]
+}

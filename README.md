@@ -21,17 +21,42 @@ See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 ## Marketing blocks
 
 Open `/` for the Relayline demo and `/specimen` for the token reference.
-The customer names, marks and measurements are fictional. The preset selector and dark mode button belong to the preview. The installed navbar shows a configurable action in their place.
+Relayline, its customers, quotes, prices and measurements are examples.
+Replace them before publishing. The four customer symbols are monochrome
+adaptations of the supplied Logoipsum SVGs 387, 394, 442 and 399. They ship
+in `customer-marks` and inherit their text colour in both modes.
 
-To try the block in a Base UI shadcn project, start this site locally and add
+To try the page in a Base UI shadcn project, start this site locally and add
 `"@fitwright": "http://localhost:3000/r/{name}.json"` to the project's
-`components.json` under `registries`. Install a preset once for the layout
-and type utilities, then add the hero.
+`components.json` under `registries`. Install a preset once, then the template.
 
 ```bash
 pnpm dlx shadcn add @fitwright/preset-default
+pnpm dlx shadcn add @fitwright/saas-landing
+```
+
+```tsx
+import { SaasLanding } from "@/components/fitwright/saas-landing/saas-landing"
+
+export default function Page() {
+  return <SaasLanding />
+}
+```
+
+The template includes ten blocks. Each accepts its own typed props, which
+you can also pass through the matching prop on `SaasLanding`. Point the
+navbar and closing action at your signup route (default `/signup`). The
+preview uses theme controls and a sample report link in their place.
+In `pricing.plans`, supply full monthly and annual prices as display strings.
+Each plan can include an `action` with a label, href and optional annualHref.
+
+To install individual sections instead, choose the items you need.
+
+```bash
 pnpm dlx shadcn add @fitwright/navbar-01 @fitwright/hero-01 @fitwright/logo-cloud-01
 pnpm dlx shadcn add @fitwright/feature-grid-01 @fitwright/feature-split-01
+pnpm dlx shadcn add @fitwright/testimonials-01 @fitwright/pricing-01 @fitwright/faq-01
+pnpm dlx shadcn add @fitwright/cta-01 @fitwright/footer-01
 ```
 
 ```tsx

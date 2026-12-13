@@ -7,7 +7,8 @@
       "title": "Logo cloud",
       "description": "Place after the hero for a quiet row of customer marks with a short caption.",
       "registryDependencies": [
-        "@fitwright/section-shell"
+        "@fitwright/section-shell",
+        "@fitwright/customer-marks"
       ],
       "files": [
         {

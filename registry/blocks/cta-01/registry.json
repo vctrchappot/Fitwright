@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "cta-01",
+      "type": "registry:block",
+      "title": "Closing action",
+      "description": "Close a marketing page with a centred action and decorative signal lines.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "cta-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/cta-01/cta-01.tsx"
+        }
+      ]
+    }
+  ]
+}

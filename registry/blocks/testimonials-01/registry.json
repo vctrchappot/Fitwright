@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "testimonials-01",
+      "type": "registry:block",
+      "title": "Customer quotes",
+      "description": "Pair two short customer stories with company marks and attributions.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/customer-marks"
+      ],
+      "files": [
+        {
+          "path": "testimonials-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/testimonials-01/testimonials-01.tsx"
+        }
+      ]
+    }
+  ]
+}

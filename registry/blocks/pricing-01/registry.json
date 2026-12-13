@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "pricing-01",
+      "type": "registry:block",
+      "title": "Pricing comparison",
+      "description": "Compare plans with monthly and annual billing, benefits and optional actions.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "pricing-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/pricing-01/pricing-01.tsx"
+        }
+      ]
+    }
+  ]
+}

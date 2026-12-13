@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 export type SectionShellProps = ComponentProps<"section"> & {
   spacing?: "section" | "compact" | "none"
-  as?: "section" | "nav"
+  as?: "section" | "nav" | "footer"
   backdrop?: ReactNode
   contentClassName?: string
 }
