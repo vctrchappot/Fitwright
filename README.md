@@ -18,14 +18,45 @@ pnpm check    # validate, typecheck, lint, build, run browser checks and test a 
 
 See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
-## Review the specimen
+## Hero 01
+
+Open `/` for the monitoring hero and `/specimen` for the token reference.
+The demo uses sample data and in-page links. The preview toolbar stays in the site.
+
+To try the block in a Base UI shadcn project, start this site locally and add
+`"@fitwright": "http://localhost:3000/r/{name}.json"` to the project's
+`components.json` under `registries`. Install a preset once for the layout
+and type utilities, then add the hero.
+
+```bash
+pnpm dlx shadcn add @fitwright/preset-default
+pnpm dlx shadcn add @fitwright/hero-01
+```
+
+```tsx
+import { Hero01 } from "@/components/fitwright/hero-01/hero-01"
+
+<Hero01
+  primary={{ label: "Start monitoring", href: "/signup" }}
+  secondary={{ label: "View demo", href: "/demo" }}
+/>
+```
+
+Point both links at routes in your app. Set either action to `null` to hide it.
+Use `readings` for three short sample labels, or pass `null` to hide them.
+The artwork is decorative. Pass `artwork={null}` to remove it entirely.
+Follow this page's single h1 with a `SectionShell` and a `SectionHeader`
+(default h2). The shell uses a 12-column grid, so use `col-span-full`
+for full-width children.
+
+## Review the hero and specimen
 
 Run `pnpm build && pnpm test:ui` to check the site without the fresh install.
 Playwright starts the production build on port 4320 and stops it after the run.
 Use `pnpm exec playwright show-report` to review the screenshots and axe results.
 
 At 390, 768 and 1440 CSS pixels, Chromium captures each preset in light and
-dark mode and scans the entire specimen page with axe. Missing panels,
+dark mode and scans both pages with axe. Missing panels,
 horizontal page overflow and automated WCAG A/AA violations fail the check.
-Review the 18 images manually for visual changes. Each run replaces the
+Review the 36 images manually for visual changes. Each run replaces the
 previous report and captures in `playwright-report/` and `test-results/`.

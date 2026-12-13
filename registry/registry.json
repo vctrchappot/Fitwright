@@ -6,7 +6,8 @@
     "themes/preset-default/registry.json",
     "themes/preset-geist/registry.json",
     "themes/preset-system/registry.json",
-    "blocks/smoke-block/registry.json",
-    "blocks/smoke-shell/registry.json"
+    "blocks/hero-01/registry.json",
+    "blocks/section-header/registry.json",
+    "blocks/section-shell/registry.json"
   ]
 }

@@ -13,16 +13,18 @@
     "registry:build": "node scripts/build-themes.mjs --check && node scripts/sync-registry.mjs --check && shadcn build registry/registry.json --output apps/www/public/r",
     "registry:validate": "node scripts/build-themes.mjs --check && node scripts/sync-registry.mjs --check && shadcn registry validate registry/registry.json",
     "typecheck": "pnpm --filter www typecheck",
-    "lint": "pnpm --filter www lint",
+    "lint": "pnpm lint:blocks && pnpm --filter www lint",
     "build": "pnpm registry:build && pnpm --filter www build",
     "smoke": "bash scripts/smoke.sh",
     "check": "pnpm registry:validate && pnpm typecheck && pnpm lint && pnpm build && pnpm test:ui && pnpm smoke",
-    "test:ui": "playwright test"
+    "test:ui": "playwright test",
+    "lint:blocks": "node scripts/lint-blocks.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
     "culori": "4.0.2",
-    "shadcn": "4.24.1"
+    "shadcn": "4.24.1",
+    "typescript": "^5.9.3"
   }
 }

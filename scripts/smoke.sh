@@ -3,7 +3,7 @@
 #
 # Creates a brand-new Next.js app the way a user would (shadcn init, npm),
 # points it at the locally built registry, installs the default preset and the
-# smoke block with the standard `shadcn add`, renders it, typechecks and builds,
+# hero with the standard `shadcn add`, renders it, typechecks and builds,
 # then switches preset twice and builds again.
 #
 #   pnpm smoke                 run it
@@ -87,20 +87,18 @@ expect "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono loaded in layout"
 expect "$LAYOUT_FILE" '"font-sans"' "html uses the sans font"
 reject "$LAYOUT_FILE" '"font-mono"' "html does not use the mono font"
 
-step "Install @fitwright/smoke-block"
-(cd "$APP" && fresh "$SHADCN" add @fitwright/smoke-block -y)
+step "Install @fitwright/hero-01"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/hero-01 -y)
 
 step "Render it"
-BLOCK_FILE="$(cd "$APP" && find . -path ./node_modules -prune -o -name 'smoke-block.tsx' -print | head -1)"
-[[ -n "$BLOCK_FILE" ]] || { echo "smoke-block.tsx was not installed"; exit 1; }
-IMPORT_PATH="@/${BLOCK_FILE#./}"
-IMPORT_PATH="${IMPORT_PATH%.tsx}"
-echo "Installed at $BLOCK_FILE"
+BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
+expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"
+expect "$BLOCK_FILE" "@/components/fitwright/section-header/section-header" "section header import rewritten"
 cat > "$APP/app/page.tsx" <<EOF
-import { SmokeBlock } from "$IMPORT_PATH"
+import { Hero01 } from "@/components/fitwright/hero-01/hero-01"
 
 export default function Page() {
-  return <SmokeBlock />
+  return <Hero01 />
 }
 EOF
 

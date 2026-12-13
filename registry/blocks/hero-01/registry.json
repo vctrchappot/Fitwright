@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-01",
+      "type": "registry:block",
+      "title": "Monitoring hero",
+      "description": "Use for a centred landing page introduction with two links and replaceable contour artwork.",
+      "registryDependencies": [
+        "button",
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "hero-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-01/hero-01.tsx"
+        }
+      ]
+    }
+  ]
+}

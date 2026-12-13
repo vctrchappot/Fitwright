@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "section-shell",
+      "type": "registry:component",
+      "title": "Section shell",
+      "description": "Use for a full-width section with a centred twelve-column grid and shared gutters.",
+      "files": [
+        {
+          "path": "section-shell.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/section-shell/section-shell.tsx"
+        }
+      ]
+    }
+  ]
+}

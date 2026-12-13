@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "section-header",
+      "type": "registry:component",
+      "title": "Section header",
+      "description": "Use for an eyebrow, heading and supporting text inside a section shell.",
+      "files": [
+        {
+          "path": "section-header.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/section-header/section-header.tsx"
+        }
+      ]
+    }
+  ]
+}
