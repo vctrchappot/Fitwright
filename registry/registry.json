@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "fitwright",
-  "homepage": "https://fitwright.dev",
+  "homepage": "https://fitwright.vercel.app",
   "include": [
     "themes/preset-default/registry.json",
     "themes/preset-geist/registry.json",

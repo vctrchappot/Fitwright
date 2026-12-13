@@ -5,6 +5,8 @@
 Blocks that fit together: a shadcn-compatible library for marketing sites and SaaS apps,
 installed as source with the standard `shadcn` CLI.
 
+[Browse blocks](https://fitwright.vercel.app/) · [Installation guide](https://fitwright.vercel.app/docs) · [Live demo](https://fitwright.vercel.app/demo)
+
 ## Develop
 
 Requires Node 22.12+ and pnpm 12.
@@ -32,9 +34,19 @@ Replace them before publishing. The four customer symbols are monochrome
 adaptations of the supplied Logoipsum SVGs 387, 394, 442 and 399. They ship
 in `customer-marks` and inherit their text colour in both modes.
 
-To try the page in a Base UI shadcn project, start this site locally and add
-`"@fitwright": "http://localhost:3000/r/{name}.json"` to the project's
-`components.json` under `registries`. Install a preset once, then the template.
+In a Base UI shadcn project, merge this entry into `components.json` under
+`registries`. Keep any existing registry entries.
+
+```json
+{
+  "registries": {
+    "@fitwright": "https://fitwright.vercel.app/r/{name}.json"
+  }
+}
+```
+
+For local development, use `http://localhost:3000/r/{name}.json` instead.
+Install a preset once, then the template.
 
 ```bash
 pnpm dlx shadcn add @fitwright/preset-default
