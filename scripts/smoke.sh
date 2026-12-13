@@ -2,8 +2,9 @@
 # Fresh-install smoke test.
 #
 # Creates a brand-new Next.js app the way a user would (shadcn init, npm),
-# points it at the locally built registry, installs the smoke block with the
-# standard `shadcn add`, renders it on the home page, then typechecks and builds.
+# points it at the locally built registry, installs the default preset and the
+# smoke block with the standard `shadcn add`, renders it, typechecks and builds,
+# then switches preset twice and builds again.
 #
 #   pnpm smoke                 run it
 #   SMOKE_KEEP=1 pnpm smoke    keep the temp app for inspection
@@ -63,6 +64,29 @@ node -e '
   fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n")
 ' "$APP/components.json" "$PORT"
 
+CSS_FILE="$APP/app/globals.css"
+LAYOUT_FILE="$APP/app/layout.tsx"
+
+# expect <file> <fixed string> <what it proves>
+expect() {
+  grep -qF -- "$2" "$1" || { echo "✖ $3: '$2' not found in ${1#$APP/}"; exit 1; }
+  echo "✔ $3"
+}
+reject() {
+  ! grep -qF -- "$2" "$1" || { echo "✖ $3: '$2' still in ${1#$APP/}"; exit 1; }
+  echo "✔ $3"
+}
+
+step "Install @fitwright/preset-default"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/preset-default -y)
+expect "$CSS_FILE" "--radius: 0.625rem" "default radius written"
+expect "$CSS_FILE" "--tracking-heading: -0.025em" "Fitwright tokens written"
+expect "$CSS_FILE" "--spacing-section: var(--spacing-section)" "tokens mapped to Tailwind"
+expect "$LAYOUT_FILE" "Inter(" "Inter loaded in layout"
+expect "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono loaded in layout"
+expect "$LAYOUT_FILE" '"font-sans"' "html uses the sans font"
+reject "$LAYOUT_FILE" '"font-mono"' "html does not use the mono font"
+
 step "Install @fitwright/smoke-block"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/smoke-block -y)
 
@@ -82,5 +106,22 @@ EOF
 
 step "Typecheck and build the fresh app"
 (cd "$APP" && fresh npx tsc --noEmit && fresh npm run -s build)
+
+step "Switch to @fitwright/preset-geist"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/preset-geist -y --overwrite)
+expect "$CSS_FILE" "--radius: 0.375rem" "Geist radius replaces default"
+reject "$CSS_FILE" "--radius: 0.625rem" "default radius removed"
+expect "$CSS_FILE" "--tracking-heading: -0.045em" "Geist heading tracking"
+expect "$LAYOUT_FILE" "Geist_Mono(" "Geist Mono loaded in layout"
+reject "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono removed from layout"
+expect "$LAYOUT_FILE" '"font-sans"' "html still uses the sans font"
+
+step "Switch to @fitwright/preset-system"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/preset-system -y --overwrite)
+expect "$CSS_FILE" "--radius: 0.5rem" "System radius replaces Geist"
+expect "$CSS_FILE" "--font-sans: system-ui" "system font stack in the sans slot"
+
+step "Build again after switching presets"
+(cd "$APP" && fresh npm run -s build)
 
 step "Smoke test passed"

@@ -3,6 +3,9 @@
   "name": "fitwright",
   "homepage": "https://fitwright.dev",
   "include": [
+    "themes/preset-default/registry.json",
+    "themes/preset-geist/registry.json",
+    "themes/preset-system/registry.json",
     "blocks/smoke-block/registry.json",
     "blocks/smoke-shell/registry.json"
   ]

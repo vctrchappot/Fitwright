@@ -7,6 +7,9 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 
 - `registry/` is the source of truth. One folder per item under `registry/blocks/<name>/`,
   each with its own `registry.json` chunk listing that item.
+- `registry/themes/presets.mjs` is the source of every design token (three presets,
+  light and dark). `pnpm themes:build` generates `registry/themes/preset-*/registry.json`,
+  `apps/www/app/presets.css` and `apps/www/lib/presets.ts`. Never edit those by hand.
 - `apps/www/` is the Next.js site. It renders blocks straight from `registry/` and
   serves the built JSON at `/r/<name>.json`.
 - `scripts/` holds the registry sync and the fresh-install smoke test.
@@ -16,6 +19,8 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - `pnpm check` is the gate: registry validation, typecheck, lint, build and the
   fresh-install smoke test. Run it before you say a task is done.
 - `pnpm dev` builds the registry and starts the site.
+- `pnpm themes:build` after editing presets; `pnpm themes:report` prints every contrast ratio.
+- `/specimen` on the site shows every preset in light and dark.
 - `pnpm registry:sync` after adding or removing a block folder (`include` takes no globs).
 - `SMOKE_KEEP=1 pnpm smoke` keeps the fresh test app so you can inspect it.
 
@@ -36,6 +41,18 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 3. Composable: blocks share one section shell, so any two stack cleanly.
 4. Quiet by default: motion explains a change and respects `prefers-reduced-motion`.
 5. Copy-paste safe: no hidden providers, global CSS tricks or private helpers.
+
+## Tokens to use in blocks
+
+- Colours: shadcn's semantic names only (`bg-background`, `text-muted-foreground`,
+  `bg-primary`, `border`, `bg-chart-1` …). `primary` is the brand accent; `accent` is a
+  hover surface.
+- Type: `font-heading tracking-heading` for headings, `font-mono` for labels and numbers
+  (add `tabular-nums` for figures).
+- Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-float` only on
+  floating layers (popovers, menus, dialogs); everything else uses a border.
+- Layout: `py-section` between sections, `px-gutter` for page edges, `max-w-page` for the
+  content width.
 
 ## Originality
 

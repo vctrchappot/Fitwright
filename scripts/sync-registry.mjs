@@ -7,7 +7,7 @@ import { join } from "node:path"
 
 const registryDir = new URL("../registry/", import.meta.url).pathname
 const rootFile = join(registryDir, "registry.json")
-const groups = ["blocks"]
+const groups = ["themes", "blocks"]
 
 const include = groups.flatMap((group) =>
   readdirSync(join(registryDir, group), { withFileTypes: true })
