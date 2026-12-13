@@ -24,11 +24,11 @@ function LatencyReport({ endpoint, timestamp, unit, regions }: Report) {
   const max = Math.max(1, ...regions.map(({ latency }) => latency))
   return (
     <figure className="rounded-xl border bg-card text-card-foreground">
-      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4 font-mono text-xs tabular-nums sm:px-7">
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4 font-mono text-xs tabular-nums sm:px-6 lg:px-8">
         <span className="wrap-anywhere">{endpoint}</span>
         <span className="text-muted-foreground">{timestamp}</span>
       </figcaption>
-      <dl className="space-y-5 p-5 sm:p-7">
+      <dl className="space-y-5 p-5 sm:p-6 lg:p-8">
         {regions.map(({ name, latency }) => (
           <div key={name} className="relative pb-4">
             <dt className="pr-24 text-sm font-medium tracking-copy">{name}</dt>
@@ -86,7 +86,7 @@ export function FeatureSplit01({
         />
         {action && (
           <a
-            className="mt-6 inline-block text-sm font-medium text-primary underline underline-offset-4 hover:text-foreground"
+            className="mt-5 inline-block text-sm font-medium text-primary underline underline-offset-4 hover:text-foreground"
             href={action.href}
           >
             {action.label}

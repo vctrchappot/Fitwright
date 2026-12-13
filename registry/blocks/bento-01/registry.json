@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "bento-01",
+      "type": "registry:block",
+      "title": "Services bento",
+      "description": "Explain a lead service and two supporting services in an asymmetric grid.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "bento-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/bento-01/bento-01.tsx"
+        }
+      ]
+    }
+  ]
+}

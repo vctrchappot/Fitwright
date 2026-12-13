@@ -6,6 +6,7 @@
     "themes/preset-default/registry.json",
     "themes/preset-geist/registry.json",
     "themes/preset-system/registry.json",
+    "blocks/bento-01/registry.json",
     "blocks/cta-01/registry.json",
     "blocks/customer-marks/registry.json",
     "blocks/faq-01/registry.json",
@@ -13,12 +14,15 @@
     "blocks/feature-split-01/registry.json",
     "blocks/footer-01/registry.json",
     "blocks/hero-01/registry.json",
+    "blocks/hero-02/registry.json",
     "blocks/logo-cloud-01/registry.json",
     "blocks/navbar-01/registry.json",
     "blocks/pricing-01/registry.json",
     "blocks/saas-landing/registry.json",
     "blocks/section-header/registry.json",
     "blocks/section-shell/registry.json",
+    "blocks/service-landing/registry.json",
+    "blocks/stats-01/registry.json",
     "blocks/testimonials-01/registry.json"
   ]
 }

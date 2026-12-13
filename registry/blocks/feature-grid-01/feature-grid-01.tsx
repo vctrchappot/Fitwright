@@ -88,15 +88,15 @@ export function FeatureGrid01({
   features = steps,
 }: FeatureGrid01Props) {
   return (
-    <SectionShell id={id} contentClassName="gap-y-12">
+    <SectionShell id={id} contentClassName="md:gap-y-10">
       <SectionHeader align="center" eyebrow={eyebrow} title={title} />
-      <ul className="col-span-full grid gap-x-6 gap-y-12 md:grid-cols-3 lg:gap-x-10">
+      <ul className="col-span-full grid gap-x-6 gap-y-8 md:grid-cols-3">
         {features.map(({ title, description, illustration }) => (
           <li key={title} className="min-w-0 wrap-anywhere">
             {illustration && (
               <div
                 aria-hidden="true"
-                className="mb-6 flex items-center justify-center rounded-xl border bg-muted/30 py-6"
+                className="mb-4 flex items-center justify-center rounded-xl border bg-muted/30 py-4 lg:py-6"
               >
                 {illustration}
               </div>

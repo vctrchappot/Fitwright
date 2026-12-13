@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { SectionHeader } from "@/registry/blocks/section-header/section-header"
 import { SectionShell } from "@/registry/blocks/section-shell/section-shell"
 
@@ -87,13 +88,13 @@ export function Pricing01({
           </Button>
         ))}
       </div>
-      <div className="col-span-full grid gap-4 md:grid-cols-3">
+      <div className="col-span-full grid gap-4 md:grid-cols-3 lg:gap-6">
         {plans.map(
           ({ name, monthly, annual: yearly, badge, features, action }) => (
             <article
               key={name}
               data-featured={!!badge}
-              className="flex min-w-0 flex-col gap-6 rounded-xl border bg-card p-6 text-card-foreground data-[featured=true]:border-primary lg:p-8"
+              className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground data-[featured=true]:border-primary sm:p-6 md:p-5 lg:gap-6 lg:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-heading text-xl font-semibold tracking-heading">
@@ -109,14 +110,14 @@ export function Pricing01({
                 className="flex flex-wrap items-baseline gap-2"
                 aria-live="polite"
               >
-                <span className="font-mono text-4xl font-medium tracking-heading tabular-nums">
+                <span className="font-mono text-3xl font-medium tracking-heading tabular-nums lg:text-4xl">
                   {annual ? yearly : monthly}
                 </span>
                 <span className="text-sm text-muted-foreground">
                   {annual ? billing.yearUnit : billing.monthUnit}
                 </span>
               </p>
-              <ul className="grow space-y-3 border-t pt-6 text-sm tracking-copy">
+              <ul className="grow space-y-3 border-t pt-5 text-sm tracking-copy lg:pt-6">
                 {features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2">
                     <svg
@@ -134,26 +135,21 @@ export function Pricing01({
                 ))}
               </ul>
               {action && (
-                <Button
-                  nativeButton={false}
-                  variant={badge ? "default" : "outline"}
-                  render={
-                    <a
-                      href={
-                        annual
-                          ? (action.annualHref ?? action.href)
-                          : action.href
-                      }
-                    />
+                <a
+                  href={
+                    annual ? (action.annualHref ?? action.href) : action.href
                   }
-                  className={
-                    badge
-                      ? "h-10 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
-                      : "h-10 motion-reduce:transition-none"
-                  }
+                  className={cn(
+                    buttonVariants({
+                      variant: badge ? "default" : "outline",
+                      className: badge
+                        ? "h-10 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
+                        : "h-10 motion-reduce:transition-none",
+                    })
+                  )}
                 >
                   {action.label}
-                </Button>
+                </a>
               )}
             </article>
           )

@@ -24,16 +24,16 @@ export function LogoCloud01({
       id={id}
       spacing="compact"
       className="border-y"
-      contentClassName="items-center gap-y-6"
+      contentClassName="items-center gap-y-5"
     >
       <p className="col-span-full text-center font-mono text-xs tracking-label text-muted-foreground uppercase lg:col-span-3 lg:text-left">
         {caption}
       </p>
-      <ul className="col-span-full grid grid-cols-2 gap-y-6 sm:flex sm:flex-wrap sm:justify-evenly sm:gap-x-5 lg:col-span-9 lg:justify-between">
+      <ul className="col-span-full grid grid-cols-2 gap-x-3 gap-y-5 sm:flex sm:flex-wrap sm:justify-evenly sm:gap-x-5 lg:col-span-9 lg:justify-between">
         {logos.map(({ name, mark }) => (
           <li
             key={name}
-            className="flex items-center justify-center gap-2 font-heading text-lg font-semibold tracking-heading text-foreground/80 sm:text-xl"
+            className="flex items-center justify-center gap-2 font-heading text-base font-semibold tracking-heading text-foreground/80 sm:text-xl"
           >
             <span aria-hidden="true">{mark}</span>
             {name}

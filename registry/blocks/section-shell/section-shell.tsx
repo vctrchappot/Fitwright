@@ -24,7 +24,7 @@ export function SectionShell({
       className={cn(
         "relative isolate px-gutter",
         spacing === "section" && "py-section",
-        spacing === "compact" && "py-10 sm:py-12",
+        spacing === "compact" && "py-8 sm:py-10",
         className
       )}
       {...props}
@@ -32,7 +32,7 @@ export function SectionShell({
       {backdrop}
       <div
         className={cn(
-          "mx-auto grid max-w-page grid-cols-12 gap-y-8",
+          "mx-auto grid max-w-page grid-cols-12 gap-x-4 gap-y-8 md:gap-x-6",
           contentClassName
         )}
       >

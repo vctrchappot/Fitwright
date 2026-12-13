@@ -1,3 +1,7 @@
+import hero02 from "@/registry/blocks/hero-02/registry.json"
+import bento01 from "@/registry/blocks/bento-01/registry.json"
+import stats01 from "@/registry/blocks/stats-01/registry.json"
+import serviceLanding from "@/registry/blocks/service-landing/registry.json"
 import hero from "@/registry/blocks/hero-01/registry.json"
 import grid from "@/registry/blocks/feature-grid-01/registry.json"
 import split from "@/registry/blocks/feature-split-01/registry.json"
@@ -30,6 +34,9 @@ export const blocks = [
   entry(hero, "Hero", "Hero01"),
   entry(grid, "Features", "FeatureGrid01"),
   entry(pricing, "Conversion", "Pricing01"),
+  entry(hero02, "Hero", "Hero02"),
+  entry(bento01, "Features", "Bento01"),
+  entry(stats01, "Social proof", "Stats01"),
   entry(split, "Features", "FeatureSplit01"),
   entry(stories, "Social proof", "Testimonials01"),
   entry(action, "Conversion", "Cta01"),
@@ -39,7 +46,11 @@ export const blocks = [
   entry(footer, "Navigation", "Footer01"),
 ]
 export const template = entry(landing, "Template", "SaasLanding")
-export const catalog = [...blocks, template]
+export const templates = [
+  template,
+  entry(serviceLanding, "Template", "ServiceLanding"),
+]
+export const catalog = [...blocks, ...templates]
 export type Item = typeof template
 export const staticNames = catalog.map(({ name }) => ({ name }))
 export const namespace = (origin: string) =>

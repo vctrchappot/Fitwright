@@ -34,8 +34,8 @@ export const fitwrightTokens = [
 /** Layout tokens every preset shares unless it overrides them. */
 const layout = {
   "tracking-label": "0.075em",
-  "spacing-section": "clamp(4rem, 2.5rem + 6vw, 7.5rem)",
-  "spacing-gutter": "clamp(1rem, 0.5rem + 2.5vw, 2rem)",
+  "spacing-section": "clamp(3rem, 2rem + 4vw, 5.5rem)",
+  "spacing-gutter": "clamp(1.25rem, 0.75rem + 2vw, 2rem)",
   "container-page": "76rem",
 }
 

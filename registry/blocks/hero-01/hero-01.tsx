@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { SectionHeader } from "@/registry/blocks/section-header/section-header"
 import { SectionShell } from "@/registry/blocks/section-shell/section-shell"
 
@@ -80,12 +81,12 @@ export function Hero01({
   return (
     <SectionShell
       id={id}
-      className={artwork ? "overflow-clip pb-56 sm:pb-72 lg:pb-80" : undefined}
+      className={artwork ? "overflow-clip pb-52 sm:pb-64 lg:pb-72" : undefined}
       backdrop={
         artwork && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 sm:h-64 lg:h-80"
+            className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 sm:h-56 lg:h-72"
           >
             {artwork}
           </div>
@@ -116,12 +117,16 @@ export function Hero01({
         description={description}
       />
       {(primary || secondary) && (
-        <div className="col-span-full flex flex-wrap justify-center gap-3">
+        <div className="col-span-full flex flex-wrap justify-center gap-3 max-[380px]:flex-col">
           {primary && (
-            <Button
-              nativeButton={false}
-              render={<a href={primary.href} />}
-              className="h-11 gap-3 px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
+            <a
+              href={primary.href}
+              className={cn(
+                buttonVariants({
+                  className:
+                    "h-11 gap-3 px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+                })
+              )}
             >
               {primary.label}
               <svg
@@ -133,17 +138,20 @@ export function Hero01({
               >
                 <path d="M4 12h16m-7-7 7 7-7 7" />
               </svg>
-            </Button>
+            </a>
           )}
           {secondary && (
-            <Button
-              nativeButton={false}
-              render={<a href={secondary.href} />}
-              variant="outline"
-              className="h-11 px-5 motion-reduce:transition-none"
+            <a
+              href={secondary.href}
+              className={cn(
+                buttonVariants({
+                  variant: "outline",
+                  className: "h-11 px-5 motion-reduce:transition-none",
+                })
+              )}
             >
               {secondary.label}
-            </Button>
+            </a>
           )}
         </div>
       )}

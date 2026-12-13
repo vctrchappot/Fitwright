@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "stats-01",
+      "type": "registry:block",
+      "title": "Studio metrics",
+      "description": "Summarise key figures in a compact strip between an introduction and detailed work.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "stats-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/stats-01/stats-01.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -49,16 +49,16 @@ export function Faq01({
   ],
 }: Faq01Props) {
   return (
-    <SectionShell id={id} className="border-t">
+    <SectionShell id={id} className="border-t" contentClassName="gap-y-4">
       <SectionHeader
-        className="lg:col-span-5"
+        className="lg:col-span-5 lg:pr-6"
         eyebrow={eyebrow}
         title={title}
       />
       <Accordion className="col-span-full min-w-0 motion-reduce:**:animate-none! lg:col-span-7">
         {items.map(({ question, answer }) => (
           <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="gap-4 py-5 text-base tracking-copy motion-reduce:transition-none">
+            <AccordionTrigger className="items-center gap-4 py-4 text-base tracking-copy motion-reduce:transition-none sm:py-5">
               {question}
             </AccordionTrigger>
             <AccordionContent className="max-w-prose pb-5 text-base leading-relaxed tracking-copy text-muted-foreground">

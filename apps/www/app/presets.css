@@ -23,8 +23,8 @@
   --tracking-heading: -0.035em;
   --tracking-copy: -0.01em;
   --tracking-label: 0.075em;
-  --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --spacing-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2rem);
   --container-page: 76rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.17 0.006 286);
@@ -106,8 +106,8 @@
   --tracking-heading: -0.04em;
   --tracking-copy: -0.008em;
   --tracking-label: 0.075em;
-  --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --spacing-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2rem);
   --container-page: 76rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -188,8 +188,8 @@
   --tracking-heading: -0.025em;
   --tracking-copy: 0em;
   --tracking-label: 0.075em;
-  --spacing-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --spacing-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 2rem);
   --container-page: 76rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.004 265);

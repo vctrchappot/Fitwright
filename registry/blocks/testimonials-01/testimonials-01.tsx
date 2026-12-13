@@ -43,7 +43,7 @@ export function Testimonials01({
         {stories.map(({ company, mark, quote, author, role }) => (
           <figure
             key={author}
-            className="flex flex-col items-start gap-6 py-8 first:pt-0 last:pb-0 md:py-0 md:odd:pr-12 md:even:pl-12 lg:odd:pr-20 lg:even:pl-20"
+            className="flex flex-col items-start gap-5 py-7 first:pt-0 last:pb-0 md:py-0 md:odd:pr-8 md:even:pl-8 lg:odd:pr-14 lg:even:pl-14"
           >
             <div className="flex items-center gap-2 font-heading text-xl font-semibold tracking-heading">
               {mark && (

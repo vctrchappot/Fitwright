@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { SectionHeader } from "@/registry/blocks/section-header/section-header"
 import { SectionShell } from "@/registry/blocks/section-shell/section-shell"
 
@@ -17,7 +18,7 @@ function Signal() {
       preserveAspectRatio="none"
       fill="none"
       stroke="currentColor"
-      className="pointer-events-none absolute inset-0 -z-10 size-full text-primary"
+      className="pointer-events-none absolute inset-y-0 -left-[10%] -z-10 h-full w-[120%] text-primary sm:left-0 sm:w-full"
     >
       {[0, 1].map((side) => (
         <g
@@ -53,16 +54,20 @@ export function Cta01({
         align="center"
         title={title}
         description={description}
-        className="mx-auto max-w-[70%]"
+        className="mx-auto max-w-[80%] sm:max-w-[68%]"
       />
-      <Button
-        nativeButton={false}
-        render={<a href={action.href} />}
-        className="col-span-full h-11 justify-self-center px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
+      <a
+        href={action.href}
+        className={cn(
+          buttonVariants({
+            className:
+              "col-span-full h-11 justify-self-center px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+          })
+        )}
       >
         {action.label}
         <span aria-hidden="true">→</span>
-      </Button>
+      </a>
     </SectionShell>
   )
 }

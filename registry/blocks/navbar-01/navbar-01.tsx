@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { SectionShell } from "@/registry/blocks/section-shell/section-shell"
 
 type Link = { label: string; href: string }
@@ -43,7 +44,7 @@ export function Navbar01({
       id={id}
       aria-label={label}
       className="border-b py-3"
-      contentClassName="items-center gap-y-3"
+      contentClassName="items-center gap-x-2 gap-y-2"
     >
       <a
         className="col-span-6 flex w-fit items-center gap-2 font-heading text-xl font-semibold tracking-heading md:col-span-3"
@@ -52,7 +53,7 @@ export function Navbar01({
         {mark && <span aria-hidden="true">{mark}</span>}
         {brand.label}
       </a>
-      <ul className="order-last col-span-full flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium tracking-copy text-muted-foreground md:order-none md:col-span-6 lg:gap-x-8">
+      <ul className="order-last col-span-full flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-medium tracking-copy text-muted-foreground md:order-none md:col-span-6 lg:gap-x-8">
         {links.map(({ label, href }) => (
           <li key={href}>
             <a
@@ -67,13 +68,17 @@ export function Navbar01({
       <div className="col-span-6 flex flex-wrap items-center justify-end gap-2 md:col-span-3">
         {tools}
         {action && (
-          <Button
-            className="h-10 px-4 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
-            nativeButton={false}
-            render={<a href={action.href} />}
+          <a
+            href={action.href}
+            className={cn(
+              buttonVariants({
+                className:
+                  "h-10 px-4 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+              })
+            )}
           >
             {action.label}
-          </Button>
+          </a>
         )}
       </div>
     </SectionShell>

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "service-landing",
+      "type": "registry:block",
+      "title": "Service landing page",
+      "description": "Introduce a design studio, present its services and answer common questions before a project enquiry.",
+      "registryDependencies": [
+        "@fitwright/navbar-01",
+        "@fitwright/hero-02",
+        "@fitwright/stats-01",
+        "@fitwright/bento-01",
+        "@fitwright/faq-01",
+        "@fitwright/cta-01",
+        "@fitwright/footer-01"
+      ],
+      "files": [
+        {
+          "path": "service-landing.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/service-landing/service-landing.tsx"
+        }
+      ]
+    }
+  ]
+}

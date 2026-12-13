@@ -68,6 +68,11 @@ preview uses theme controls and a sample report link in their place.
 In `pricing.plans`, supply full monthly and annual prices as display strings.
 Each plan can include an `action` with a label, href and optional annualHref.
 
+For a service business, install `@fitwright/service-landing` and render
+`ServiceLanding`. Its seven blocks include a split hero, a stats strip and
+a service grid. Replace the example studio details and set `cta.action.href`
+to your contact address before publishing.
+
 To install individual sections instead, choose the items you need.
 
 ```bash
@@ -75,6 +80,7 @@ pnpm dlx shadcn add @fitwright/navbar-01 @fitwright/hero-01 @fitwright/logo-clou
 pnpm dlx shadcn add @fitwright/feature-grid-01 @fitwright/feature-split-01
 pnpm dlx shadcn add @fitwright/testimonials-01 @fitwright/pricing-01 @fitwright/faq-01
 pnpm dlx shadcn add @fitwright/cta-01 @fitwright/footer-01
+pnpm dlx shadcn add @fitwright/hero-02 @fitwright/stats-01 @fitwright/bento-01
 ```
 
 ```tsx

@@ -25,7 +25,7 @@ export function SectionHeader({
     <header
       data-slot="section-header"
       className={cn(
-        "col-span-full flex min-w-0 flex-col gap-4 wrap-anywhere",
+        "col-span-full flex min-w-0 flex-col gap-3 wrap-anywhere sm:gap-4",
         align === "center" && "items-center text-center",
         className
       )}
@@ -41,7 +41,7 @@ export function SectionHeader({
           "font-heading font-semibold tracking-heading text-balance",
           Heading === "h1"
             ? "max-w-[18ch] text-[clamp(2.75rem,9vw,5.25rem)] leading-[1.06]"
-            : "max-w-2xl text-3xl leading-[1.12] sm:text-5xl"
+            : "max-w-2xl text-[clamp(1.875rem,4vw,3rem)] leading-[1.12]"
         )}
       >
         {title}

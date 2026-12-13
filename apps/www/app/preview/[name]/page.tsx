@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation"
 
+import { Hero02 } from "@/registry/blocks/hero-02/hero-02"
+import { Bento01 } from "@/registry/blocks/bento-01/bento-01"
+import { Stats01 } from "@/registry/blocks/stats-01/stats-01"
+import { ServiceLanding } from "@/registry/blocks/service-landing/service-landing"
 import { Navbar01 } from "@/registry/blocks/navbar-01/navbar-01"
 import { Hero01 } from "@/registry/blocks/hero-01/hero-01"
 import { LogoCloud01 } from "@/registry/blocks/logo-cloud-01/logo-cloud-01"
@@ -16,6 +20,19 @@ import { presets } from "@/lib/presets"
 export const metadata = { robots: { index: false } }
 
 const examples = new Map([
+  [
+    "hero-02",
+    <Hero02
+      key="studio"
+      action={{
+        label: "Explore our services",
+        href: "/preview/service-landing#services",
+      }}
+    />,
+  ],
+  ["bento-01", <Bento01 key="services" />],
+  ["stats-01", <Stats01 key="stats" />],
+  ["service-landing", <ServiceLanding key="service" />],
   [
     "navbar-01",
     <Navbar01

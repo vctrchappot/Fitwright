@@ -37,7 +37,7 @@ export function Footer01({
       id={id}
       as="footer"
       spacing="compact"
-      contentClassName="items-center gap-y-6"
+      contentClassName="items-center gap-y-4"
     >
       <a
         className="col-span-full flex w-fit items-center gap-2 font-heading text-xl font-semibold tracking-heading lg:col-span-3"
@@ -46,7 +46,7 @@ export function Footer01({
         {mark && <span aria-hidden="true">{mark}</span>}
         {brand.label}
       </a>
-      <ul className="col-span-full flex flex-wrap gap-x-6 gap-y-3 text-sm tracking-copy text-muted-foreground lg:col-span-6 lg:justify-center">
+      <ul className="col-span-full flex flex-wrap gap-x-5 gap-y-2 text-sm tracking-copy text-muted-foreground lg:col-span-6 lg:justify-center">
         {links.map(({ label, href }) => (
           <li key={href}>
             <a

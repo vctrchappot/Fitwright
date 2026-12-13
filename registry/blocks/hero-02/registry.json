@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-02",
+      "type": "registry:block",
+      "title": "Split studio hero",
+      "description": "Pair a short service pitch with an architectural drawing or your own project image.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "hero-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-02/hero-02.tsx"
+        }
+      ]
+    }
+  ]
+}

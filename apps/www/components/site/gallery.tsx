@@ -53,7 +53,7 @@ export function Gallery({ items }: { items: Item[] }) {
           )}
         </div>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((i) => (
           <article
             hidden={!visible.includes(i)}
@@ -70,17 +70,20 @@ export function Gallery({ items }: { items: Item[] }) {
                 title={i.title}
                 thumbnail
                 width={
-                  i.name === "hero-01"
+                  i.name === "hero-01" || i.name === "bento-01"
                     ? 1200
-                    : ["navbar-01", "footer-01", "logo-cloud-01"].includes(
-                          i.name
-                        )
+                    : [
+                          "navbar-01",
+                          "footer-01",
+                          "logo-cloud-01",
+                          "stats-01",
+                        ].includes(i.name)
                       ? 540
                       : 1120
                 }
               />
             </div>
-            <div className="flex items-center justify-between gap-2 py-3 pr-3 pl-5">
+            <div className="flex items-center justify-between gap-2 py-4 pr-4 pl-5">
               <div>
                 <h2 className="font-medium tracking-copy">
                   <Link
@@ -106,17 +109,17 @@ export function Gallery({ items }: { items: Item[] }) {
         {visible.length === items.length && (
           <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-8 sm:col-span-2 lg:p-12">
             <p className="font-mono text-xs tracking-label text-primary uppercase">
-              SaaS template
+              Templates
             </p>
             <h2 className="font-heading text-3xl font-semibold tracking-heading">
-              See all ten blocks together
+              See how the blocks fit together
             </h2>
             <div className="flex flex-wrap gap-5 text-sm font-medium">
               <Link
-                href="/blocks/saas-landing"
+                href="/templates"
                 className="inline-flex items-center gap-1 text-primary hover:underline"
               >
-                View template <ArrowUpRight className="size-4" />
+                View templates <ArrowUpRight className="size-4" />
               </Link>
               <Link className="underline underline-offset-4" href="/demo">
                 Open demo

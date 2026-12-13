@@ -10,7 +10,7 @@ export function Header() {
   const { resolvedTheme, setTheme } = useTheme()
   return (
     <header className="border-b">
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-6 px-gutter py-4 sm:gap-x-10">
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-3 px-gutter py-3 sm:gap-x-6 lg:gap-x-10">
         <Link
           href="/"
           className="flex items-center gap-2 font-heading text-[1.4rem] font-semibold tracking-heading"
@@ -34,8 +34,8 @@ export function Header() {
               href === path ||
               (href === "/" &&
                 path.startsWith("/blocks") &&
-                !path.endsWith("saas-landing")) ||
-              (href === "/templates" && path.endsWith("saas-landing"))
+                !path.endsWith("-landing")) ||
+              (href === "/templates" && path.endsWith("-landing"))
             return (
               <Link
                 key={href}
@@ -48,7 +48,7 @@ export function Header() {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
             aria-label="Toggle dark mode"
@@ -62,7 +62,7 @@ export function Header() {
           </button>
           <Link
             href="/docs"
-            className="flex h-9 items-center gap-2 rounded-lg bg-foreground px-4 text-sm font-medium text-background hover:underline"
+            className="flex h-9 items-center gap-2 rounded-lg bg-foreground px-3 text-sm font-medium text-background hover:underline sm:px-4"
           >
             Get started <ArrowUpRight className="size-4" />
           </Link>

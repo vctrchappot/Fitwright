@@ -38,7 +38,7 @@ export function Detail({ item }: { item: Item }) {
   const template = item.category === "Template"
   const prompt = `Add Fitwright's ${item.title} to this project. Read ${origin}/docs and ${origin}${item.source}. Check for Tailwind v4 and shadcn Base UI. Merge "@fitwright": "${origin}/r/{name}.json" into components.json registries. If no Fitwright preset is installed, review global CSS changes before adding @fitwright/preset-${preset}. Run ${item.command}. Import ${item.component} from "@/components/fitwright/${item.name}/${item.name}". Adapt the typed props, replace demo links and content, preserve semantic tokens and check mobile and dark mode.`
   return (
-    <main className="mx-auto max-w-page px-gutter py-10">
+    <main className="mx-auto max-w-page px-gutter py-7 sm:py-10">
       <Link
         href={template ? "/templates" : "/"}
         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
@@ -46,7 +46,7 @@ export function Detail({ item }: { item: Item }) {
         <ArrowLeft className="size-4" />
         {template ? "Templates" : "All blocks"}
       </Link>
-      <div className="my-6 flex flex-wrap items-center justify-between gap-5">
+      <div className="mt-5 mb-7 flex flex-wrap items-center justify-between gap-5">
         <div>
           <h1 className="font-heading text-3xl font-semibold tracking-heading sm:text-4xl">
             {item.title}
@@ -103,7 +103,7 @@ export function Detail({ item }: { item: Item }) {
         </div>
         <div
           tabIndex={0}
-          className="gallery-canvas grid max-h-[75vh] min-h-52 items-center overflow-y-auto rounded-b-xl p-2 sm:p-6"
+          className="gallery-canvas grid max-h-[75vh] min-h-52 items-center overflow-y-auto rounded-b-xl p-3 sm:p-6"
         >
           <Frame
             name={item.name}
@@ -113,7 +113,7 @@ export function Detail({ item }: { item: Item }) {
           />
         </div>
       </div>
-      <section className="my-12 grid min-w-0 gap-6 lg:grid-cols-[1fr_2fr]">
+      <section className="my-8 grid min-w-0 grid-cols-1 gap-6 sm:my-12 lg:grid-cols-[1fr_2fr]">
         <div>
           <h2 className="font-heading text-2xl font-semibold tracking-heading">
             Installation

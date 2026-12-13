@@ -95,6 +95,17 @@ for block in logo-cloud-01 testimonials-01; do
   expect "$APP/components/fitwright/$block/$block.tsx" "@/components/fitwright/customer-marks/customer-marks" "shared marks installed for $block"
 done
 
+step "Install the service page alongside the SaaS template"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/service-landing -y)
+mkdir -p "$APP/app/studio"
+cat > "$APP/app/studio/page.tsx" <<'EOF'
+import { ServiceLanding } from "@/components/fitwright/service-landing/service-landing"
+
+export default function Page() {
+  return <ServiceLanding />
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"
