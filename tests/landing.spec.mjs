@@ -6,7 +6,7 @@ import { audit, capture } from "./review.mjs"
 for (const mode of ["light", "dark"]) {
   test(`saas-landing ${mode}`, async ({ page }, testInfo) => {
     await page.emulateMedia({ colorScheme: mode })
-    await page.goto("/")
+    await page.goto("/demo")
     await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${mode}\\b`))
     const navigation = page.getByRole("navigation")
     const anchors = await page

@@ -63,3 +63,8 @@
     @apply bg-background font-sans text-foreground;
     }
 }
+.gallery-canvas {
+  background-color: color-mix(in oklab, var(--muted) 74%, var(--background));
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 0.7px, transparent 0.8px);
+  background-size: 12px 12px;
+}

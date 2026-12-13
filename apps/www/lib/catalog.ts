@@ -1,0 +1,50 @@
+import hero from "@/registry/blocks/hero-01/registry.json"
+import grid from "@/registry/blocks/feature-grid-01/registry.json"
+import split from "@/registry/blocks/feature-split-01/registry.json"
+import pricing from "@/registry/blocks/pricing-01/registry.json"
+import faq from "@/registry/blocks/faq-01/registry.json"
+import logos from "@/registry/blocks/logo-cloud-01/registry.json"
+import stories from "@/registry/blocks/testimonials-01/registry.json"
+import action from "@/registry/blocks/cta-01/registry.json"
+import navbar from "@/registry/blocks/navbar-01/registry.json"
+import footer from "@/registry/blocks/footer-01/registry.json"
+import landing from "@/registry/blocks/saas-landing/registry.json"
+
+function entry(chunk: typeof hero, category: string, component: string) {
+  const { name, title, description, registryDependencies } = chunk.items[0]
+  return {
+    name,
+    title,
+    description,
+    category,
+    component,
+    registryDependencies,
+    path: `/blocks/${name}`,
+    source: `/r/${name}.json`,
+    command: `pnpm dlx shadcn add @fitwright/${name}`,
+    usage: `import { ${component} } from "@/components/fitwright/${name}/${name}"\n\nexport default function Page() {\n  return <${component} />\n}`,
+  }
+}
+
+export const blocks = [
+  entry(hero, "Hero", "Hero01"),
+  entry(grid, "Features", "FeatureGrid01"),
+  entry(pricing, "Conversion", "Pricing01"),
+  entry(split, "Features", "FeatureSplit01"),
+  entry(stories, "Social proof", "Testimonials01"),
+  entry(action, "Conversion", "Cta01"),
+  entry(navbar, "Navigation", "Navbar01"),
+  entry(logos, "Social proof", "LogoCloud01"),
+  entry(faq, "Conversion", "Faq01"),
+  entry(footer, "Navigation", "Footer01"),
+]
+export const template = entry(landing, "Template", "SaasLanding")
+export const catalog = [...blocks, template]
+export type Item = typeof template
+export const staticNames = catalog.map(({ name }) => ({ name }))
+export const namespace = (origin: string) =>
+  JSON.stringify(
+    { registries: { "@fitwright": origin + "/r/{name}.json" } },
+    null,
+    2
+  )

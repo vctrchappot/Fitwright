@@ -1,0 +1,97 @@
+import { notFound } from "next/navigation"
+
+import { Navbar01 } from "@/registry/blocks/navbar-01/navbar-01"
+import { Hero01 } from "@/registry/blocks/hero-01/hero-01"
+import { LogoCloud01 } from "@/registry/blocks/logo-cloud-01/logo-cloud-01"
+import { FeatureGrid01 } from "@/registry/blocks/feature-grid-01/feature-grid-01"
+import { FeatureSplit01 } from "@/registry/blocks/feature-split-01/feature-split-01"
+import { Testimonials01 } from "@/registry/blocks/testimonials-01/testimonials-01"
+import { Pricing01 } from "@/registry/blocks/pricing-01/pricing-01"
+import { Faq01 } from "@/registry/blocks/faq-01/faq-01"
+import { Cta01 } from "@/registry/blocks/cta-01/cta-01"
+import { Footer01 } from "@/registry/blocks/footer-01/footer-01"
+import { SaasLanding } from "@/registry/blocks/saas-landing/saas-landing"
+import { presets } from "@/lib/presets"
+
+export const metadata = { robots: { index: false } }
+
+const examples = new Map([
+  [
+    "navbar-01",
+    <Navbar01
+      key="nav"
+      brand={{ label: "Relayline", href: "/demo" }}
+      links={[
+        { label: "How it works", href: "/demo#method" },
+        { label: "Pricing", href: "/demo#pricing" },
+        { label: "FAQ", href: "/demo#faq" },
+      ]}
+      action={{ label: "View demo", href: "/demo" }}
+    />,
+  ],
+  [
+    "hero-01",
+    <Hero01
+      key="hero"
+      primary={{ label: "View sample report", href: "/demo#report" }}
+      secondary={{ label: "See pricing", href: "/demo#pricing" }}
+    />,
+  ],
+  ["logo-cloud-01", <LogoCloud01 key="logos" />],
+  ["feature-grid-01", <FeatureGrid01 key="grid" />],
+  ["feature-split-01", <FeatureSplit01 key="split" />],
+  ["testimonials-01", <Testimonials01 key="stories" />],
+  ["pricing-01", <Pricing01 key="pricing" />],
+  ["faq-01", <Faq01 key="faq" />],
+  [
+    "cta-01",
+    <Cta01 key="cta" action={{ label: "View demo", href: "/demo" }} />,
+  ],
+  [
+    "footer-01",
+    <Footer01
+      key="footer"
+      brand={{ label: "Relayline", href: "/demo" }}
+      links={[
+        { label: "How it works", href: "/demo#method" },
+        { label: "Pricing", href: "/demo#pricing" },
+        { label: "FAQ", href: "/demo#faq" },
+      ]}
+    />,
+  ],
+  [
+    "saas-landing",
+    <SaasLanding
+      key="landing"
+      navbar={{
+        brand: { label: "Relayline", href: "#hero" },
+        action: { label: "See pricing", href: "#pricing" },
+      }}
+      footer={{ brand: { label: "Relayline", href: "#hero" } }}
+      cta={{
+        title: "See a check in action",
+        description: "Compare response times across four regions.",
+        action: { label: "View sample report", href: "#report" },
+      }}
+    />,
+  ],
+])
+
+export default async function Example({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ name: string }>
+  searchParams: Promise<{ preset?: string }>
+}) {
+  const example = examples.get((await params).name)
+  if (!example) notFound()
+  const { preset } = await searchParams
+  return (
+    <div
+      data-preset={presets.find((p) => p.name === preset)?.name ?? "default"}
+    >
+      {example}
+    </div>
+  )
+}

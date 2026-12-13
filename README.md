@@ -20,7 +20,13 @@ See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
 ## Marketing blocks
 
-Open `/` for the Relayline demo and `/specimen` for the token reference.
+Open `/` or `/blocks` to search by name or filter by category.
+Each `/blocks/<name>` page includes interactive previews, preset controls,
+installation and usage examples, and a copyable agent prompt.
+Visit `/templates` for complete pages, `/demo` for the Relayline example,
+`/specimen` for all theme combinations and `/docs` for setup and guides.
+Agents can use `/llms.txt`, `/catalog.json` and `/r/registry.json`.
+
 Relayline, its customers, quotes, prices and measurements are examples.
 Replace them before publishing. The four customer symbols are monochrome
 adaptations of the supplied Logoipsum SVGs 387, 394, 442 and 399. They ship
@@ -87,7 +93,8 @@ Playwright starts the production build on port 4320 and stops it after the run.
 Use `pnpm exec playwright show-report` to review the screenshots and axe results.
 
 At 390, 768 and 1440 CSS pixels, Chromium captures each preset in light and
-dark mode and scans both pages with axe. Missing panels,
+dark mode and scans the demo and specimen with axe. Site tests also check
+the catalogue, docs, preview controls, copied commands and registry links. Missing panels,
 horizontal page overflow and automated WCAG A/AA violations fail the check.
 Review the full pages and individual blocks manually for visual changes. Each run replaces the
 previous report and captures in `playwright-report/` and `test-results/`.

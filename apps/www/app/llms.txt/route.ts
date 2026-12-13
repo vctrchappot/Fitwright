@@ -1,0 +1,33 @@
+import { catalog } from "@/lib/catalog"
+import { presets } from "@/lib/presets"
+
+export function GET(request: Request) {
+  const url = new URL(request.url)
+  url.host = request.headers.get("host") ?? url.host
+  const { origin } = url
+  return new Response(
+    `# Fitwright
+
+> Editable React 19 marketing blocks for Tailwind CSS v4 and shadcn Base UI.
+
+## Setup
+- [Installation and usage](${origin}/docs)
+- [Machine-readable catalogue](${origin}/catalog.json)
+- [Registry](${origin}/r/registry.json)
+- Merge "@fitwright": "${origin}/r/{name}.json" into components.json under registries.
+- Install a preset once before adding blocks. Review changes to fonts and global CSS.
+- Use the existing shadcn CLI. Fitwright has no runtime package.
+- Edit typed props first. Replace sample data, testimonials and links before publishing.
+
+## Presets
+${presets.map((p) => `- pnpm dlx shadcn add @fitwright/preset-${p.name} — ${p.description}`).join("\n")}
+
+## Blocks and templates
+${catalog.map((i) => `- [${i.name}](${origin}${i.path}) — ${i.description} [Registry item](${origin}${i.source})\n  ${i.command}`).join("\n")}
+
+## Composition
+Use saas-landing for the full page or select individual sections. Place the navbar before main and the footer after it. Use one hero with an h1. Match the navigation and action hrefs to section IDs on the page.
+`,
+    { headers: { "Content-Type": "text/plain; charset=utf-8" } }
+  )
+}
