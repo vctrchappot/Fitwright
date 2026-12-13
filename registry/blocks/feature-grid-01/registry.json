@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-grid-01",
+      "type": "registry:block",
+      "title": "Illustrated feature grid",
+      "description": "Explain a process in parallel columns with replaceable line illustrations.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "feature-grid-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-grid-01/feature-grid-01.tsx"
+        }
+      ]
+    }
+  ]
+}

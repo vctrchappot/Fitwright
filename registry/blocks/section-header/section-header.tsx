@@ -25,13 +25,13 @@ export function SectionHeader({
     <header
       data-slot="section-header"
       className={cn(
-        "col-span-full flex min-w-0 flex-col gap-5 wrap-anywhere",
+        "col-span-full flex min-w-0 flex-col gap-4 wrap-anywhere",
         align === "center" && "items-center text-center",
         className
       )}
     >
       {eyebrow && (
-        <div className="flex items-center gap-2 font-mono text-xs tracking-widest text-primary uppercase">
+        <div className="flex items-center gap-2 font-mono text-xs tracking-label text-primary uppercase">
           {eyebrow}
         </div>
       )}
@@ -40,14 +40,19 @@ export function SectionHeader({
         className={cn(
           "font-heading font-semibold tracking-heading text-balance",
           Heading === "h1"
-            ? "max-w-[18ch] text-5xl leading-[1.04] sm:text-7xl lg:text-[5.5rem]"
-            : "max-w-2xl text-3xl sm:text-5xl"
+            ? "max-w-[18ch] text-[clamp(2.75rem,9vw,5.25rem)] leading-[1.06]"
+            : "max-w-2xl text-3xl leading-[1.12] sm:text-5xl"
         )}
       >
         {title}
       </Heading>
       {description && (
-        <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+        <p
+          className={cn(
+            "max-w-[51ch] text-base leading-relaxed tracking-copy text-muted-foreground sm:text-lg",
+            align === "center" ? "text-balance" : "text-pretty"
+          )}
+        >
           {description}
         </p>
       )}

@@ -3,11 +3,15 @@ import type { ComponentProps, ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 export type SectionShellProps = ComponentProps<"section"> & {
+  spacing?: "section" | "compact" | "none"
+  as?: "section" | "nav"
   backdrop?: ReactNode
   contentClassName?: string
 }
 
 export function SectionShell({
+  spacing = "section",
+  as: Tag = "section",
   backdrop,
   children,
   className,
@@ -15,9 +19,14 @@ export function SectionShell({
   ...props
 }: SectionShellProps) {
   return (
-    <section
+    <Tag
       data-slot="section-shell"
-      className={cn("relative isolate px-gutter py-section", className)}
+      className={cn(
+        "relative isolate px-gutter",
+        spacing === "section" && "py-section",
+        spacing === "compact" && "py-10 sm:py-12",
+        className
+      )}
       {...props}
     >
       {backdrop}
@@ -29,6 +38,6 @@ export function SectionShell({
       >
         {children}
       </div>
-    </section>
+    </Tag>
   )
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-split-01",
+      "type": "registry:block",
+      "title": "Split feature with report",
+      "description": "Pair a product benefit with a regional latency report or your own media.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "feature-split-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-split-01/feature-split-01.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ const radii = [
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[0.6875rem] tracking-wider text-muted-foreground uppercase">
+    <p className="font-mono text-[0.6875rem] tracking-label text-muted-foreground uppercase">
       {children}
     </p>
   )
@@ -94,7 +94,7 @@ export function SpecimenPanel({
             <h3 className="font-heading text-lg font-medium tracking-heading">
               One design language, thirty blocks
             </h3>
-            <p className="max-w-prose text-base leading-relaxed text-pretty">
+            <p className="max-w-prose text-base leading-relaxed tracking-copy text-pretty">
               Install the source into your own repo, restyle everything from one
               token file, and pass content in through typed props.
             </p>

@@ -21,7 +21,7 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - `pnpm dev` builds the registry and starts the site.
 - `pnpm themes:build` after editing presets; `pnpm themes:report` prints every contrast ratio.
 - `pnpm lint:blocks` checks block source for hardcoded colours, radii and shadows.
-- `/` previews hero-01. `/specimen` on the site shows every preset in light and dark.
+- `/` previews the marketing blocks together. `/specimen` on the site shows every preset in light and dark.
 - `pnpm test:ui` runs Playwright and axe against the latest production build.
   Install Chromium once with `pnpm exec playwright install chromium --only-shell`.
   Review screenshots with `pnpm exec playwright show-report`.
@@ -51,7 +51,8 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - Colours: shadcn's semantic names only (`bg-background`, `text-muted-foreground`,
   `bg-primary`, `border`, `bg-chart-1` …). `primary` is the brand accent; `accent` is a
   hover surface.
-- Type: `font-heading tracking-heading` for headings, `font-mono` for labels and numbers
+- Type: `font-heading tracking-heading` for headings, `tracking-copy` for body text,
+  `font-mono tracking-label` for uppercase labels and `font-mono` for numbers
   (add `tabular-nums` for figures).
 - Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-float` only on
   floating layers (popovers, menus, dialogs); everything else uses a border.

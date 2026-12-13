@@ -1,10 +1,11 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Moon, Sun, Layers } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
+import { Navbar01 } from "@/registry/blocks/navbar-01/navbar-01"
 import { presets } from "@/lib/presets"
 
 export function Preview({ children }: { children: ReactNode }) {
@@ -13,15 +14,10 @@ export function Preview({ children }: { children: ReactNode }) {
 
   return (
     <div data-preset={preset}>
-      <header className="border-b px-gutter">
-        <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-heading text-lg font-semibold tracking-heading">
-            <Layers className="size-5 text-primary" aria-hidden="true" />
-            Fitwright
-            <span className="ml-2 hidden border-l pl-4 font-mono text-xs font-normal tracking-normal text-muted-foreground sm:inline">
-              Hero 01
-            </span>
-          </div>
+      <Navbar01
+        id="navigation"
+        action={null}
+        tools={
           <div className="flex items-center gap-3">
             <select
               aria-label="Preset"
@@ -47,8 +43,8 @@ export function Preview({ children }: { children: ReactNode }) {
               <Sun className="hidden dark:block" />
             </Button>
           </div>
-        </div>
-      </header>
+        }
+      />
       {children}
     </div>
   )

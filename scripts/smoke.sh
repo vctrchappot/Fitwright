@@ -80,7 +80,9 @@ reject() {
 step "Install @fitwright/preset-default"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-default -y)
 expect "$CSS_FILE" "--radius: 0.625rem" "default radius written"
-expect "$CSS_FILE" "--tracking-heading: -0.025em" "Fitwright tokens written"
+expect "$CSS_FILE" "--tracking-heading: -0.035em" "Fitwright tokens written"
+expect "$CSS_FILE" "--tracking-copy: -0.01em" "body tracking written"
+expect "$CSS_FILE" "--tracking-label: 0.075em" "label tracking written"
 expect "$CSS_FILE" "--spacing-section: var(--spacing-section)" "tokens mapped to Tailwind"
 expect "$LAYOUT_FILE" "Inter(" "Inter loaded in layout"
 expect "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono loaded in layout"
@@ -90,15 +92,22 @@ reject "$LAYOUT_FILE" '"font-mono"' "html does not use the mono font"
 step "Install @fitwright/hero-01"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/hero-01 -y)
 
+step "Install the marketing batch"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/navbar-01 @fitwright/logo-cloud-01 @fitwright/feature-grid-01 @fitwright/feature-split-01 -y)
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"
 expect "$BLOCK_FILE" "@/components/fitwright/section-header/section-header" "section header import rewritten"
 cat > "$APP/app/page.tsx" <<EOF
+import { Navbar01 } from "@/components/fitwright/navbar-01/navbar-01"
+import { LogoCloud01 } from "@/components/fitwright/logo-cloud-01/logo-cloud-01"
+import { FeatureGrid01 } from "@/components/fitwright/feature-grid-01/feature-grid-01"
+import { FeatureSplit01 } from "@/components/fitwright/feature-split-01/feature-split-01"
 import { Hero01 } from "@/components/fitwright/hero-01/hero-01"
 
 export default function Page() {
-  return <Hero01 />
+  return <><Navbar01 /><main><Hero01 /><LogoCloud01 /><FeatureGrid01 /><FeatureSplit01 /></main></>
 }
 EOF
 
@@ -109,7 +118,7 @@ step "Switch to @fitwright/preset-geist"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-geist -y --overwrite)
 expect "$CSS_FILE" "--radius: 0.375rem" "Geist radius replaces default"
 reject "$CSS_FILE" "--radius: 0.625rem" "default radius removed"
-expect "$CSS_FILE" "--tracking-heading: -0.045em" "Geist heading tracking"
+expect "$CSS_FILE" "--tracking-heading: -0.04em" "Geist heading tracking"
 expect "$LAYOUT_FILE" "Geist_Mono(" "Geist Mono loaded in layout"
 reject "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono removed from layout"
 expect "$LAYOUT_FILE" '"font-sans"' "html still uses the sans font"

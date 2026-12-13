@@ -68,7 +68,7 @@ function Ridges({ readings }: Pick<Hero01Props, "readings">) {
 }
 
 export function Hero01({
-  id,
+  id = "hero",
   eyebrow = "Global uptime monitoring",
   title = "Catch outages before your users do.",
   description = "Check your site every 30 seconds from 24 regions. Get one clear alert when something breaks.",

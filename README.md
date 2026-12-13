@@ -18,10 +18,10 @@ pnpm check    # validate, typecheck, lint, build, run browser checks and test a 
 
 See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
-## Hero 01
+## Marketing blocks
 
-Open `/` for the monitoring hero and `/specimen` for the token reference.
-The demo uses sample data and in-page links. The preview toolbar stays in the site.
+Open `/` for the Relayline demo and `/specimen` for the token reference.
+The customer names, marks and measurements are fictional. The preset selector and dark mode button belong to the preview. The installed navbar shows a configurable action in their place.
 
 To try the block in a Base UI shadcn project, start this site locally and add
 `"@fitwright": "http://localhost:3000/r/{name}.json"` to the project's
@@ -30,7 +30,8 @@ and type utilities, then add the hero.
 
 ```bash
 pnpm dlx shadcn add @fitwright/preset-default
-pnpm dlx shadcn add @fitwright/hero-01
+pnpm dlx shadcn add @fitwright/navbar-01 @fitwright/hero-01 @fitwright/logo-cloud-01
+pnpm dlx shadcn add @fitwright/feature-grid-01 @fitwright/feature-split-01
 ```
 
 ```tsx
@@ -49,7 +50,12 @@ Follow this page's single h1 with a `SectionShell` and a `SectionHeader`
 (default h2). The shell uses a 12-column grid, so use `col-span-full`
 for full-width children.
 
-## Review the hero and specimen
+The blocks install individually. Set the navbar links to match the sections
+you use. Its defaults point to `#hero`, `#method` and `#report`. Replace the logo
+cloud through `logos`, the feature grid through `features`, and the split section
+through `report` or a custom `media` element.
+
+## Review the marketing blocks and specimen
 
 Run `pnpm build && pnpm test:ui` to check the site without the fresh install.
 Playwright starts the production build on port 4320 and stops it after the run.
@@ -58,5 +64,5 @@ Use `pnpm exec playwright show-report` to review the screenshots and axe results
 At 390, 768 and 1440 CSS pixels, Chromium captures each preset in light and
 dark mode and scans both pages with axe. Missing panels,
 horizontal page overflow and automated WCAG A/AA violations fail the check.
-Review the 36 images manually for visual changes. Each run replaces the
+Review the full pages and individual blocks manually for visual changes. Each run replaces the
 previous report and captures in `playwright-report/` and `test-results/`.

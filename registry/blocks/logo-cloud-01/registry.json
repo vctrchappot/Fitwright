@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "logo-cloud-01",
+      "type": "registry:block",
+      "title": "Logo cloud",
+      "description": "Place after the hero for a quiet row of customer marks with a short caption.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "logo-cloud-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/logo-cloud-01/logo-cloud-01.tsx"
+        }
+      ]
+    }
+  ]
+}

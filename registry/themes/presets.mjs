@@ -23,6 +23,8 @@ const monoFallback =
  */
 export const fitwrightTokens = [
   "tracking-heading",
+  "tracking-copy",
+  "tracking-label",
   "shadow-float",
   "spacing-section",
   "spacing-gutter",
@@ -31,6 +33,7 @@ export const fitwrightTokens = [
 
 /** Layout tokens every preset shares unless it overrides them. */
 const layout = {
+  "tracking-label": "0.075em",
   "spacing-section": "clamp(4rem, 2.5rem + 6vw, 7.5rem)",
   "spacing-gutter": "clamp(1rem, 0.5rem + 2.5vw, 2rem)",
   "container-page": "76rem",
@@ -54,7 +57,8 @@ export const presets = [
     },
     tokens: {
       radius: "0.625rem",
-      "tracking-heading": "-0.025em",
+      "tracking-heading": "-0.035em",
+      "tracking-copy": "-0.01em",
       ...layout,
     },
     light: {
@@ -143,7 +147,8 @@ export const presets = [
     },
     tokens: {
       radius: "0.375rem",
-      "tracking-heading": "-0.045em",
+      "tracking-heading": "-0.04em",
+      "tracking-copy": "-0.008em",
       ...layout,
     },
     light: {
@@ -232,7 +237,8 @@ export const presets = [
     },
     tokens: {
       radius: "0.5rem",
-      "tracking-heading": "-0.015em",
+      "tracking-heading": "-0.025em",
+      "tracking-copy": "0em",
       ...layout,
     },
     light: {
