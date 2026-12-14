@@ -70,7 +70,7 @@ export default function Home() {
             <div className="flex flex-col items-start gap-6">
               <Link
                 href="/blocks?category=New"
-                className="group inline-flex items-center gap-2 rounded-2xl border bg-background/80 py-1 pr-3 pl-1 text-sm tracking-copy backdrop-blur-sm hover:bg-accent"
+                className="group inline-flex items-center gap-2 rounded-2xl border bg-background/80 py-1 pr-3 pl-1 text-sm tracking-copy shadow-card backdrop-blur-sm hover:bg-accent"
               >
                 <span className="rounded-xl bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
                   New
@@ -101,7 +101,7 @@ export default function Home() {
                 </Link>
                 <Link
                   href="/docs"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-5 text-sm font-medium tracking-copy hover:bg-muted"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-5 text-sm font-medium tracking-copy shadow-card hover:bg-muted"
                 >
                   Get started
                 </Link>
@@ -131,7 +131,7 @@ export default function Home() {
             <Link
               href="/blocks/dashboard"
               aria-label="Open the monitoring dashboard template"
-              className="group relative block min-w-0 rounded-2xl border bg-muted/60 p-1.5 backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-ring"
+              className="group relative block min-w-0 rounded-2xl border bg-muted/60 p-1.5 shadow-card backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-ring"
             >
               <div
                 className="flex h-8 items-center gap-1.5 px-2.5"
@@ -188,7 +188,7 @@ export default function Home() {
                   <div
                     inert
                     aria-hidden="true"
-                    className="gallery-canvas pointer-events-none flex aspect-[1.4] items-center overflow-hidden rounded-xl border px-[5%] group-hover:border-foreground/20 motion-safe:transition-colors"
+                    className="gallery-canvas pointer-events-none flex aspect-[1.4] items-center overflow-hidden rounded-xl border px-[5%] shadow-card group-hover:border-foreground/20 motion-safe:transition-colors"
                   >
                     {cover && (
                       <Frame
@@ -247,7 +247,7 @@ export default function Home() {
                     <div
                       inert
                       aria-hidden="true"
-                      className="pointer-events-none overflow-hidden rounded-xl border bg-background p-4 group-hover:border-foreground/20 motion-safe:transition-colors"
+                      className="pointer-events-none overflow-hidden rounded-xl border bg-background p-4 shadow-card group-hover:border-foreground/20 motion-safe:transition-colors"
                     >
                       <div className="h-80 overflow-hidden rounded-md mask-b-from-70% mask-b-to-100%">
                         <Frame
@@ -280,7 +280,7 @@ export default function Home() {
           <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex flex-col gap-3">
-                <span className="grid size-10 place-items-center rounded-lg border bg-card">
+                <span className="grid size-10 place-items-center rounded-lg border bg-card shadow-card">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <h3 className="font-heading text-lg font-semibold tracking-heading">
@@ -314,7 +314,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/demo"
-                className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-5 text-sm font-medium tracking-copy hover:bg-muted"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border bg-background px-5 text-sm font-medium tracking-copy shadow-card hover:bg-muted"
               >
                 Open live demo
               </Link>

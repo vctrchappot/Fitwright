@@ -35,8 +35,12 @@ export type Hero05Props = {
 function Readout() {
   return (
     <div className="relative mx-auto w-full max-w-md pt-6 pb-16 sm:pt-16 sm:pb-20">
-      <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
-        <LatencyChart label="api.example.com · 1 h" value="91 ms" change="−8%" />
+      <div className="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card">
+        <LatencyChart
+          label="api.example.com · 1 h"
+          value="91 ms"
+          change="−8%"
+        />
         <UptimeStrip className="border-t" />
       </div>
       <AlertCard
@@ -82,16 +86,29 @@ export function Hero05({
       id={id}
       className="overflow-clip"
       contentClassName="items-center lg:gap-x-12"
-      backdrop={<Backdrop pattern="glow" focus="center" className="lg:left-1/2" />}
+      backdrop={
+        <Backdrop pattern="glow" focus="center" className="lg:left-1/2" />
+      }
     >
       <div className="col-span-full flex flex-col gap-7 lg:col-span-6">
         <Reveal>
-          <SectionHeader heading="h1" eyebrow={eyebrow} title={title} description={description} />
+          <SectionHeader
+            heading="h1"
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+          />
         </Reveal>
         {form && (
           <Reveal step={1}>
-            <form action={form.action} className="flex max-w-lg flex-col gap-2.5">
-              <label htmlFor={`${id}-${form.name}`} className="text-sm font-medium tracking-copy">
+            <form
+              action={form.action}
+              className="flex max-w-lg flex-col gap-2.5"
+            >
+              <label
+                htmlFor={`${id}-${form.name}`}
+                className="text-sm font-medium tracking-copy"
+              >
                 {form.label}
               </label>
               <div className="flex gap-2 max-sm:flex-col">
@@ -113,7 +130,9 @@ export function Hero05({
                 </Button>
               </div>
               {form.note && (
-                <p className="text-sm tracking-copy text-muted-foreground">{form.note}</p>
+                <p className="text-sm tracking-copy text-muted-foreground">
+                  {form.note}
+                </p>
               )}
             </form>
           </Reveal>
@@ -123,8 +142,12 @@ export function Hero05({
             <dl className="flex flex-wrap gap-x-8 gap-y-4 border-t pt-6">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col-reverse gap-1">
-                  <dt className="text-sm tracking-copy text-muted-foreground">{fact.label}</dt>
-                  <dd className="font-mono text-xl font-medium tabular-nums">{fact.value}</dd>
+                  <dt className="text-sm tracking-copy text-muted-foreground">
+                    {fact.label}
+                  </dt>
+                  <dd className="font-mono text-xl font-medium tabular-nums">
+                    {fact.value}
+                  </dd>
                 </div>
               ))}
             </dl>

@@ -42,10 +42,30 @@ export function StatusDot({
 export function MonitorList({
   title = "Monitors",
   monitors = [
-    { name: "Checkout API", url: "api.example.com/pay", status: "up", latency: "84 ms" },
-    { name: "Marketing site", url: "www.example.com", status: "up", latency: "112 ms" },
-    { name: "Search", url: "search.example.com", status: "slow", latency: "640 ms" },
-    { name: "Webhooks", url: "hooks.example.com", status: "down", latency: "Timeout" },
+    {
+      name: "Checkout API",
+      url: "api.example.com/pay",
+      status: "up",
+      latency: "84 ms",
+    },
+    {
+      name: "Marketing site",
+      url: "www.example.com",
+      status: "up",
+      latency: "112 ms",
+    },
+    {
+      name: "Search",
+      url: "search.example.com",
+      status: "slow",
+      latency: "640 ms",
+    },
+    {
+      name: "Webhooks",
+      url: "hooks.example.com",
+      status: "down",
+      latency: "Timeout",
+    },
   ],
   className,
 }: {
@@ -115,7 +135,10 @@ export function LatencyChart({
   label = "Response time · 24 h",
   value = "86 ms",
   change = "−12%",
-  points = [62, 70, 66, 74, 69, 81, 77, 92, 140, 118, 88, 80, 76, 71, 74, 68, 72, 66, 70, 64],
+  points = [
+    62, 70, 66, 74, 69, 81, 77, 92, 140, 118, 88, 80, 76, 71, 74, 68, 72, 66,
+    70, 64,
+  ],
   className,
 }: {
   label?: string
@@ -159,11 +182,7 @@ export function LatencyChart({
             vectorEffect="non-scaling-stroke"
           />
         ))}
-        <path
-          d={`${line} L320 96 L0 96 Z`}
-          fill="currentColor"
-          opacity=".1"
-        />
+        <path d={`${line} L320 96 L0 96 Z`} fill="currentColor" opacity=".1" />
         <path
           d={line}
           fill="none"
@@ -230,7 +249,7 @@ export function AlertCard({
   return (
     <div
       className={cn(
-        "flex min-w-0 gap-3 rounded-xl border bg-popover p-3.5 text-sm tracking-copy text-popover-foreground",
+        "flex min-w-0 gap-3 rounded-xl border bg-popover p-3.5 text-sm tracking-copy text-popover-foreground shadow-card",
         className
       )}
     >
@@ -295,7 +314,7 @@ export function Terminal({
           <span
             key={i}
             data-kind={line.kind}
-            className="block whitespace-pre-wrap wrap-anywhere text-muted-foreground data-[kind=command]:text-foreground data-[kind=success]:text-foreground"
+            className="block wrap-anywhere whitespace-pre-wrap text-muted-foreground data-[kind=command]:text-foreground data-[kind=success]:text-foreground"
           >
             {line.kind === "command" && (
               <span aria-hidden="true" className="text-chart-1 select-none">
@@ -378,7 +397,12 @@ export function RegionBars({
   )
 }
 
-export type RotaShift = { initials: string; name: string; hours: string; now?: boolean }
+export type RotaShift = {
+  initials: string
+  name: string
+  hours: string
+  now?: boolean
+}
 
 export function OnCallRota({
   label = "On call · this week",
@@ -426,7 +450,11 @@ export function OnCallRota({
   )
 }
 
-export type TimelineEvent = { time: string; title: string; status: MonitorStatus }
+export type TimelineEvent = {
+  time: string
+  title: string
+  status: MonitorStatus
+}
 
 export function IncidentTimeline({
   label = "Incident · Webhooks",

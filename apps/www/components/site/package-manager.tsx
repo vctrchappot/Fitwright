@@ -49,7 +49,7 @@ export function CommandSnippet({
   const manager = usePackageManager()
   const command = `${packageManagers[manager]} ${args}`
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border bg-card">
+    <div className="min-w-0 overflow-hidden rounded-xl border bg-card shadow-card">
       <div className="flex h-11 items-center justify-between gap-3 border-b bg-muted/40 pr-1 pl-2">
         <div
           role="group"

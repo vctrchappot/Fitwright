@@ -51,7 +51,7 @@ export function Navbar02({
         }
       }}
     >
-      <div className="col-span-full flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border bg-card p-2 text-card-foreground sm:gap-x-5 sm:pl-4 lg:gap-x-8">
+      <div className="col-span-full flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border bg-card p-2 text-card-foreground shadow-card sm:gap-x-5 sm:pl-4 lg:gap-x-8">
         <a
           href={brand.href}
           onClick={() => setOpen(false)}

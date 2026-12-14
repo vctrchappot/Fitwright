@@ -33,9 +33,10 @@ function checkLiteral(value) {
     if (
       /^(?:(?:inset-|drop-|text-)?shadow)(?:-|$)/.test(utility) &&
       utility !== "shadow-float" &&
+      utility !== "shadow-card" &&
       utility !== "shadow-none"
     )
-      return `Only shadow-float (or shadow-none) is available: ${word}`
+      return `Only shadow-card, shadow-float (or shadow-none) are available: ${word}`
     if (/^\[(?:border-radius|box-shadow|text-shadow):/.test(utility))
       return `Use a shape token: ${word}`
   }

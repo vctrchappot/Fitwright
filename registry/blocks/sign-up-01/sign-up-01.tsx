@@ -67,7 +67,7 @@ export function SignUp01({
 }: SignUp01Props) {
   return (
     <SectionShell id={id}>
-      <div className="col-span-full mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border bg-card text-card-foreground md:grid-cols-2">
+      <div className="col-span-full mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-card md:grid-cols-2">
         <div className="flex items-center p-6 sm:p-8 lg:p-12">
           <AccountForm
             {...form}

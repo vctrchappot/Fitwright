@@ -57,8 +57,9 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - Type: `font-heading tracking-heading` for headings, `tracking-copy` for body text,
   `font-mono tracking-label` for uppercase labels and `font-mono` for numbers
   (add `tabular-nums` for figures).
-- Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-float` only on
-  floating layers (popovers, menus, dialogs); everything else uses a border.
+- Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-card` on resting
+  surfaces (cards, frames, panels), `shadow-float` only on floating layers (popovers, menus,
+  dialogs); everything else uses a border alone.
 - Layout: `py-section` between sections, `px-gutter` for page edges, `max-w-page` for the
   content width.
 

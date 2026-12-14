@@ -39,11 +39,36 @@ const defaultTiles: Tile[] = [
       <MonitorList
         title="Production"
         monitors={[
-          { name: "Checkout API", url: "api.example.com/pay", status: "up", latency: "84 ms" },
-          { name: "Dashboard", url: "app.example.com", status: "up", latency: "96 ms" },
-          { name: "Search", url: "search.example.com", status: "slow", latency: "640 ms" },
-          { name: "Webhooks", url: "hooks.example.com", status: "up", latency: "71 ms" },
-          { name: "Docs", url: "docs.example.com", status: "up", latency: "58 ms" },
+          {
+            name: "Checkout API",
+            url: "api.example.com/pay",
+            status: "up",
+            latency: "84 ms",
+          },
+          {
+            name: "Dashboard",
+            url: "app.example.com",
+            status: "up",
+            latency: "96 ms",
+          },
+          {
+            name: "Search",
+            url: "search.example.com",
+            status: "slow",
+            latency: "640 ms",
+          },
+          {
+            name: "Webhooks",
+            url: "hooks.example.com",
+            status: "up",
+            latency: "71 ms",
+          },
+          {
+            name: "Docs",
+            url: "docs.example.com",
+            status: "up",
+            latency: "58 ms",
+          },
         ]}
       />
     ),
@@ -99,7 +124,9 @@ export function Hero08({
             {primary && (
               <a
                 href={primary.href}
-                className={buttonVariants({ className: "group h-11 gap-2.5 px-5" })}
+                className={buttonVariants({
+                  className: "group h-11 gap-2.5 px-5",
+                })}
               >
                 {primary.label}
                 <ArrowRight
@@ -111,7 +138,10 @@ export function Hero08({
             {secondary && (
               <a
                 href={secondary.href}
-                className={buttonVariants({ variant: "outline", className: "h-11 px-5" })}
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "h-11 px-5",
+                })}
               >
                 {secondary.label}
               </a>
@@ -131,7 +161,7 @@ export function Hero08({
             <div
               key={tile.label}
               className={cn(
-                "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground",
+                "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card",
                 tile.className
               )}
             >

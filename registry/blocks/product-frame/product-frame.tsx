@@ -15,7 +15,7 @@ export type ProductFrameProps = ComponentProps<"figure"> & {
 }
 
 // A device or browser around a product view. The outer bezel and the inner
-// surface are both bordered, so the frame reads as an object without a shadow.
+// surface are both bordered; shadow-card lifts the frame just off the page.
 export function ProductFrame({
   variant = "browser",
   label,
@@ -32,7 +32,7 @@ export function ProductFrame({
       data-slot="product-frame"
       data-variant={variant}
       className={cn(
-        "relative min-w-0 border bg-muted/60 p-1.5 backdrop-blur-sm",
+        "relative min-w-0 border bg-muted/60 p-1.5 shadow-card backdrop-blur-sm",
         phone ? "mx-auto w-full max-w-72 rounded-2xl p-2" : "rounded-2xl",
         tilt &&
           "lg:origin-top lg:transform-[perspective(2400px)_rotateX(14deg)]",

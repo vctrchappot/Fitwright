@@ -37,7 +37,7 @@ export function SignIn01({ id = "sign-in", ...form }: SignIn01Props) {
         </svg>
       }
     >
-      <div className="col-span-full mx-auto w-full max-w-md rounded-2xl border bg-card p-6 text-card-foreground sm:p-10">
+      <div className="col-span-full mx-auto w-full max-w-md rounded-2xl border bg-card p-6 text-card-foreground shadow-card sm:p-10">
         <AccountForm {...form} />
       </div>
     </SectionShell>

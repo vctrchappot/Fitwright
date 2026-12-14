@@ -111,7 +111,7 @@ export function Gallery({ items }: { items: Item[] }) {
         .includes(query.trim().toLowerCase())
   )
   const searchBox = (
-    <div className="flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring">
+    <div className="flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground shadow-card focus-within:ring-2 focus-within:ring-ring">
       <Search aria-hidden="true" className="size-4 shrink-0" />
       <input
         type="search"
@@ -228,7 +228,7 @@ export function Gallery({ items }: { items: Item[] }) {
               <div
                 inert
                 aria-hidden="true"
-                className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] group-hover:border-foreground/20 motion-safe:transition-colors ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
+                className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] shadow-card group-hover:border-foreground/20 motion-safe:transition-colors ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
               >
                 <Frame
                   name={i.name}
@@ -283,7 +283,7 @@ export function Gallery({ items }: { items: Item[] }) {
             </p>
             <button
               type="button"
-              className="mt-5 cursor-pointer rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+              className="mt-5 cursor-pointer rounded-lg border bg-card px-4 py-2 text-sm font-medium shadow-card hover:bg-muted"
               onClick={reset}
             >
               Show all blocks

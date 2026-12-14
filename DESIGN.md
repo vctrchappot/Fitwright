@@ -60,7 +60,7 @@ Four shared items give blocks the depth of a product page without breaking
 the token rules. Build new variants from them before drawing something new.
 
 - `product-frame` puts a product view in a browser, code window or phone. The
-  bordered bezel replaces a shadow. `tilt` leans it back on wide screens; crop
+  bordered bezel and `shadow-card` lift it off the page. `tilt` leans it back on wide screens; crop
   long frames with a fixed height and a bottom mask instead of `fade` when the
   section should end on the frame.
 - `backdrop` draws a faded grid, dot field or glow from `--border` and
@@ -100,3 +100,15 @@ tile or row per question and reuse the same fictional data across a page.
   action and hide the default export link.
 - Compare navigation, headers and other short blocks in shorter frames.
   Keep adjacent cards aligned at both catalogue widths.
+
+## Palette and elevation
+
+The default preset uses crisp zinc neutrals: a white page and white cards
+in light mode, a near-black page with slightly lifted cards in dark mode, and
+hairline borders. Ink stays the action colour; indigo (`chart-1`, `ring`)
+marks data and focus. Corners use a 10 px base radius.
+
+Elevation has two steps. `shadow-card` sits under resting surfaces (cards,
+frames, panels, outlined buttons) and is barely visible; it makes the border
+read as an edge rather than a line. `shadow-float` is reserved for layers above
+the page: popovers, menus and dialogs.

@@ -144,7 +144,7 @@ export function Sidebar01({
             <div className="mt-auto flex items-center gap-3 border-t p-2 pt-4">
               <span
                 aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-lg border bg-card text-xs font-semibold"
+                className="grid size-9 shrink-0 place-items-center rounded-lg border bg-card text-xs font-semibold shadow-card"
               >
                 {account.initials}
               </span>

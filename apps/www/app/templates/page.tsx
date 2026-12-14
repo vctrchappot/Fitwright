@@ -33,7 +33,7 @@ export default function Templates() {
             >
               <div
                 aria-hidden="true"
-                className="group block rounded-2xl border bg-muted/60 p-1.5"
+                className="group block rounded-2xl border bg-muted/60 p-1.5 shadow-card"
               >
                 <div
                   inert
@@ -71,7 +71,7 @@ export default function Templates() {
                         ? "/demo"
                         : `/preview/${template.name}`
                     }
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border px-4 hover:bg-muted"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg border px-4 shadow-card hover:bg-muted"
                   >
                     Open demo{" "}
                     <ExternalLink aria-hidden="true" className="size-4" />

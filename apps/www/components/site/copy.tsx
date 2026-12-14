@@ -86,7 +86,7 @@ export function Snippet({
   children?: ReactNode
 }) {
   return (
-    <div className="min-w-0 overflow-hidden rounded-xl border bg-card">
+    <div className="min-w-0 overflow-hidden rounded-xl border bg-card shadow-card">
       {title ? (
         <div className="flex h-11 items-center justify-between gap-3 border-b bg-muted/40 pr-1 pl-4">
           <span className="truncate font-mono text-xs text-muted-foreground">

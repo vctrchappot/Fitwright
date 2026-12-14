@@ -79,7 +79,7 @@ export function FeatureSplit02({
       </div>
       <div className="col-span-full grid place-items-center rounded-xl border bg-muted/50 p-4 sm:p-8 lg:col-span-6 lg:col-start-7 lg:p-10">
         <div
-          className="grid w-full max-w-md rounded-xl border bg-card p-5 text-card-foreground sm:p-7"
+          className="grid w-full max-w-md rounded-xl border bg-card p-5 text-card-foreground shadow-card sm:p-7"
           aria-live="polite"
           aria-atomic="true"
         >

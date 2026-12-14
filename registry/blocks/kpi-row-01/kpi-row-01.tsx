@@ -68,7 +68,7 @@ export function KpiRow01({
 }: KpiRow01Props) {
   return (
     <SectionShell spacing="none" aria-label={label} className="pb-5">
-      <dl className="col-span-full grid overflow-hidden rounded-xl border bg-card text-card-foreground sm:grid-cols-3">
+      <dl className="col-span-full grid overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card sm:grid-cols-3">
         {metrics.map((metric) => (
           <div
             key={metric.label}

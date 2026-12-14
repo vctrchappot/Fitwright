@@ -30,22 +30,49 @@ export function Bento04({
   feature = {
     value: "86 ms",
     label: "Median check time, all regions, last 30 days",
-    visual: <LatencyChart label="Daily median · last 30 days" value={null} change={null} className="p-0" />,
+    visual: (
+      <LatencyChart
+        label="Daily median · last 30 days"
+        value={null}
+        change={null}
+        className="p-0"
+      />
+    ),
   },
   metrics = [
-    { value: "24", label: "regions", description: "On five continents, with at least three per continent." },
-    { value: "30 s", label: "between checks", description: "On every plan, including the free one." },
-    { value: "47 s", label: "median time to alert", description: "From the first failed check to the page." },
-    { value: "99.995%", label: "Relayline uptime", description: "Our own status page shows every minute since 2021." },
+    {
+      value: "24",
+      label: "regions",
+      description: "On five continents, with at least three per continent.",
+    },
+    {
+      value: "30 s",
+      label: "between checks",
+      description: "On every plan, including the free one.",
+    },
+    {
+      value: "47 s",
+      label: "median time to alert",
+      description: "From the first failed check to the page.",
+    },
+    {
+      value: "99.995%",
+      label: "Relayline uptime",
+      description: "Our own status page shows every minute since 2021.",
+    },
   ],
   highlight = 2,
 }: Bento04Props) {
   return (
     <SectionShell id={id} contentClassName="md:gap-y-12">
-      <SectionHeader eyebrow={eyebrow} title={title} description={description} />
+      <SectionHeader
+        eyebrow={eyebrow}
+        title={title}
+        description={description}
+      />
       <div className="col-span-full grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {feature && (
-          <figure className="flex min-w-0 flex-col justify-between gap-8 rounded-xl border bg-card p-6 text-card-foreground sm:col-span-2 lg:row-span-2">
+          <figure className="flex min-w-0 flex-col justify-between gap-8 rounded-xl border bg-card p-6 text-card-foreground shadow-card sm:col-span-2 lg:row-span-2">
             <div>
               <p className="font-mono text-5xl font-medium tracking-heading tabular-nums sm:text-6xl">
                 {feature.value}
@@ -62,7 +89,7 @@ export function Bento04({
             key={metric.label}
             data-highlight={index === highlight}
             className={cn(
-              "group flex min-w-0 flex-col justify-between gap-6 rounded-xl border bg-card p-6 text-card-foreground",
+              "group flex min-w-0 flex-col justify-between gap-6 rounded-xl border bg-card p-6 text-card-foreground shadow-card",
               "data-[highlight=true]:border-primary data-[highlight=true]:bg-primary data-[highlight=true]:text-primary-foreground"
             )}
           >

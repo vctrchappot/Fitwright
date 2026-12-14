@@ -222,7 +222,7 @@ export function Detail({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border">
+      <div className="overflow-hidden rounded-xl border shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b bg-card p-2 sm:p-2.5">
           <div className="flex flex-wrap items-center gap-2 max-sm:grow">
             <div
@@ -259,7 +259,7 @@ export function Detail({
             {view === "preview" && (
               <select
                 aria-label="Preview preset"
-                className="h-9 cursor-pointer rounded-lg border bg-background px-2.5 text-sm tracking-copy max-sm:grow"
+                className="h-9 cursor-pointer rounded-lg border bg-background px-2.5 text-sm tracking-copy shadow-card max-sm:grow"
                 value={preset}
                 onChange={(e) =>
                   updateOptions({
@@ -277,7 +277,7 @@ export function Detail({
             {view === "preview" && table && (
               <select
                 aria-label="Monitor table state"
-                className="h-9 cursor-pointer rounded-lg border bg-background px-2.5 text-sm tracking-copy max-sm:grow"
+                className="h-9 cursor-pointer rounded-lg border bg-background px-2.5 text-sm tracking-copy shadow-card max-sm:grow"
                 value={state}
                 onChange={(e) =>
                   updateOptions({
@@ -376,7 +376,7 @@ export function Detail({
           <ol className="mt-6 flex flex-col gap-8 border-l pl-6 [counter-reset:step]">
             <li className="relative flex min-w-0 flex-col gap-3 [counter-increment:step] before:absolute before:top-0 before:-left-[2.3rem] before:grid before:size-6 before:place-items-center before:rounded-lg before:border before:bg-background before:font-mono before:text-xs before:content-[counter(step)]">
               <h3 className="text-sm font-medium">Set up Fitwright once</h3>
-              <details className="rounded-xl border bg-card text-sm">
+              <details className="rounded-xl border bg-card text-sm shadow-card">
                 <summary className="cursor-pointer px-4 py-3 font-medium">
                   First install? Set up Fitwright
                 </summary>
@@ -414,7 +414,7 @@ export function Detail({
           </ol>
         </section>
         <aside className="flex min-w-0 flex-col gap-6 text-sm tracking-copy lg:pt-11">
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-xl border p-5">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-xl border p-5 shadow-card">
             <dt className="text-muted-foreground">Category</dt>
             <dd>{item.category}</dd>
             <dt className="text-muted-foreground">Component</dt>
@@ -461,7 +461,7 @@ export function Detail({
           {previous ? (
             <Link
               href={previous.path}
-              className="group flex flex-col gap-1 rounded-xl border p-4 hover:bg-muted/50"
+              className="group flex flex-col gap-1 rounded-xl border p-4 shadow-card hover:bg-muted/50"
             >
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
                 <ArrowLeft aria-hidden="true" className="size-3.5" /> Previous
@@ -474,7 +474,7 @@ export function Detail({
           {next && (
             <Link
               href={next.path}
-              className="group flex flex-col items-end gap-1 rounded-xl border p-4 text-right hover:bg-muted/50"
+              className="group flex flex-col items-end gap-1 rounded-xl border p-4 text-right shadow-card hover:bg-muted/50"
             >
               <span className="flex items-center gap-1 text-xs text-muted-foreground">
                 Next <ArrowRight aria-hidden="true" className="size-3.5" />

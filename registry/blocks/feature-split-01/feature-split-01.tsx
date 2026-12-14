@@ -34,7 +34,7 @@ function LatencyReport({
     ? Math.max(...readings) - Math.min(...readings)
     : 0
   return (
-    <figure className="overflow-hidden rounded-xl border bg-card text-card-foreground">
+    <figure className="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card">
       <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4 font-mono text-xs tabular-nums sm:px-6 lg:px-8">
         <span className="flex items-center gap-2 wrap-anywhere">
           <svg

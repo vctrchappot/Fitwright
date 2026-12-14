@@ -35,7 +35,8 @@ export function Bento03({
   tiles = [
     {
       title: "Find the slow region",
-      description: "Compare the 95th percentile from every region and spot a local routing problem at once.",
+      description:
+        "Compare the 95th percentile from every region and spot a local routing problem at once.",
       visual: <RegionBars className="w-full max-w-lg" />,
       wide: true,
     },
@@ -56,7 +57,8 @@ export function Bento03({
     },
     {
       title: "Thirty days at a glance",
-      description: "A day with an incident stands out without opening a report.",
+      description:
+        "A day with an incident stands out without opening a report.",
       visual: <UptimeStrip className="w-full max-w-xs" />,
     },
   ],
@@ -74,7 +76,7 @@ export function Bento03({
           <article
             key={tile.title}
             className={cn(
-              "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground",
+              "flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card",
               tile.wide && "md:col-span-2"
             )}
           >

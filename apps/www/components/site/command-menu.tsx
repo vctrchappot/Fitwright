@@ -174,7 +174,7 @@ export function CommandMenu() {
         }
       }}
     >
-      <Dialog.Trigger className="group flex h-9 w-9 cursor-pointer items-center justify-center gap-2 rounded-lg border bg-card text-sm tracking-copy text-muted-foreground hover:bg-muted hover:text-foreground md:w-52 md:justify-start md:px-3 lg:w-60">
+      <Dialog.Trigger className="group flex h-9 w-9 cursor-pointer items-center justify-center gap-2 rounded-lg border bg-card text-sm tracking-copy text-muted-foreground shadow-card hover:bg-muted hover:text-foreground md:w-52 md:justify-start md:px-3 lg:w-60">
         <Search aria-hidden="true" className="size-4 shrink-0" />
         <span className="whitespace-nowrap max-md:sr-only">Search…</span>
         <kbd
