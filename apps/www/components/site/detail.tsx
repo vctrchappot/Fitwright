@@ -197,7 +197,7 @@ export function Detail({
       <div className="mt-5 mb-7 flex flex-wrap items-end justify-between gap-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-heading text-3xl font-[550] tracking-heading sm:text-4xl">
+            <h1 className="font-heading text-3xl font-medium tracking-heading sm:text-4xl">
               {item.title}
             </h1>
             {item.isNew && (
@@ -359,7 +359,7 @@ export function Detail({
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
         <section id="install" className="min-w-0 scroll-mt-24">
-          <h2 className="font-heading text-2xl font-semibold tracking-heading">
+          <h2 className="font-heading text-2xl font-medium tracking-heading">
             Installation
           </h2>
           <p className="mt-2 text-sm leading-6 tracking-copy text-muted-foreground">

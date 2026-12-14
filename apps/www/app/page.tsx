@@ -81,7 +81,7 @@ export default function Home() {
                   className="size-3.5 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
                 />
               </Link>
-              <h1 className="max-w-[12ch] font-heading text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[1.02] font-[550] tracking-[-0.045em] text-balance">
+              <h1 className="max-w-[12ch] font-heading text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.045em] text-balance">
                 Blocks that fit together.
               </h1>
               <p className="max-w-md text-base leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-lg">
@@ -164,7 +164,7 @@ export default function Home() {
         <section className="mx-auto max-w-[90rem] px-gutter py-section">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-2">
-              <h2 className="font-heading text-3xl font-[550] tracking-heading sm:text-4xl">
+              <h2 className="font-heading text-3xl font-medium tracking-heading sm:text-4xl">
                 Browse by category
               </h2>
               <p className="max-w-xl tracking-copy text-muted-foreground">
@@ -222,7 +222,7 @@ export default function Home() {
           <div className="mx-auto max-w-[90rem] px-gutter py-section">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div className="flex flex-col gap-2">
-                <h2 className="font-heading text-3xl font-[550] tracking-heading sm:text-4xl">
+                <h2 className="font-heading text-3xl font-medium tracking-heading sm:text-4xl">
                   Start from a finished page
                 </h2>
                 <p className="max-w-xl tracking-copy text-muted-foreground">
@@ -297,7 +297,7 @@ export default function Home() {
         <section className="mx-auto max-w-[90rem] px-gutter">
           <div className="relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-2xl border px-6 py-14 text-center sm:py-20">
             <Backdrop pattern="dots" focus="center" />
-            <h2 className="max-w-[20ch] font-heading text-3xl font-[550] tracking-heading text-balance sm:text-4xl">
+            <h2 className="max-w-[20ch] font-heading text-3xl font-medium tracking-heading text-balance sm:text-4xl">
               Add your first block in under a minute
             </h2>
             <p className="max-w-md tracking-copy text-muted-foreground">

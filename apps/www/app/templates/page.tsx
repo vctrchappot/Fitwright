@@ -16,7 +16,7 @@ export default function Templates() {
           <p className="font-mono text-[0.6875rem] tracking-label text-muted-foreground uppercase">
             {templates.length} templates
           </p>
-          <h1 className="font-heading text-4xl font-[550] tracking-heading sm:text-5xl">
+          <h1 className="font-heading text-4xl font-medium tracking-heading sm:text-5xl">
             Templates
           </h1>
           <p className="max-w-2xl text-base leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-[1.0625rem]">
@@ -47,7 +47,7 @@ export default function Templates() {
                 </div>
               </div>
               <div className="flex flex-col gap-4">
-                <h2 className="font-heading text-3xl font-[550] tracking-heading">
+                <h2 className="font-heading text-3xl font-medium tracking-heading">
                   {template.title}
                 </h2>
                 <p className="leading-relaxed tracking-copy text-muted-foreground">

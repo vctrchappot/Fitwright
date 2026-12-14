@@ -110,7 +110,7 @@ export default function Docs() {
           </p>
           <h1
             id="setup"
-            className="scroll-mt-24 font-heading text-4xl font-[550] tracking-heading sm:text-5xl"
+            className="scroll-mt-24 font-heading text-4xl font-medium tracking-heading sm:text-5xl"
           >
             Get started
           </h1>

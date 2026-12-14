@@ -17,7 +17,7 @@ export function PageHeader01({
     <SectionShell spacing="none" id={id} className="pt-7 pb-6 sm:pt-9">
       <div className="col-span-full flex flex-wrap items-center justify-between gap-4">
         <div className="grid gap-1.5">
-          <h1 className="font-heading text-3xl font-semibold tracking-heading">
+          <h1 className="font-heading text-3xl font-medium tracking-heading">
             {title}
           </h1>
           {description && (

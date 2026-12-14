@@ -101,7 +101,7 @@ export function Pricing02({
       <div className="col-span-full mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border md:grid-cols-2">
         <div className="flex flex-col justify-center gap-7 p-6 lg:gap-9 lg:p-10">
           <div>
-            <h2 className="max-w-[20ch] font-heading text-2xl font-semibold tracking-heading text-balance lg:text-3xl">
+            <h2 className="max-w-[20ch] font-heading text-2xl font-medium tracking-heading text-balance lg:text-3xl">
               {title}
             </h2>
             <div
@@ -170,7 +170,7 @@ export function Pricing02({
               </span>
             </div>
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-heading text-2xl font-semibold tracking-heading lg:text-3xl">
+              <h3 className="font-heading text-2xl font-medium tracking-heading lg:text-3xl">
                 {tier.name}
               </h3>
               <p className="flex flex-wrap items-baseline gap-2">

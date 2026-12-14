@@ -22,7 +22,7 @@ export default function SpecimenPage() {
           <p className="font-mono text-[0.6875rem] tracking-label text-muted-foreground uppercase">
             Theme presets
           </p>
-          <h1 className="font-heading text-4xl font-[550] tracking-heading sm:text-5xl">
+          <h1 className="font-heading text-4xl font-medium tracking-heading sm:text-5xl">
             Three presets, light and dark
           </h1>
           <p className="text-muted-foreground">
@@ -44,7 +44,7 @@ export default function SpecimenPage() {
             <div className="flex flex-col gap-1">
               <h2
                 id={`preset-${preset.name}`}
-                className="font-heading text-2xl font-semibold tracking-heading"
+                className="font-heading text-2xl font-medium tracking-heading"
               >
                 {preset.title}
               </h2>

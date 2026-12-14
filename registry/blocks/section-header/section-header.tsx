@@ -40,8 +40,8 @@ export function SectionHeader({
         className={cn(
           "font-heading tracking-heading text-balance",
           Heading === "h1"
-            ? "max-w-[18ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] font-[550]"
-            : "max-w-2xl text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.12] font-[550]"
+            ? "max-w-[18ch] text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] font-medium"
+            : "max-w-2xl text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.12] font-medium"
         )}
       >
         {title}

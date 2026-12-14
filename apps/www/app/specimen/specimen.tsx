@@ -10,7 +10,11 @@ const surfaces = [
   { token: "background", swatch: "bg-background", text: "text-foreground" },
   { token: "card", swatch: "bg-card", text: "text-card-foreground" },
   { token: "muted", swatch: "bg-muted", text: "text-muted-foreground" },
-  { token: "secondary", swatch: "bg-secondary", text: "text-secondary-foreground" },
+  {
+    token: "secondary",
+    swatch: "bg-secondary",
+    text: "text-secondary-foreground",
+  },
   { token: "accent", swatch: "bg-accent", text: "text-accent-foreground" },
   { token: "primary", swatch: "bg-primary", text: "text-primary-foreground" },
   { token: "destructive", swatch: "bg-destructive", text: "text-background" },
@@ -74,7 +78,7 @@ export function SpecimenPanel({
       <div
         data-preset={preset}
         data-testid={`specimen-${preset}-${mode}`}
-        className="flex h-full flex-col gap-6 rounded-xl border shadow-card p-6 sm:p-8"
+        className="flex h-full flex-col gap-6 rounded-xl border p-6 shadow-card sm:p-8"
       >
         <div className="flex items-center justify-between gap-4">
           <Label>
@@ -85,10 +89,10 @@ export function SpecimenPanel({
 
         <Group label="Type">
           <div className="flex flex-col gap-3">
-            <h1 className="font-heading text-4xl font-semibold tracking-heading text-balance sm:text-5xl">
+            <h1 className="font-heading text-4xl font-medium tracking-heading text-balance sm:text-5xl">
               Blocks that fit together
             </h1>
-            <h2 className="font-heading text-2xl font-semibold tracking-heading">
+            <h2 className="font-heading text-2xl font-medium tracking-heading">
               From landing page to dashboard
             </h2>
             <h3 className="font-heading text-lg font-medium tracking-heading">

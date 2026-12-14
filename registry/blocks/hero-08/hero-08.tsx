@@ -108,7 +108,7 @@ export function Hero08({
             {eyebrow}
           </p>
         )}
-        <h1 className="max-w-[14ch] font-heading text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] font-[550] tracking-heading text-balance">
+        <h1 className="max-w-[14ch] font-heading text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] font-medium tracking-heading text-balance">
           {title}
         </h1>
       </Reveal>

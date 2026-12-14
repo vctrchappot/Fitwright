@@ -81,7 +81,7 @@ export function SignUp01({
             {panelLabel}
           </p>
           {artwork}
-          <p className="max-w-[18ch] font-heading text-3xl leading-tight font-semibold tracking-heading text-balance lg:text-4xl">
+          <p className="max-w-[18ch] font-heading text-3xl leading-tight font-medium tracking-heading text-balance lg:text-4xl">
             {panelTitle}
           </p>
         </div>

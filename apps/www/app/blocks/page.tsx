@@ -14,7 +14,7 @@ export default function Blocks() {
           <p className="font-mono text-[0.6875rem] tracking-label text-muted-foreground uppercase">
             {blocks.length} blocks · {categories.length} categories
           </p>
-          <h1 className="font-heading text-4xl font-[550] tracking-heading sm:text-5xl">
+          <h1 className="font-heading text-4xl font-medium tracking-heading sm:text-5xl">
             Blocks
           </h1>
           <p className="max-w-2xl text-base leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-[1.0625rem]">

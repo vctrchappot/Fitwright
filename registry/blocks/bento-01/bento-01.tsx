@@ -81,7 +81,7 @@ export function Bento01({
             <span className="font-mono text-xs text-muted-foreground tabular-nums">
               0{index + 1}
             </span>
-            <h3 className="font-heading text-2xl font-semibold tracking-heading">
+            <h3 className="font-heading text-2xl font-medium tracking-heading">
               {title}
             </h3>
             <p className="max-w-prose leading-relaxed tracking-copy text-pretty text-muted-foreground">
