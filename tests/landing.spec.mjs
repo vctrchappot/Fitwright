@@ -17,6 +17,7 @@ for (const mode of ["light", "dark"]) {
           .map((link) => link.hash)
       )
     expect(anchors).toEqual([])
+    await expect(page.locator("#report")).toContainText("73 ms")
     const hero = page.locator("#hero")
     await expect(hero.getByRole("heading", { level: 1 })).toHaveCount(1)
 

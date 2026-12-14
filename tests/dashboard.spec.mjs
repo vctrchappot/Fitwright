@@ -40,6 +40,8 @@ for (const mode of ["light", "dark"]) {
       await expect(page.locator("tbody tr")).toHaveCount(1)
       await page.getByRole("searchbox").fill("no-match")
       await expect(page.getByText("No matching monitors")).toBeVisible()
+      await button("Clear search").click()
+      await expect(page.locator("tbody tr")).toHaveCount(5)
     }
     if (page.viewportSize().width < 1024) {
       await button("Navigation").click()
@@ -59,3 +61,24 @@ for (const mode of ["light", "dark"]) {
     ).toHaveLength(5)
   })
 }
+
+test("table preview states", async ({ page }, info) => {
+  await page.goto("/blocks/dashboard")
+  const frame = page.frameLocator("iframe")
+  for (const [state, message] of [
+    ["loading", "Loading monitors"],
+    ["empty", "No monitors yet"],
+    ["error", "Monitors couldn’t be loaded"],
+  ]) {
+    await page.getByLabel("Monitor table state").selectOption(state)
+    await expect(frame.getByText(message)).toBeAttached()
+    await expect(frame.getByRole("searchbox")).toBeDisabled()
+    await expect(
+      frame.getByRole("link", { name: "Export report" })
+    ).toHaveCount(0)
+    await capture(info, state, frame.locator("#monitors"))
+  }
+  await page.getByLabel("Monitor table state").selectOption("ready")
+  await expect(frame.getByRole("searchbox")).toBeEnabled()
+  await expect(frame.getByRole("link", { name: "Export report" })).toBeVisible()
+})

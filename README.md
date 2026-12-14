@@ -26,7 +26,9 @@ After installing a preset, run `pnpm dlx shadcn add @fitwright/dashboard`.
 Render `Dashboard` and replace the example metrics, chart series and monitors
 with your data. Supply ordered chart labels and one non-negative reading
 per label for each series. The JSON report exports all monitors, including
-rows hidden by the current search. Override `header.actions` to change it.
+rows hidden by the current search. Pass `monitors.state` as `loading` or
+`error`, or supply an empty `monitors.rows` array for the first-use view.
+The default export link appears only when rows are available. Override `header.actions` to change it.
 
 ## Account forms
 
@@ -91,6 +93,11 @@ For a service business, install `@fitwright/service-landing` and render
 `ServiceLanding`. Its seven blocks include a split hero, a stats strip and
 a service grid. Replace the example studio details and set `cta.action.href`
 to your contact address before publishing.
+
+The studio hero includes an AI-generated rendering of the fictional Birch Court
+project and a switchable drawing. Replace `hero.project` with your image, alt
+text, drawing, title and view labels, or pass `hero.media` to replace the entire
+figure. The sample AVIF ships in `courtyard.ts` without an external image host.
 
 For a dedicated pricing page, install `@fitwright/pricing-page` and render
 `PricingPage`. Set `pricing.tiers` to your usage ranges, full monthly and

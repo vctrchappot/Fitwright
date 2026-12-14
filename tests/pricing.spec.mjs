@@ -23,9 +23,11 @@ for (const mode of ["light", "dark"]) {
         "6–50",
         "Yearly",
       ])
+      await expect(result).toContainText("Save $48 per year")
       await audit(page, info, name)
       await capture(info, name, page.locator("[data-preset]"))
       await panel.getByRole("button", { name: "51–250" }).click()
+      await expect(result).toContainText("Save $158 per year")
       await expect(result.getByText("$790", { exact: true })).toBeVisible()
       await panel.getByRole("button", { name: "Monthly" }).click()
       await expect(result.getByText("$79", { exact: true })).toBeVisible()

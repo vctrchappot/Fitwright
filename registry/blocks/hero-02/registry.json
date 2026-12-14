@@ -5,7 +5,7 @@
       "name": "hero-02",
       "type": "registry:block",
       "title": "Split studio hero",
-      "description": "Pair a short service pitch with an architectural drawing or your own project image.",
+      "description": "Pair an architectural rendering with a switchable drawing and project caption, or supply your own media.",
       "registryDependencies": [
         "@fitwright/section-shell",
         "@fitwright/section-header",
@@ -16,6 +16,16 @@
           "path": "hero-02.tsx",
           "type": "registry:component",
           "target": "@components/fitwright/hero-02/hero-02.tsx"
+        },
+        {
+          "path": "project-study.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-02/project-study.tsx"
+        },
+        {
+          "path": "courtyard.ts",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-02/courtyard.ts"
         }
       ]
     }

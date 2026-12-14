@@ -26,10 +26,23 @@ const previewWidths: Record<string, number> = {
   "data-table-01": 860,
 }
 
+const compact = new Set([
+  "page-header-01",
+  "navbar-01",
+  "navbar-02",
+  "logo-cloud-01",
+  "kpi-row-01",
+  "footer-01",
+])
+
 export function Gallery({ items }: { items: Item[] }) {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("All blocks")
-  const visible = items.filter(
+  const ordered = [
+    ...items.filter((i) => !compact.has(i.name)),
+    ...items.filter((i) => compact.has(i.name)),
+  ]
+  const visible = ordered.filter(
     (i) =>
       (category === "All blocks" || category === i.category) &&
       [i.name, i.title, i.description, i.category]
@@ -75,7 +88,7 @@ export function Gallery({ items }: { items: Item[] }) {
         </div>
       </div>
       <div className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10">
-        {items.map((i) => (
+        {ordered.map((i) => (
           <article
             hidden={!visible.includes(i)}
             key={i.name}
@@ -84,7 +97,7 @@ export function Gallery({ items }: { items: Item[] }) {
             <div
               inert
               aria-hidden="true"
-              className="gallery-canvas pointer-events-none flex aspect-[1.55] items-center overflow-hidden rounded-xl border px-[4%] transition-colors group-hover:border-primary/50"
+              className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] transition-colors group-hover:border-primary/50 ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
             >
               <Frame
                 name={i.name}

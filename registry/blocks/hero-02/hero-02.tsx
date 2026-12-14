@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 
+import { courtyard } from "./courtyard"
+import { ProjectStudy, type Project } from "./project-study"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { SectionHeader } from "@/registry/blocks/section-header/section-header"
@@ -12,18 +14,20 @@ export type Hero02Props = {
   description?: string
   action?: { label: string; href: string } | null
   media?: ReactNode
+  project?: Project
 }
 
 // A courtyard house drawn in parallel projection.
 function Courtyard() {
   return (
     <svg
-      aria-hidden="true"
+      role="img"
+      aria-label="Courtyard house model"
       viewBox="0 0 540 420"
       fill="none"
       stroke="currentColor"
       strokeLinejoin="round"
-      className="w-full text-primary"
+      className="h-full w-full text-foreground"
     >
       <g opacity=".16">
         {Array.from({ length: 23 }, (_, i) => (
@@ -112,19 +116,26 @@ export function Hero02({
   id = "studio",
   eyebrow = "Residential architecture",
   title = "Homes shaped by light",
-  description = "We design houses and extensions around the way daylight moves through your rooms, from the first sketch to the final fitting.",
+  description = "We design houses and extensions around the path of the sun, from first light in the kitchen to sunset on the terrace.",
   action = { label: "Explore our services", href: "#services" },
-  media = <Courtyard />,
+  project = {
+    title: "Birch Court · Zürich",
+    image: courtyard,
+    alt: "Oak screens and glass doors opening onto a sunlit stone courtyard",
+    drawing: <Courtyard />,
+    views: ["Render", "Drawing"],
+  },
+  media = <ProjectStudy project={project} />,
 }: Hero02Props) {
   return (
     <SectionShell id={id} contentClassName="items-center">
-      <div className="col-span-full min-w-0 lg:col-span-6">
+      <div className="col-span-full min-w-0 md:col-span-5">
         <SectionHeader
           heading="h1"
           eyebrow={eyebrow}
           title={title}
           description={description}
-          className="max-w-xl [&_h1]:text-[clamp(2.75rem,5.6vw,4.75rem)]"
+          className="max-w-lg [&_h1]:text-[clamp(2.5rem,5vw,4.5rem)] [&_h1]:font-medium [&_p]:max-w-sm [&_p]:text-base"
         />
         {action && (
           <a
@@ -132,18 +143,18 @@ export function Hero02({
             className={cn(
               buttonVariants({
                 className:
-                  "mt-7 h-11 gap-3 px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+                  "mt-7 h-11 gap-3 bg-foreground px-5 text-background underline-offset-4 hover:bg-foreground hover:underline motion-reduce:transition-none",
               })
             )}
           >
             {action.label}
-            <span aria-hidden="true">↘</span>
+            <span role="img" aria-label="Courtyard house model">
+              ↘
+            </span>
           </a>
         )}
       </div>
-      <div className="col-span-full min-w-0 overflow-hidden rounded-xl border bg-muted/30 lg:col-span-6">
-        {media}
-      </div>
+      <div className="col-span-full min-w-0 md:col-span-7">{media}</div>
     </SectionShell>
   )
 }

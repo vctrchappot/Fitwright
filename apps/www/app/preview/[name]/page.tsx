@@ -37,8 +37,6 @@ import { presets } from "@/lib/presets"
 export const metadata = { robots: { index: false } }
 
 const examples = new Map([
-  ["dashboard", <Dashboard key="dashboard" />],
-  ["data-table-01", <DataTable01 key="data-table-01" />],
   ["chart-card-01", <ChartCard01 key="chart-card-01" />],
   ["kpi-row-01", <KpiRow01 key="kpi-row-01" />],
   ["page-header-01", <PageHeader01 key="page-header-01" />],
@@ -160,13 +158,23 @@ export default async function Example({
   searchParams,
 }: {
   params: Promise<{ name: string }>
-  searchParams: Promise<{ preset?: string }>
+  searchParams: Promise<{ preset?: string; state?: string }>
 }) {
   const { name } = await params
-  const { preset } = await searchParams
+  const { preset, state } = await searchParams
   const theme = presets.find((p) => p.name === preset)?.name ?? "default"
+  const tableProps =
+    state === "empty"
+      ? { rows: [] }
+      : state === "error" || state === "loading"
+        ? { state: state as "error" | "loading" }
+        : {}
   const example =
-    name === "sign-in-01" ? (
+    name === "dashboard" ? (
+      <Dashboard monitors={tableProps} />
+    ) : name === "data-table-01" ? (
+      <DataTable01 {...tableProps} />
+    ) : name === "sign-in-01" ? (
       <SignIn01
         alternate={{
           label: "Create an account",

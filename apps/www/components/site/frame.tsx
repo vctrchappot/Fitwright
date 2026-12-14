@@ -8,12 +8,14 @@ export function Frame({
   preset = "default",
   width = 1120,
   thumbnail = false,
+  state,
 }: {
   name: string
   title: string
   preset?: string
   width?: number
   thumbnail?: boolean
+  state?: string
 }) {
   const host = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLIFrameElement>(null)
@@ -68,7 +70,7 @@ export function Frame({
           title={title}
           tabIndex={thumbnail ? -1 : undefined}
           loading={thumbnail ? "lazy" : "eager"}
-          src={`/preview/${name}?preset=${preset}`}
+          src={`/preview/${name}?preset=${preset}${state ? "&state=" + state : ""}`}
           style={{ width, height: h, transform: `scale(${scale})` }}
           className="absolute top-0 left-0 origin-top-left border-0"
         />

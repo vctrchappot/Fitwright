@@ -8,6 +8,19 @@ for (const mode of ["light", "dark"]) {
     for (const { name } of presets) {
       await page.goto(`/preview/service-landing?preset=${name}`)
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+      const project = page.locator("#studio figure")
+      const photo = project.locator("img")
+      await expect
+        .poll(() => photo.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0)
+      const height = await project.evaluate((el) => el.offsetHeight)
+      await project.getByRole("button", { name: "Drawing" }).press("Space")
+      await expect(
+        project.getByRole("img", { name: "Courtyard house model" })
+      ).toBeVisible()
+      expect(await project.evaluate((el) => el.offsetHeight)).toBe(height)
+      await project.getByRole("button", { name: "Render" }).click()
+      await expect(photo).toBeVisible()
       await audit(page, info, name)
       const edges = await page
         .locator('[data-slot="section-shell"] > div:last-child')

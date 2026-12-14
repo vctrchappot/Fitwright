@@ -10,6 +10,7 @@ type Tier = {
   name: string
   monthly: string
   annual: string
+  annualNote?: string
   features: readonly string[]
   action?: { label: string; href: string; annualHref?: string }
 }
@@ -40,6 +41,7 @@ const defaultTiers: readonly Tier[] = [
     name: "Team",
     monthly: "$24",
     annual: "$240",
+    annualNote: "Save $48 per year",
     features: ["50 monitors", "30-second checks", "Email and chat alerts"],
     action: {
       label: "Choose Team",
@@ -52,6 +54,7 @@ const defaultTiers: readonly Tier[] = [
     name: "Scale",
     monthly: "$79",
     annual: "$790",
+    annualNote: "Save $158 per year",
     features: [
       "250 monitors",
       "15-second checks",
@@ -79,7 +82,8 @@ export function Pricing02({
 }: Pricing02Props) {
   const [index, setIndex] = useState(0)
   const [period, setPeriod] = useState(0)
-  const tier = tiers[index] ?? tiers[0]
+  const activeIndex = index < tiers.length ? index : 0
+  const tier = tiers[activeIndex]
   if (!tier) return null
   const action = enquiryEmail
     ? {
@@ -147,13 +151,25 @@ export function Pricing02({
         <div
           aria-live="polite"
           aria-atomic="true"
-          className="flex min-w-0 flex-col gap-5 border-t bg-muted/40 p-6 wrap-anywhere md:border-t-0 md:border-l lg:p-10"
+          className="flex min-w-0 flex-col gap-4 border-t bg-linear-to-br from-primary/5 to-muted/40 p-6 wrap-anywhere md:border-t-0 md:border-l lg:p-10"
         >
           <div>
-            <p className="font-mono text-xs tracking-label text-primary uppercase">
-              {recommendation}
-            </p>
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs tracking-label text-muted-foreground uppercase">
+                {recommendation}
+              </p>
+              <span aria-hidden="true" className="flex h-5 items-end gap-1">
+                {tiers.map((item, i) => (
+                  <span
+                    key={item.range}
+                    data-selected={i <= activeIndex}
+                    style={{ height: ((i + 1) / tiers.length) * 100 + "%" }}
+                    className="w-1.5 rounded-sm bg-border data-[selected=true]:bg-primary"
+                  />
+                ))}
+              </span>
+            </div>
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-heading text-2xl font-semibold tracking-heading lg:text-3xl">
                 {tier.name}
               </h3>
@@ -166,6 +182,9 @@ export function Pricing02({
                 </span>
               </p>
             </div>
+            <p className="mt-1 min-h-5 text-right text-sm font-medium tracking-copy">
+              {period === 1 ? tier.annualNote : null}
+            </p>
           </div>
           <ul className="grid flex-1 content-start gap-2 border-t pt-5 text-sm leading-6 tracking-copy">
             {tier.features.map((feature) => (

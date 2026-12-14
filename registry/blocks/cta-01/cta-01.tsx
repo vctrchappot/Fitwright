@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { SectionHeader } from "@/registry/blocks/section-header/section-header"
@@ -7,6 +8,7 @@ export type Cta01Props = {
   id?: string
   title?: string
   description?: string
+  backdrop?: ReactNode
   action?: { label: string; href: string }
 }
 
@@ -40,6 +42,7 @@ function Signal() {
 
 export function Cta01({
   id = "start",
+  backdrop = <Signal />,
   title = "Monitor your first endpoint",
   description = "Start with five free monitors. No credit card required.",
   action = { label: "Get started free", href: "/signup" },
@@ -48,7 +51,7 @@ export function Cta01({
     <SectionShell
       id={id}
       className="overflow-clip border-y bg-muted/30"
-      backdrop={<Signal />}
+      backdrop={backdrop}
     >
       <SectionHeader
         align="center"

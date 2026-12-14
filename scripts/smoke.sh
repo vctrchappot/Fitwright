@@ -97,6 +97,7 @@ done
 
 step "Install the service page alongside the SaaS template"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/service-landing -y)
+expect "$APP/components/fitwright/hero-02/courtyard.ts" "data:image/avif;base64," "studio rendering installed locally"
 mkdir -p "$APP/app/studio"
 cat > "$APP/app/studio/page.tsx" <<'EOF'
 import { ServiceLanding } from "@/components/fitwright/service-landing/service-landing"

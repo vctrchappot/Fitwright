@@ -29,32 +29,38 @@ export function Dashboard({
   monitors,
   exportLabel = "Export report",
 }: DashboardProps) {
-  const report = JSON.stringify(monitors?.rows ?? sampleMonitors, null, 2)
+  const rows = monitors?.rows ?? sampleMonitors
+  const report =
+    (!monitors?.state || monitors.state === "ready") && rows.length
+      ? JSON.stringify(rows, null, 2)
+      : null
   return (
     <Sidebar01 {...sidebar}>
       <PageHeader01
         actions={
-          <a
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "h-9 gap-2 px-3 text-sm motion-reduce:transition-none"
-            )}
-            download="monitors.json"
-            href={
-              "data:application/json;charset=utf-8," +
-              encodeURIComponent(report)
-            }
-          >
-            <ArrowDownToLine />
-            {exportLabel}
-          </a>
+          report && (
+            <a
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "h-9 gap-2 px-3 text-sm motion-reduce:transition-none"
+              )}
+              download="monitors.json"
+              href={
+                "data:application/json;charset=utf-8," +
+                encodeURIComponent(report)
+              }
+            >
+              <ArrowDownToLine />
+              {exportLabel}
+            </a>
+          )
         }
         {...header}
         id="overview"
       />
       <KpiRow01 {...metrics} />
       <ChartCard01 {...chart} id="performance" />
-      <DataTable01 rows={sampleMonitors} {...monitors} id="monitors" />
+      <DataTable01 {...monitors} rows={rows} id="monitors" />
     </Sidebar01>
   )
 }

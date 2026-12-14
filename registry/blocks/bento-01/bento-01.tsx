@@ -16,7 +16,7 @@ function FloorPlan() {
     <svg
       viewBox="0 0 440 212"
       aria-hidden="true"
-      className="mx-auto w-full max-w-lg text-primary"
+      className="mx-auto w-full max-w-lg text-foreground"
       stroke="currentColor"
       fill="none"
     >
@@ -67,18 +67,18 @@ export function Bento01({
   return (
     <SectionShell id={id} contentClassName="md:gap-y-10">
       <SectionHeader title={title} eyebrow={eyebrow} />
-      <div className="col-span-full grid gap-4 md:grid-cols-2 lg:gap-6">
+      <div className="col-span-full grid gap-4 md:grid-cols-2 md:gap-x-8 lg:gap-x-14">
         {services.map(({ title, description, illustration }, index) => (
           <article
             key={title}
-            className="flex min-w-0 flex-col justify-center gap-3 rounded-xl border p-6 wrap-anywhere first:bg-muted/30 md:first:row-span-2 lg:p-8"
+            className="flex min-w-0 flex-col justify-center gap-3 border-t py-6 wrap-anywhere first:rounded-lg first:border-0 first:bg-muted/50 first:px-6 md:first:row-span-2 lg:py-8 lg:first:px-8"
           >
             {illustration && (
               <div className="mb-3" aria-hidden="true">
                 {illustration}
               </div>
             )}
-            <span className="font-mono text-xs text-primary tabular-nums">
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
               0{index + 1}
             </span>
             <h3 className="font-heading text-2xl font-semibold tracking-heading">

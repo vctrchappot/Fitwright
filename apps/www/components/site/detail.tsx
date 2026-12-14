@@ -34,6 +34,8 @@ export function Detail({ item }: { item: Item }) {
   const [selectedWidth, setWidth] = useState<number>()
   const width = selectedWidth ?? autoWidth
   const [preset, setPreset] = useState("default")
+  const [state, setState] = useState("ready")
+  const table = item.name === "data-table-01" || item.name === "dashboard"
   const origin = useOrigin()
   const template = item.category === "Template"
   const prompt = `Add Fitwright's ${item.title} to this project. Read ${origin}/docs and ${origin}${item.source}. Check for Tailwind v4 and shadcn Base UI. Merge "@fitwright": "${origin}/r/{name}.json" into components.json registries. If no Fitwright preset is installed, review global CSS changes before adding @fitwright/preset-${preset}. Run ${item.command}. Import ${item.component} from "@/components/fitwright/${item.name}/${item.name}". Adapt the typed props, replace demo links and content, preserve semantic tokens and check mobile and dark mode.`
@@ -74,6 +76,19 @@ export function Detail({ item }: { item: Item }) {
               </option>
             ))}
           </select>
+          {table && (
+            <select
+              aria-label="Monitor table state"
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              value={state}
+              onChange={(e) => setState(e.target.value)}
+            >
+              <option value="ready">Populated</option>
+              <option value="loading">Loading</option>
+              <option value="empty">Empty</option>
+              <option value="error">Error</option>
+            </select>
+          )}
           <div className="flex items-center gap-1">
             {sizes.map(({ icon: Icon, width: w, label }) => (
               <button
@@ -92,7 +107,7 @@ export function Detail({ item }: { item: Item }) {
             </span>
           </div>
           <a
-            href={`/preview/${item.name}?preset=${preset}`}
+            href={`/preview/${item.name}?preset=${preset}${table ? "&state=" + state : ""}`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex size-9 items-center justify-center rounded-lg hover:bg-muted"
@@ -110,6 +125,7 @@ export function Detail({ item }: { item: Item }) {
             title={item.title}
             width={width}
             preset={preset}
+            state={table ? state : undefined}
           />
         </div>
       </div>

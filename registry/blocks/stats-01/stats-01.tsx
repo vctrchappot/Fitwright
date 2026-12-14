@@ -21,13 +21,13 @@ export function Stats01({
       id={id}
       aria-label={label}
       spacing="compact"
-      className="border-y bg-muted/30"
+      className="border-y"
     >
       <dl className="col-span-full grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-4 md:gap-x-6">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="flex min-w-0 flex-col-reverse gap-2 wrap-anywhere"
+            className="flex min-w-0 flex-col-reverse gap-2 wrap-anywhere md:border-l md:pl-6 md:first:border-0 md:first:pl-0"
           >
             <dt className="text-sm tracking-copy text-muted-foreground">
               {stat.label}

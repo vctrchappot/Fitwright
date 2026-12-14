@@ -7,6 +7,7 @@ type Report = {
   endpoint: string
   timestamp: string
   unit: string
+  summaryLabel?: string
   regions: readonly { name: string; latency: number }[]
 }
 
@@ -20,35 +21,68 @@ export type FeatureSplit01Props = {
   action?: { label: string; href: string } | null
 }
 
-function LatencyReport({ endpoint, timestamp, unit, regions }: Report) {
+function LatencyReport({
+  endpoint,
+  timestamp,
+  unit,
+  regions,
+  summaryLabel = "Regional spread",
+}: Report) {
   const max = Math.max(1, ...regions.map(({ latency }) => latency))
+  const readings = regions.map((r) => r.latency)
+  const spread = readings.length
+    ? Math.max(...readings) - Math.min(...readings)
+    : 0
   return (
-    <figure className="rounded-xl border bg-card text-card-foreground">
+    <figure className="overflow-hidden rounded-xl border bg-card text-card-foreground">
       <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4 font-mono text-xs tabular-nums sm:px-6 lg:px-8">
-        <span className="wrap-anywhere">{endpoint}</span>
+        <span className="flex items-center gap-2 wrap-anywhere">
+          <svg
+            aria-hidden="true"
+            className="size-4 text-primary"
+            stroke="currentColor"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth="2"
+          >
+            <path d="M1 12h6l3-9 4 18 3-9h6" />
+          </svg>
+          {endpoint}
+        </span>
         <span className="text-muted-foreground">{timestamp}</span>
       </figcaption>
-      <dl className="space-y-5 p-5 sm:p-6 lg:p-8">
+      <dl className="divide-y px-5 sm:px-6 lg:px-8">
         {regions.map(({ name, latency }) => (
-          <div key={name} className="relative pb-4">
-            <dt className="pr-24 text-sm font-medium tracking-copy">{name}</dt>
-            <dd>
-              <span className="absolute top-0 right-0 font-mono text-xs tabular-nums">
+          <div
+            key={name}
+            className="grid grid-cols-[minmax(0,1fr)_1fr] items-center gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_2fr]"
+          >
+            <dt className="text-sm font-medium tracking-copy">{name}</dt>
+            <dd className="flex items-center justify-between gap-3">
+              <div aria-hidden="true" className="flex h-5 flex-1 gap-0.5">
+                {Array.from({ length: 24 }, (_, i) => (
+                  <span
+                    key={i}
+                    data-active={i < Math.round((latency / max) * 24)}
+                    className="flex-1 rounded-sm bg-muted data-[active=true]:bg-primary"
+                  />
+                ))}
+              </div>
+              <span className="w-12 text-right font-mono text-xs tabular-nums">
                 {latency} {unit}
               </span>
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-2 overflow-hidden rounded-sm bg-muted"
-              >
-                <div
-                  className="h-full rounded-sm bg-primary"
-                  style={{ width: `${(100 * latency) / max}%` }}
-                />
-              </div>
             </dd>
           </div>
         ))}
       </dl>
+      {regions.length > 1 && (
+        <div className="flex items-center justify-between border-t bg-muted/40 px-5 py-4 text-sm tracking-copy text-muted-foreground sm:px-6 lg:px-8">
+          <span>{summaryLabel}</span>
+          <span className="font-mono font-medium text-foreground tabular-nums">
+            {Number(spread.toFixed(2))} {unit}
+          </span>
+        </div>
+      )}
     </figure>
   )
 }

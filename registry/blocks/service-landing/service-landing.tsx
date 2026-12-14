@@ -23,7 +23,7 @@ export type ServiceLandingProps = {
 export function ServiceLanding({
   brand = { label: "Linden", href: "#studio" },
   mark = (
-    <svg viewBox="0 0 32 32" className="size-7 fill-primary">
+    <svg viewBox="0 0 32 32" className="size-7 fill-foreground">
       <path d="M2 28V12L16 4v24h-5V13l-4 2v13zm17 0V5l11 7v16h-5V15l-6-4z" />
     </svg>
   ),
@@ -41,7 +41,7 @@ export function ServiceLanding({
     { label: "FAQ", href: "#faq" },
   ]
   return (
-    <>
+    <div className="[--primary-foreground:var(--background)] [--primary:var(--foreground)]">
       <Navbar01
         brand={brand}
         mark={mark}
@@ -77,6 +77,34 @@ export function ServiceLanding({
         />
         <Cta01
           id="contact"
+          backdrop={
+            <svg
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 size-full text-foreground opacity-10"
+              viewBox="0 0 1280 360"
+              fill="none"
+              stroke="currentColor"
+              preserveAspectRatio="xMidYMid slice"
+            >
+              {[0, 1].map((side) => (
+                <g
+                  key={side}
+                  transform={
+                    side ? "translate(1280 360) rotate(180)" : undefined
+                  }
+                >
+                  <path
+                    strokeWidth="4"
+                    d="M-20 72H190V272H96V180H-20 M190 72H300V0 M96 272H-20"
+                  />
+                  <path d="M96 180h44a44 44 0 0 1-44 44M0 36H190M190 28v16M222 72v200M214 72h16m-16 200h16" />
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <path key={i} d={`M${i * 8} 80v92`} />
+                  ))}
+                </g>
+              ))}
+            </svg>
+          }
           title="Tell us about your project"
           description="Send us the location and a few lines about what you want to change."
           action={{
@@ -93,6 +121,6 @@ export function ServiceLanding({
         notice={`© ${brand.label}`}
         {...footer}
       />
-    </>
+    </div>
   )
 }

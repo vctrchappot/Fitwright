@@ -40,12 +40,18 @@ service works. Each example should make a claim the next example can prove.
    after running `pnpm check`. Also inspect the width where a sidebar or
    column first appears. Check one line above and below the fold.
 
-## Next improvements
+## Template details to preserve
 
-- Give the service template its own visual identity through project-specific
-  imagery and captions. Keep the same tokens and controls across the library.
-- Make short blocks easier to compare. A navigation bar or page header can
-  use a shorter preview frame than a sign-up form.
-- Show empty, loading and error states alongside populated app examples.
-  Use the same row height, panel edges and heading positions so a change of
-  state keeps the reader oriented.
+- The studio pairs a warm courtyard rendering with a monochrome drawing.
+  Keep the caption and switch in place when the illustration changes.
+- The monitoring report shows the gap between the slowest and fastest
+  region. The visible measurements and their unit should explain the bars.
+- The plan finder keeps a line for the annual saving so the main action
+  stays still when billing changes. Set each tier’s `annualNote` alongside
+  its price when customising the plans.
+- The dashboard and monitor table detail pages have a table state selector.
+  Check loading, empty, error and populated views. A failed search should
+  keep search available. A failed request should offer the supplied recovery
+  action and hide the default export link.
+- Compare navigation, headers and other short blocks in shorter frames.
+  Keep adjacent cards aligned at both catalogue widths.
