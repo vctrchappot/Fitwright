@@ -24,7 +24,8 @@ export function SectionShell({
     <Tag
       data-slot="section-shell"
       className={cn(
-        "relative isolate",
+        "relative isolate antialiased [&_.lucide]:stroke-[1.75]",
+        "motion-safe:[&_a]:transition-[color,background-color,filter]",
         !fullWidth && "px-gutter",
         spacing === "section" && "py-section",
         spacing === "compact" && "py-8 sm:py-10",
@@ -36,7 +37,7 @@ export function SectionShell({
       <div
         className={cn(
           !fullWidth &&
-            "mx-auto grid max-w-page grid-cols-12 gap-x-4 gap-y-8 md:gap-x-6",
+            "mx-auto grid max-w-page grid-cols-12 gap-x-4 gap-y-7 md:gap-x-6 md:gap-y-9",
           contentClassName
         )}
       >

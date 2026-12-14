@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { SectionShell } from "@/registry/blocks/section-shell/section-shell"
@@ -28,12 +29,15 @@ export function Cta02({
         <a
           className={cn(
             buttonVariants(),
-            "h-11 bg-background px-5 text-foreground hover:bg-background hover:underline motion-reduce:transition-none"
+            "group h-11 bg-background px-5 text-foreground hover:bg-background hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none"
           )}
           href={action.href}
         >
           {action.label}
-          <span aria-hidden="true">↗</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+          />
         </a>
       </div>
     </SectionShell>

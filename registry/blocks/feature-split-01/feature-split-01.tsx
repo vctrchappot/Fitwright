@@ -64,7 +64,7 @@ function LatencyReport({
                   <span
                     key={i}
                     data-active={i < Math.round((latency / max) * 24)}
-                    className="flex-1 rounded-sm bg-muted data-[active=true]:bg-primary"
+                    className="flex-1 rounded-sm bg-muted data-[active=true]:bg-chart-1"
                   />
                 ))}
               </div>

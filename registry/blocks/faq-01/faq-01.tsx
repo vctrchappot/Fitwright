@@ -58,7 +58,7 @@ export function Faq01({
       <Accordion className="col-span-full min-w-0 motion-reduce:**:animate-none! lg:col-span-7">
         {items.map(({ question, answer }) => (
           <AccordionItem key={question} value={question}>
-            <AccordionTrigger className="items-center gap-4 py-4 text-base tracking-copy motion-reduce:transition-none sm:py-5">
+            <AccordionTrigger className="items-center gap-4 py-4 text-base tracking-copy hover:text-muted-foreground hover:no-underline motion-reduce:transition-none sm:py-5">
               {question}
             </AccordionTrigger>
             <AccordionContent className="max-w-prose pb-5 text-base leading-relaxed tracking-copy text-muted-foreground">

@@ -66,7 +66,7 @@ export function ChartCard01({
               {title}
             </h2>
             <p className="mt-1.5 flex flex-wrap items-baseline gap-2 font-mono text-sm tabular-nums">
-              <strong className="font-medium text-primary">
+              <strong className="font-medium text-chart-1">
                 {values[focus]} {unit}
               </strong>
               <span className="text-xs text-muted-foreground">
@@ -124,7 +124,7 @@ export function ChartCard01({
               <svg
                 viewBox="0 0 1000 200"
                 preserveAspectRatio="none"
-                className="size-full overflow-visible text-primary"
+                className="size-full overflow-visible text-chart-1"
                 fill="none"
               >
                 <defs>
@@ -156,11 +156,11 @@ export function ChartCard01({
                 />
               </svg>
               <span
-                className="absolute inset-y-0 border-l border-dashed border-primary/50"
+                className="absolute inset-y-0 border-l border-dashed border-chart-1/50"
                 style={{ left: x(focus) / 10 + "%" }}
               />
               <span
-                className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-card bg-primary"
+                className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-lg border-2 border-card bg-chart-1"
                 style={{
                   left: x(focus) / 10 + "%",
                   top: y(values[focus]) / 2 + "%",

@@ -23,6 +23,20 @@ service works. Each example should make a claim the next example can prove.
 | [ShadcnBlocks](https://www.shadcnblocks.com/blocks) | How category browsing supports discovery | Name blocks by purpose and let visitors filter before inspecting a full example. |
 | [Launch UI](https://www.launchuicomponents.com/) | How complete product views and theme choices support evaluation | Show a composed workspace up front. Check the same example across every preset. |
 
+## Visual hierarchy and interaction
+
+- Use primary for actions, chart-1 for plotted readings and chart-2 for
+  healthy monitors. Pair status marks with a label so the monochrome preset
+  communicates the same information. Use sidebar-accent for the current row.
+- Use SectionHeader for marketing titles. Keep supporting copy to about
+  50 characters per line. Reserve mono for labels, measurements and code.
+- Keep Lucide controls at a consistent stroke weight. Hide decorative arrows
+  from assistive technology and give icon-only buttons an accessible name.
+- Keep the frame stable when changing views. Fade between related views in
+  200 ms and show the new view immediately with reduced motion.
+- Check the full path from a filtered gallery to the install command. Reload
+  the detail page, check the selected preset and return to the same results.
+
 ## Review a new block
 
 1. **Read the thumbnail.** Identify the main object before reading the title.

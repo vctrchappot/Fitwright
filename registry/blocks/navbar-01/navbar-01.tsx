@@ -57,7 +57,7 @@ export function Navbar01({
         {links.map(({ label, href }) => (
           <li key={href}>
             <a
-              className="inline-flex min-h-8 items-center underline-offset-4 hover:text-foreground hover:underline"
+              className="inline-flex min-h-8 items-center hover:text-foreground"
               href={href}
             >
               {label}
@@ -73,7 +73,7 @@ export function Navbar01({
             className={cn(
               buttonVariants({
                 className:
-                  "h-10 px-4 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+                  "h-10 px-4 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none",
               })
             )}
           >

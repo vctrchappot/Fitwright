@@ -96,7 +96,7 @@ export function Navbar02({
             onClick={() => setOpen(false)}
             className={cn(
               buttonVariants(),
-              "h-10 px-2 hover:bg-primary hover:underline motion-reduce:transition-none sm:px-5"
+              "h-10 px-2 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none sm:px-5"
             )}
             href={action.href}
           >

@@ -16,6 +16,9 @@
           "type": "registry:component",
           "target": "@components/fitwright/cta-02/cta-02.tsx"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     }
   ]

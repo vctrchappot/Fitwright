@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useRef } from "react"
+import { filterSuffix, updateOptions, useViewOptions } from "./view-options"
 import { ArrowUpRight, Search, X, LayoutGrid } from "lucide-react"
 import type { Item } from "@/lib/catalog"
 import { CopyButton } from "./copy"
@@ -38,8 +39,47 @@ const compact = new Set([
 ])
 
 export function Gallery({ items }: { items: Item[] }) {
-  const [query, setQuery] = useState("")
-  const [category, setCategory] = useState("All blocks")
+  const options = useViewOptions()
+  const query = options.get("q") ?? ""
+  const categories = ["All blocks", ...new Set(items.map((i) => i.category))]
+  const category =
+    categories.find((label) => label === options.get("category")) ??
+    "All blocks"
+  const suffix = filterSuffix(query, category === "All blocks" ? "" : category)
+  const search = useRef<HTMLInputElement>(null)
+  function filter(changes: Record<string, string>) {
+    const grid = document.getElementById("blocks")
+    if (grid && grid.getBoundingClientRect().top < 0) grid.scrollIntoView()
+    updateOptions(changes)
+  }
+  function reset() {
+    filter({ q: "", category: "" })
+    search.current?.focus()
+  }
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if (
+        event.key !== "/" ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.defaultPrevented
+      )
+        return
+      if (
+        event.target instanceof HTMLElement &&
+        (event.target.isContentEditable ||
+          event.target.closest("input,textarea,select"))
+      )
+        return
+      event.preventDefault()
+      document.getElementById("blocks")?.scrollIntoView()
+      search.current?.focus({ preventScroll: true })
+      search.current?.select()
+    }
+    window.addEventListener("keydown", focusSearch)
+    return () => window.removeEventListener("keydown", focusSearch)
+  }, [])
   const ordered = [
     ...items.filter((i) => !compact.has(i.name)),
     ...items.filter((i) => compact.has(i.name)),
@@ -54,37 +94,80 @@ export function Gallery({ items }: { items: Item[] }) {
   )
   return (
     <>
-      <div className="mb-6 flex flex-col-reverse justify-between gap-4 border-t pt-6 xl:flex-row xl:items-center">
-        <div className="flex flex-wrap gap-1">
-          {["All blocks", ...new Set(items.map((i) => i.category))].map(
-            (label) => (
+      <div id="blocks" className="scroll-mt-5" />
+      <div className="mb-6 border-t bg-background xl:sticky xl:top-0 xl:z-20 xl:mb-1">
+        <div className="flex flex-col-reverse justify-between gap-3 pt-5 xl:flex-row xl:items-center xl:pb-5">
+          <div
+            role="group"
+            aria-label="Filter by category"
+            className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap"
+          >
+            {categories.map((label) => (
               <button
                 key={label}
                 aria-pressed={label === category}
-                onClick={() => setCategory(label)}
-                className="flex h-9 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background sm:px-2.5"
+                onClick={() =>
+                  filter({ category: label === "All blocks" ? "" : label })
+                }
+                className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-[0.8125rem] font-medium tracking-copy text-muted-foreground hover:bg-muted aria-pressed:bg-secondary aria-pressed:text-foreground max-[360px]:text-xs sm:min-h-9 sm:px-2.5 sm:text-sm"
               >
                 {label === "All blocks" && (
                   <LayoutGrid className="hidden size-4 sm:block" />
                 )}
                 {label}
               </button>
-            )
-          )}
+            ))}
+          </div>
+          <div className="flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring xl:w-52">
+            <Search className="size-4" />
+            <input
+              type="search"
+              ref={search}
+              aria-keyshortcuts="/"
+              aria-label="Search blocks"
+              value={query}
+              onChange={(e) => filter({ q: e.target.value })}
+              className="min-w-0 flex-1 text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+              placeholder="Search blocks…"
+            />
+            {query ? (
+              <button
+                onClick={() => {
+                  filter({ q: "" })
+                  search.current?.focus()
+                }}
+                aria-label="Clear search"
+              >
+                <X className="size-4" />
+              </button>
+            ) : (
+              <kbd
+                aria-hidden="true"
+                className="hidden rounded-sm border px-1.5 font-mono text-xs sm:block"
+              >
+                /
+              </kbd>
+            )}
+          </div>
         </div>
-        <div className="flex h-10 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring xl:w-52">
-          <Search className="size-4" />
-          <input
-            type="search"
-            aria-label="Search blocks"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="min-w-0 flex-1 text-foreground outline-none placeholder:text-muted-foreground"
-            placeholder="Search blocks…"
-          />
-          {query && (
-            <button onClick={() => setQuery("")} aria-label="Clear search">
-              <X className="size-4" />
+        <div
+          role="status"
+          className={
+            suffix
+              ? "flex items-center gap-3 pt-3 text-sm text-muted-foreground xl:pt-0 xl:pb-4"
+              : "sr-only"
+          }
+        >
+          <span>
+            {visible.length} {visible.length === 1 ? "block" : "blocks"}
+          </span>
+          {suffix && (
+            <button
+              type="button"
+              className="cursor-pointer text-foreground hover:underline"
+              onClick={reset}
+            >
+              Clear filters
             </button>
           )}
         </div>
@@ -94,12 +177,12 @@ export function Gallery({ items }: { items: Item[] }) {
           <article
             hidden={!visible.includes(i)}
             key={i.name}
-            className="group relative min-w-0 rounded-xl"
+            className="group relative min-w-0 scroll-mt-32 rounded-xl"
           >
             <div
               inert
               aria-hidden="true"
-              className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] transition-colors group-hover:border-primary/50 ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
+              className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] group-hover:border-primary/30 motion-safe:transition-colors ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
             >
               <Frame
                 name={i.name}
@@ -108,18 +191,18 @@ export function Gallery({ items }: { items: Item[] }) {
                 width={previewWidths[i.name] ?? 1120}
               />
             </div>
-            <div className="flex items-center justify-between gap-2 pt-3">
+            <div className="flex items-center justify-between gap-2 pt-4">
               <div>
-                <h2 className="font-semibold tracking-copy">
+                <h2 className="font-medium tracking-copy">
                   <Link
                     className="flex items-center gap-2 group-hover:text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2"
-                    href={i.path}
+                    href={i.path + suffix}
                   >
                     {i.title}
-                    <ArrowUpRight className="size-4 opacity-0 group-hover:opacity-100" />
+                    <ArrowUpRight className="size-4 text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:transition-[opacity,translate] motion-safe:group-hover:translate-x-0" />
                   </Link>
                 </h2>
-                <p className="mt-0.5 text-sm tracking-copy text-muted-foreground">
+                <p className="mt-1 text-[0.8125rem] tracking-copy text-muted-foreground">
                   {i.category} · {i.name}
                 </p>
               </div>
@@ -155,15 +238,21 @@ export function Gallery({ items }: { items: Item[] }) {
       </div>
       {!visible.length && (
         <div className="rounded-xl border border-dashed py-20 text-center">
-          <p>No blocks found.</p>
+          <Search
+            aria-hidden="true"
+            className="mx-auto mb-4 size-6 text-muted-foreground"
+          />
+          <h2 className="font-heading text-xl font-medium tracking-heading">
+            No blocks found
+          </h2>
+          <p className="mx-auto mt-2 max-w-sm px-4 text-sm leading-6 text-muted-foreground">
+            Try a shorter search or choose another category.
+          </p>
           <button
-            className="mt-3 cursor-pointer text-primary underline"
-            onClick={() => {
-              setQuery("")
-              setCategory("All blocks")
-            }}
+            className="mt-5 cursor-pointer rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+            onClick={reset}
           >
-            Clear filters
+            Show all blocks
           </button>
         </div>
       )}

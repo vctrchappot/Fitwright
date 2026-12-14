@@ -11,30 +11,30 @@ export default function Home() {
     <>
       <Header />
       <main className="mx-auto max-w-page px-gutter pb-20">
-        <div className="grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[5fr_7fr] lg:gap-12 lg:py-16">
+        <div className="grid items-center gap-8 py-section lg:grid-cols-[5fr_7fr] lg:gap-12">
           <div>
             <p className="mb-5 flex items-center gap-2 text-sm font-medium tracking-copy text-muted-foreground">
-              <span className="size-2 rounded-lg bg-primary" />
+              <span className="size-1.5 rounded-lg bg-chart-2" />
               {blocks.length} free blocks for shadcn/ui
             </p>
-            <h1 className="max-w-[12ch] font-heading text-[clamp(2.75rem,5vw,4.375rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance">
+            <h1 className="max-w-[12ch] font-heading text-[clamp(2.625rem,5vw,4rem)] leading-[1.06] font-[550] tracking-[-0.045em] text-balance">
               Blocks that fit together.
             </h1>
-            <p className="mt-5 max-w-sm text-base leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-lg">
+            <p className="mt-4 max-w-sm text-base leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-[1.0625rem]">
               Build your landing page, sign-in flow and dashboard with one set
               of editable React components.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5 text-sm font-medium tracking-copy">
               <Link
                 href="/templates"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-4 text-background hover:underline"
+                className="group inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-primary-foreground hover:opacity-90"
               >
                 Explore templates
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/docs"
-                className="inline-flex h-11 items-center gap-1.5 underline-offset-4 hover:underline"
+                className="group inline-flex h-11 items-center gap-1.5 underline-offset-4 hover:underline"
               >
                 Installation guide
                 <ArrowUpRight className="size-4" />
@@ -45,10 +45,10 @@ export default function Home() {
             href="/blocks/dashboard"
             className="group relative block aspect-[1.8] min-w-0 overflow-clip rounded-2xl border bg-muted focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="absolute inset-0 bg-linear-to-tr from-primary/15 via-primary/5 to-background" />
+            <div className="absolute inset-0 bg-linear-to-tr from-chart-1/10 via-muted to-background" />
             <div className="absolute inset-x-[5%] top-[8%] flex items-center justify-between text-sm font-medium tracking-copy">
               <span>Monitoring dashboard</span>
-              <ArrowUpRight className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
             </div>
             <div
               inert

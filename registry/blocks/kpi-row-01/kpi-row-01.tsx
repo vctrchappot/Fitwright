@@ -26,7 +26,7 @@ function Sparkline({ values }: { values: readonly number[] }) {
     <svg
       aria-hidden="true"
       viewBox="0 0 96 40"
-      className="w-24 max-w-[36%] shrink-0 text-primary"
+      className="w-24 max-w-[36%] shrink-0 text-chart-1"
     >
       <polyline
         points={points}

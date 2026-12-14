@@ -120,7 +120,7 @@ export function SettingsForm01({
     </Button>
   )
   const heading =
-    "flex items-center gap-2.5 font-heading text-lg font-semibold tracking-heading [&_svg]:size-4 [&_svg]:text-muted-foreground"
+    "flex items-center gap-2.5 font-heading text-base font-semibold tracking-heading [&_svg]:size-4 [&_svg]:text-muted-foreground"
   return (
     <SectionShell spacing="none" className="pb-8">
       <form
@@ -187,7 +187,7 @@ export function SettingsForm01({
           </section>
           <section
             id="notifications"
-            className="rounded-xl border bg-card px-5 pt-5 pb-1 text-card-foreground sm:px-6 sm:pt-6"
+            className="rounded-xl border bg-card px-5 pt-5 pb-1 text-card-foreground sm:px-6 sm:pt-6 sm:pb-2"
           >
             <h2 className={heading}>
               <Bell aria-hidden="true" />
@@ -333,7 +333,7 @@ export function SettingsForm01({
               <Button
                 type="submit"
                 disabled={!dirty || pending || invalid || duplicate !== -1}
-                className="h-10 px-4 hover:bg-primary hover:underline motion-reduce:transition-none"
+                className="h-10 px-4 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none"
               >
                 {pending ? text.saving : text.save}
               </Button>

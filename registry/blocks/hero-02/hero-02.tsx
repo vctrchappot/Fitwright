@@ -1,3 +1,4 @@
+import { ArrowDownRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { courtyard } from "./courtyard"
@@ -143,14 +144,15 @@ export function Hero02({
             className={cn(
               buttonVariants({
                 className:
-                  "mt-7 h-11 gap-3 bg-foreground px-5 text-background underline-offset-4 hover:bg-foreground hover:underline motion-reduce:transition-none",
+                  "group mt-7 h-11 gap-3 bg-foreground px-5 text-background hover:bg-foreground hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none",
               })
             )}
           >
             {action.label}
-            <span role="img" aria-label="Courtyard house model">
-              ↘
-            </span>
+            <ArrowDownRight
+              aria-hidden="true"
+              className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:translate-y-0.5"
+            />
           </a>
         )}
       </div>

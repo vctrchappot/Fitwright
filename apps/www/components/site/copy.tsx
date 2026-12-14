@@ -50,6 +50,14 @@ export function CopyButton({
       >
         <Icon aria-hidden="true" className="size-4" />
         {!compact && text}
+        {compact && state === "done" && (
+          <span
+            role="status"
+            className="pointer-events-none absolute right-0 bottom-full mb-1 rounded-md bg-foreground px-2 py-1 text-xs text-background"
+          >
+            Copied
+          </span>
+        )}
       </button>
       {state === "error" && (
         <textarea
@@ -69,7 +77,7 @@ export function Snippet({ value, label }: { value: string; label: string }) {
     <div className="flex min-w-0 items-start justify-between gap-2 rounded-lg border bg-muted/40 p-2">
       <pre
         tabIndex={0}
-        className="overflow-x-auto p-2 font-mono text-[13px] leading-6"
+        className="min-w-0 p-2 font-mono text-[13px] leading-6 wrap-anywhere whitespace-pre-wrap"
       >
         <code>{value}</code>
       </pre>

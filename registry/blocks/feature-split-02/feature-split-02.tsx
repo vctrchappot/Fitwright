@@ -86,7 +86,7 @@ export function FeatureSplit02({
           {updates.map((item) => (
             <div
               key={item.stage}
-              className="col-start-1 row-start-1 min-w-0 wrap-anywhere aria-hidden:invisible"
+              className="col-start-1 row-start-1 min-w-0 wrap-anywhere aria-hidden:invisible aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:ease-out"
               aria-hidden={item !== update}
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4">

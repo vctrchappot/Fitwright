@@ -40,3 +40,17 @@ for (const mode of ["light", "dark"]) {
     ).toHaveAttribute("href", "mailto:studio@example.com")
   })
 }
+
+test("project view respects motion preferences", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/preview/service-landing")
+  const panel = page.locator("#studio picture")
+  await expect(panel).toHaveCSS("transition-property", "opacity")
+  await expect(panel).toHaveCSS("transition-duration", "0.2s")
+  await page.getByRole("button", { name: "Drawing" }).click()
+  await expect(panel).toHaveCSS("opacity", "0")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await expect(panel).toHaveCSS("transition-duration", "0s")
+  await page.getByRole("button", { name: "Render" }).click()
+  await expect(panel).toHaveCSS("opacity", "1")
+})

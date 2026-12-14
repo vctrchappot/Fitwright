@@ -210,7 +210,7 @@ export function Pricing02({
               href={period ? (action.annualHref ?? action.href) : action.href}
               className={cn(
                 buttonVariants(),
-                "h-11 hover:bg-primary hover:underline motion-reduce:transition-none"
+                "h-11 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none"
               )}
             >
               {action.label}

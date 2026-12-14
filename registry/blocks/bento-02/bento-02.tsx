@@ -8,7 +8,7 @@ function Routes() {
       viewBox="0 0 400 210"
       fill="none"
       stroke="currentColor"
-      className="h-full w-full text-primary"
+      className="h-full w-full text-chart-1"
     >
       <g opacity=".32">
         {Array.from({ length: 9 }, (_, i) => (
@@ -43,7 +43,7 @@ function Pulse() {
   return (
     <svg
       viewBox="0 0 360 128"
-      className="size-full text-primary"
+      className="size-full text-chart-1"
       fill="none"
       stroke="currentColor"
     >
@@ -66,7 +66,7 @@ function HistoryBars() {
       {Array.from({ length: 30 }, (_, i) => (
         <span
           key={i}
-          className="h-1/3 flex-1 rounded-sm bg-primary data-[gap=true]:h-1/6 data-[gap=true]:opacity-30"
+          className="h-1/3 flex-1 rounded-sm bg-chart-1 data-[gap=true]:h-1/6 data-[gap=true]:opacity-30"
           data-gap={i === 12 || i === 13}
         />
       ))}

@@ -4,7 +4,7 @@ export const presets = [
   {
     "name": "default",
     "title": "Fitwright default",
-    "description": "Inter and JetBrains Mono, neutral zinc surfaces, one blue accent, 10px radius. The preset every block is designed in first."
+    "description": "Inter and Geist Mono, cool graphite surfaces, ink buttons and iris charts, 8px radius. The preset every block is designed in first."
   },
   {
     "name": "geist",

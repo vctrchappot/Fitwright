@@ -33,7 +33,7 @@ const steps = [
             {city}
             <svg
               viewBox="0 0 64 24"
-              className="h-5 w-12 shrink text-primary"
+              className="h-5 w-12 shrink text-chart-1"
               fill="none"
             >
               <path d={line} stroke="currentColor" strokeWidth="1.5" />
@@ -66,13 +66,13 @@ const steps = [
             <span
               key={i}
               data-failed={i >= 15}
-              className="flex-1 rounded-sm bg-primary/25 data-[failed=true]:bg-primary"
+              className="flex-1 rounded-sm bg-chart-1/25 data-[failed=true]:bg-chart-1"
               style={{ height: h }}
             />
           ))}
         </div>
         <div className="flex items-center gap-2 text-xs tracking-copy text-muted-foreground">
-          <span className="size-2 rounded-lg bg-primary" />
+          <span className="size-2 rounded-lg bg-chart-1" />
           Timeout in 2 regions
         </div>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Inter, JetBrains_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -9,10 +9,6 @@ import { cn } from "@/lib/utils"
 // variable; presets.css maps them into --font-sans and --font-mono.
 // A user's app loads only its preset's fonts, straight into those slots.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-})
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
@@ -21,7 +17,6 @@ const geist = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
-  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -41,7 +36,6 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         inter.variable,
-        jetbrainsMono.variable,
         geist.variable,
         geistMono.variable
       )}

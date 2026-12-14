@@ -34,7 +34,16 @@ import navbar from "@/registry/blocks/navbar-01/registry.json"
 import footer from "@/registry/blocks/footer-01/registry.json"
 import landing from "@/registry/blocks/saas-landing/registry.json"
 
-function entry(chunk: typeof hero, category: string, component: string) {
+type CatalogChunk = {
+  items: {
+    name: string
+    title: string
+    description: string
+    registryDependencies: string[]
+  }[]
+}
+
+function entry(chunk: CatalogChunk, category: string, component: string) {
   const { name, title, description, registryDependencies } = chunk.items[0]
   return {
     name,

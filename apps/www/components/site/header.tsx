@@ -15,21 +15,21 @@ export function Header() {
   const { resolvedTheme, setTheme } = useTheme()
   return (
     <header className="border-b">
-      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-3 px-gutter py-3 sm:gap-x-6 lg:gap-x-10">
+      <div className="mx-auto flex max-w-page flex-wrap items-center gap-x-3 px-gutter py-3.5 sm:gap-x-6 lg:gap-x-10">
         <Link
           href="/"
-          className="flex items-center gap-2 font-heading text-[1.4rem] font-semibold tracking-heading"
+          className="flex items-center gap-2 font-heading text-xl font-semibold tracking-heading"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 32 32"
-            className="size-8 fill-primary"
+            className="size-7 fill-primary"
           >
             <path d="M2 8 16 1l14 7-14 7zM2 12l12 6v13L2 25zm16 6 12-6v6l-12 6z" />
           </svg>
           Fitwright
         </Link>
-        <nav className="order-last flex w-full gap-6 pt-3 text-sm font-medium sm:order-none sm:w-auto sm:pt-0">
+        <nav className="order-last flex w-full gap-5 pt-3 text-sm font-medium tracking-copy sm:order-none sm:w-auto sm:pt-0">
           {Object.entries({
             Blocks: "/",
             Templates: "/templates",
@@ -65,7 +65,7 @@ export function Header() {
           </button>
           <Link
             href="/docs"
-            className="flex h-9 items-center gap-2 rounded-lg bg-foreground px-3 text-sm font-medium text-background hover:underline sm:px-4"
+            className="flex h-9 items-center gap-2 rounded-lg bg-primary px-3 text-sm font-medium tracking-copy text-primary-foreground hover:opacity-90 sm:px-4"
           >
             Get started <ArrowUpRight className="size-4" />
           </Link>

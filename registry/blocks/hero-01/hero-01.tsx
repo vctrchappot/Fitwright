@@ -1,3 +1,4 @@
+import { Activity, ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -30,7 +31,7 @@ function Ridges({ readings }: Pick<Hero01Props, "readings">) {
         aria-hidden="true"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
-        className="absolute inset-0 size-full text-primary"
+        className="absolute inset-0 size-full text-chart-1"
         fill="none"
         stroke="currentColor"
       >
@@ -58,8 +59,8 @@ function Ridges({ readings }: Pick<Hero01Props, "readings">) {
               <span className="rounded-md border bg-background px-2 py-1 font-mono text-xs tabular-nums">
                 {reading}
               </span>
-              <span className="h-7 border-l border-dashed border-primary/60 sm:h-16" />
-              <span className="size-3 rounded-2xl border-2 border-background bg-primary outline outline-primary/40" />
+              <span className="h-7 border-l border-dashed border-chart-1/60 sm:h-16" />
+              <span className="size-3 rounded-2xl border-2 border-background bg-chart-1 outline outline-chart-1/40" />
             </div>
           ))}
         </div>
@@ -99,16 +100,7 @@ export function Hero01({
         eyebrow={
           eyebrow && (
             <>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="size-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M1 12h6l3-9 4 18 3-9h6" />
-              </svg>
+              <Activity aria-hidden="true" className="size-4 text-chart-1" />
               {eyebrow}
             </>
           )
@@ -124,20 +116,15 @@ export function Hero01({
               className={cn(
                 buttonVariants({
                   className:
-                    "h-11 gap-3 px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+                    "group h-11 gap-2.5 px-5 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none",
                 })
               )}
             >
               {primary.label}
-              <svg
+              <ArrowRight
                 aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" />
-              </svg>
+                className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+              />
             </a>
           )}
           {secondary && (

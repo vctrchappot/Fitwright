@@ -27,6 +27,9 @@
           "type": "registry:component",
           "target": "@components/fitwright/hero-02/courtyard.ts"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     }
   ]

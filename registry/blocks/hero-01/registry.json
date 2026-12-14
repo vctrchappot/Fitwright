@@ -17,6 +17,9 @@
           "type": "registry:component",
           "target": "@components/fitwright/hero-01/hero-01.tsx"
         }
+      ],
+      "dependencies": [
+        "lucide-react"
       ]
     }
   ]

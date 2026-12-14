@@ -109,3 +109,40 @@ test("registry discovery and documentation", async ({
     expect(source.files[0].content).toContain("function " + item.component)
   }
 })
+
+test("resume a filtered search and install the selected preset", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: "Application", exact: true }).click()
+  await page.keyboard.press("/")
+  const search = page.getByRole("searchbox")
+  await expect(search).toBeFocused()
+  await search.fill("settings-form")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await page.getByRole("link", { name: "Notification settings" }).click()
+  await page.getByLabel("Preview preset").selectOption("geist")
+  await page.getByRole("button", { name: "Tablet" }).click()
+  await page.reload()
+  await expect(page.getByLabel("Preview preset")).toHaveValue("geist")
+  await expect(page.getByRole("button", { name: "Tablet" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  )
+  await expect(
+    page.getByRole("link", { name: "Open full preview" })
+  ).toHaveAttribute("href", "/preview/settings-form-01?preset=geist")
+  await page.getByRole("link", { name: "Install", exact: true }).click()
+  await page.getByText("First install?", { exact: false }).click()
+  await page.getByLabel("Copy preset command").click()
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("@fitwright/preset-geist")
+  await audit(page, test.info(), "setup")
+  await page.getByRole("link", { name: "Back to results" }).click()
+  await expect(search).toHaveValue("settings-form")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(
+    page.getByRole("button", { name: "Application", exact: true })
+  ).toHaveAttribute("aria-pressed", "true")
+})

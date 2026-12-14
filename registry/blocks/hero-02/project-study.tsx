@@ -16,19 +16,25 @@ export function ProjectStudy({ project }: { project: Project }) {
   return (
     <figure>
       <div className="grid aspect-[3/2] grid-cols-1 grid-rows-1 place-items-center overflow-hidden rounded-lg bg-muted/40">
-        {drawing ? (
-          project.drawing
-        ) : (
-          <picture className="size-full">
-            <img
-              className="size-full object-cover"
-              width={1200}
-              height={800}
-              alt={project.alt}
-              src={project.image}
-            />
-          </picture>
-        )}
+        <div
+          aria-hidden={!drawing}
+          inert={!drawing}
+          className="col-start-1 row-start-1 size-full aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200"
+        >
+          {project.drawing}
+        </div>
+        <picture
+          aria-hidden={drawing}
+          className="col-start-1 row-start-1 size-full aria-hidden:opacity-0 motion-safe:transition-opacity motion-safe:duration-200"
+        >
+          <img
+            className="size-full object-cover"
+            width={1200}
+            height={800}
+            alt={project.alt}
+            src={project.image}
+          />
+        </picture>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <span className="text-sm font-medium tracking-copy">

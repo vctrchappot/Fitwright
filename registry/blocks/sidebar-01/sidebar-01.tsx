@@ -57,7 +57,7 @@ export function Sidebar01({
       <nav
         aria-label={label}
         className={cn(
-          "flex shrink-0 flex-col border-b bg-sidebar text-sidebar-foreground lg:border-r lg:border-b-0",
+          "flex shrink-0 flex-col border-b bg-sidebar text-sidebar-foreground lg:border-r lg:border-b-0 motion-safe:lg:transition-[width] motion-safe:lg:duration-200 motion-safe:lg:ease-out",
           compact ? "lg:w-20" : "lg:w-56"
         )}
         onKeyDown={(e) => {
@@ -126,7 +126,7 @@ export function Sidebar01({
                     setSelected(link.href)
                   }}
                   className={cn(
-                    "flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium tracking-copy text-muted-foreground hover:bg-sidebar-accent hover:text-foreground aria-[current]:bg-primary/10 aria-[current]:text-foreground aria-[current]:[&_svg]:text-primary",
+                    "flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-medium tracking-copy text-muted-foreground hover:bg-sidebar-accent hover:text-foreground aria-[current]:bg-sidebar-accent aria-[current]:text-sidebar-accent-foreground",
                     compact && "lg:justify-center"
                   )}
                 >

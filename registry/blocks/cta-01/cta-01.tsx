@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -64,12 +65,15 @@ export function Cta01({
         className={cn(
           buttonVariants({
             className:
-              "col-span-full h-11 justify-self-center px-5 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none",
+              "group col-span-full h-11 justify-self-center px-5 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none",
           })
         )}
       >
         {action.label}
-        <span aria-hidden="true">→</span>
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
+        />
       </a>
     </SectionShell>
   )

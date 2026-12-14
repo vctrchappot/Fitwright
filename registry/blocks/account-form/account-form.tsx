@@ -32,7 +32,7 @@ function Submit({ label, busy }: { label: string; busy: string }) {
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="h-11 w-full hover:bg-primary hover:underline motion-reduce:transition-none"
+      className="h-11 w-full hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none"
     >
       {pending ? busy : label}
     </Button>

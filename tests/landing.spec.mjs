@@ -21,6 +21,10 @@ for (const mode of ["light", "dark"]) {
     const hero = page.locator("#hero")
     await expect(hero.getByRole("heading", { level: 1 })).toHaveCount(1)
 
+    await expect(hero.locator('svg[viewBox="0 0 1440 320"] path')).toHaveCount(
+      57
+    )
+
     for (const { name } of presets) {
       await page.getByLabel("Preset").selectOption(name)
       await expect(page.locator("[data-preset]")).toHaveAttribute(

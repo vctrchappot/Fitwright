@@ -79,13 +79,13 @@ reject() {
 
 step "Install @fitwright/preset-default"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-default -y)
-expect "$CSS_FILE" "--radius: 0.625rem" "default radius written"
-expect "$CSS_FILE" "--tracking-heading: -0.035em" "Fitwright tokens written"
+expect "$CSS_FILE" "--radius: 0.5rem" "default radius written"
+expect "$CSS_FILE" "--tracking-heading: -0.038em" "Fitwright tokens written"
 expect "$CSS_FILE" "--tracking-copy: -0.01em" "body tracking written"
-expect "$CSS_FILE" "--tracking-label: 0.075em" "label tracking written"
+expect "$CSS_FILE" "--tracking-label: 0.06em" "label tracking written"
 expect "$CSS_FILE" "--spacing-section: var(--spacing-section)" "tokens mapped to Tailwind"
 expect "$LAYOUT_FILE" "Inter(" "Inter loaded in layout"
-expect "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono loaded in layout"
+expect "$LAYOUT_FILE" "Geist_Mono(" "Geist Mono loaded in layout"
 expect "$LAYOUT_FILE" '"font-sans"' "html uses the sans font"
 reject "$LAYOUT_FILE" '"font-mono"' "html does not use the mono font"
 
@@ -191,10 +191,10 @@ step "Typecheck and build the fresh app"
 step "Switch to @fitwright/preset-geist"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-geist -y --overwrite)
 expect "$CSS_FILE" "--radius: 0.375rem" "Geist radius replaces default"
-reject "$CSS_FILE" "--radius: 0.625rem" "default radius removed"
+reject "$CSS_FILE" "--radius: 0.5rem" "default radius removed"
 expect "$CSS_FILE" "--tracking-heading: -0.04em" "Geist heading tracking"
 expect "$LAYOUT_FILE" "Geist_Mono(" "Geist Mono loaded in layout"
-reject "$LAYOUT_FILE" "JetBrains_Mono(" "JetBrains Mono removed from layout"
+reject "$LAYOUT_FILE" "Inter(" "Inter removed from layout"
 expect "$LAYOUT_FILE" '"font-sans"' "html still uses the sans font"
 
 step "Switch to @fitwright/preset-system"

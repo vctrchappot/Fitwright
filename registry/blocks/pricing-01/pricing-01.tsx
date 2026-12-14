@@ -123,7 +123,7 @@ export function Pricing01({
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 20 20"
-                      className="size-5 shrink-0 text-primary"
+                      className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="1.75"
@@ -143,7 +143,7 @@ export function Pricing01({
                     buttonVariants({
                       variant: badge ? "default" : "outline",
                       className: badge
-                        ? "h-10 underline-offset-4 hover:bg-primary hover:underline motion-reduce:transition-none"
+                        ? "h-10 hover:bg-primary hover:brightness-95 motion-safe:transition-[background-color,filter] motion-reduce:transition-none"
                         : "h-10 motion-reduce:transition-none",
                     })
                   )}

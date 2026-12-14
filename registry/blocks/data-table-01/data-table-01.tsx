@@ -175,7 +175,7 @@ export function DataTable01({
                       {row.paused ? (
                         <PauseCircle className="size-4 text-muted-foreground" />
                       ) : (
-                        <CheckCircle2 className="size-4 text-primary" />
+                        <CheckCircle2 className="size-4 text-chart-2" />
                       )}
                       {row.paused ? paused : healthy}
                     </span>
