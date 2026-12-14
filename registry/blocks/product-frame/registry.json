@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "product-frame",
+      "type": "registry:component",
+      "title": "Product frame",
+      "description": "Use to present a product view inside a browser, code window or phone frame, optionally tilted and faded.",
+      "files": [
+        {
+          "path": "product-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/product-frame/product-frame.tsx"
+        }
+      ]
+    }
+  ]
+}

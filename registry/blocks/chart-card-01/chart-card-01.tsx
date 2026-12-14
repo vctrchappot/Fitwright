@@ -59,7 +59,7 @@ export function ChartCard01({
   )
   return (
     <SectionShell spacing="none" id={id} className="pb-5">
-      <div className="col-span-full min-w-0 rounded-xl border bg-card p-5 text-card-foreground xl:p-6">
+      <div className="col-span-full min-w-0 rounded-xl border bg-card p-5 text-card-foreground shadow-card xl:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-heading text-lg font-semibold tracking-heading">

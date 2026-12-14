@@ -79,7 +79,7 @@ reject() {
 
 step "Install @fitwright/preset-default"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-default -y)
-expect "$CSS_FILE" "--radius: 0.5rem" "default radius written"
+expect "$CSS_FILE" "--radius: 0.625rem" "default radius written"
 expect "$CSS_FILE" "--tracking-heading: -0.038em" "Fitwright tokens written"
 expect "$CSS_FILE" "--tracking-copy: -0.01em" "body tracking written"
 expect "$CSS_FILE" "--tracking-label: 0.06em" "label tracking written"
@@ -129,6 +129,37 @@ import { FeatureSplit02 } from "@/components/fitwright/feature-split-02/feature-
 
 export default function Page() {
   return <><Navbar02 /><main><FeatureGrid02 /><Bento02 /><FeatureSplit02 /></main></>
+}
+EOF
+
+step "Install the showcase heroes and their shared frame, backdrop and micro UI"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/hero-04 @fitwright/hero-05 @fitwright/hero-06 @fitwright/hero-07 @fitwright/hero-08 -y)
+expect "$APP/components/fitwright/hero-04/hero-04.tsx" "@/components/fitwright/micro-ui/micro-ui" "micro UI import rewritten"
+mkdir -p "$APP/app/heroes"
+cat > "$APP/app/heroes/page.tsx" <<'EOF'
+import { Hero04 } from "@/components/fitwright/hero-04/hero-04"
+import { Hero05 } from "@/components/fitwright/hero-05/hero-05"
+import { Hero06 } from "@/components/fitwright/hero-06/hero-06"
+import { Hero07 } from "@/components/fitwright/hero-07/hero-07"
+import { Hero08 } from "@/components/fitwright/hero-08/hero-08"
+
+export default function Page() {
+  return <main><Hero04 /><Hero05 /><Hero06 /><Hero07 /><Hero08 /></main>
+}
+EOF
+
+step "Install the showcase feature blocks with the shadcn tabs primitive"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/bento-03 @fitwright/bento-04 @fitwright/feature-split-03 @fitwright/feature-tabs-01 -y)
+expect "$APP/components/fitwright/feature-tabs-01/feature-tabs-01.tsx" "@/components/fitwright/product-frame/product-frame" "product frame import rewritten"
+mkdir -p "$APP/app/product"
+cat > "$APP/app/product/page.tsx" <<'EOF'
+import { Bento03 } from "@/components/fitwright/bento-03/bento-03"
+import { Bento04 } from "@/components/fitwright/bento-04/bento-04"
+import { FeatureSplit03 } from "@/components/fitwright/feature-split-03/feature-split-03"
+import { FeatureTabs01 } from "@/components/fitwright/feature-tabs-01/feature-tabs-01"
+
+export default function Page() {
+  return <main><FeatureTabs01 /><Bento03 /><FeatureSplit03 /><Bento04 /></main>
 }
 EOF
 
@@ -191,7 +222,7 @@ step "Typecheck and build the fresh app"
 step "Switch to @fitwright/preset-geist"
 (cd "$APP" && fresh "$SHADCN" add @fitwright/preset-geist -y --overwrite)
 expect "$CSS_FILE" "--radius: 0.375rem" "Geist radius replaces default"
-reject "$CSS_FILE" "--radius: 0.5rem" "default radius removed"
+reject "$CSS_FILE" "--radius: 0.625rem" "default radius removed"
 expect "$CSS_FILE" "--tracking-heading: -0.04em" "Geist heading tracking"
 expect "$LAYOUT_FILE" "Geist_Mono(" "Geist Mono loaded in layout"
 reject "$LAYOUT_FILE" "Inter(" "Inter removed from layout"

@@ -92,7 +92,7 @@ export function DataTable01({
     sort === "none" ? ArrowUpDown : sort === "ascending" ? ArrowUp : ArrowDown
   return (
     <SectionShell spacing="none" id={id} className="pb-8">
-      <div className="col-span-full min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground">
+      <div className="col-span-full min-w-0 overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-3 p-5 xl:px-6">
           <h2 className="flex items-center gap-2 font-heading text-lg font-semibold tracking-heading">
             {title}

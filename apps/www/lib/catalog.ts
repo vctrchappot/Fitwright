@@ -1,3 +1,12 @@
+import hero04 from "@/registry/blocks/hero-04/registry.json"
+import hero05 from "@/registry/blocks/hero-05/registry.json"
+import hero06 from "@/registry/blocks/hero-06/registry.json"
+import hero07 from "@/registry/blocks/hero-07/registry.json"
+import hero08 from "@/registry/blocks/hero-08/registry.json"
+import bento03 from "@/registry/blocks/bento-03/registry.json"
+import bento04 from "@/registry/blocks/bento-04/registry.json"
+import featureSplit03 from "@/registry/blocks/feature-split-03/registry.json"
+import featureTabs01 from "@/registry/blocks/feature-tabs-01/registry.json"
 import sidebar01 from "@/registry/blocks/sidebar-01/registry.json"
 import pageHeader01 from "@/registry/blocks/page-header-01/registry.json"
 import kpiRow01 from "@/registry/blocks/kpi-row-01/registry.json"
@@ -39,12 +48,27 @@ type CatalogChunk = {
     name: string
     title: string
     description: string
-    registryDependencies: string[]
+    registryDependencies?: string[]
+    files: { path: string; target?: string }[]
   }[]
 }
 
+// Blocks added with the showcase layer. Shown with a "New" badge.
+const fresh = new Set([
+  "hero-04",
+  "hero-05",
+  "hero-06",
+  "hero-07",
+  "hero-08",
+  "bento-03",
+  "bento-04",
+  "feature-split-03",
+  "feature-tabs-01",
+])
+
 function entry(chunk: CatalogChunk, category: string, component: string) {
-  const { name, title, description, registryDependencies } = chunk.items[0]
+  const { name, title, description, files } = chunk.items[0]
+  const registryDependencies = chunk.items[0].registryDependencies ?? []
   return {
     name,
     title,
@@ -52,6 +76,14 @@ function entry(chunk: CatalogChunk, category: string, component: string) {
     category,
     component,
     registryDependencies,
+    files: files.map((file) => ({
+      path: file.path,
+      target: (file.target ?? file.path).replace(
+        /^@components\//,
+        "components/"
+      ),
+    })),
+    isNew: fresh.has(name),
     path: `/blocks/${name}`,
     source: `/r/${name}.json`,
     command: `pnpm dlx shadcn add @fitwright/${name}`,
@@ -60,9 +92,13 @@ function entry(chunk: CatalogChunk, category: string, component: string) {
 }
 
 export const blocks = [
+  entry(hero04, "Hero", "Hero04"),
   entry(hero, "Hero", "Hero01"),
+  entry(hero08, "Hero", "Hero08"),
   entry(signUp01, "Auth", "SignUp01"),
   entry(grid, "Features", "FeatureGrid01"),
+  entry(bento03, "Features", "Bento03"),
+  entry(featureTabs01, "Features", "FeatureTabs01"),
   entry(pricing, "Conversion", "Pricing01"),
   entry(signIn01, "Auth", "SignIn01"),
   entry(chartCard01, "Application", "ChartCard01"),
@@ -71,6 +107,9 @@ export const blocks = [
   entry(bento01, "Features", "Bento01"),
   entry(stats01, "Social proof", "Stats01"),
   entry(hero03, "Hero", "Hero03"),
+  entry(hero05, "Hero", "Hero05"),
+  entry(hero06, "Hero", "Hero06"),
+  entry(hero07, "Hero", "Hero07"),
   entry(pricing02, "Conversion", "Pricing02"),
   entry(testimonials02, "Social proof", "Testimonials02"),
   entry(navbar02, "Navigation", "Navbar02"),
@@ -81,6 +120,8 @@ export const blocks = [
   entry(dataTable01, "Application", "DataTable01"),
   entry(featureGrid02, "Features", "FeatureGrid02"),
   entry(bento02, "Features", "Bento02"),
+  entry(featureSplit03, "Features", "FeatureSplit03"),
+  entry(bento04, "Features", "Bento04"),
   entry(featureSplit02, "Features", "FeatureSplit02"),
   entry(cta02, "Conversion", "Cta02"),
   entry(split, "Features", "FeatureSplit01"),
@@ -100,6 +141,23 @@ export const templates = [
   entry(serviceLanding, "Template", "ServiceLanding"),
 ]
 export const catalog = [...blocks, ...templates]
+
+/** Categories in catalogue order, with the number of blocks in each. */
+export const categories = [...new Set(blocks.map((b) => b.category))].map(
+  (label) => ({
+    label,
+    count: blocks.filter((b) => b.category === label).length,
+    slug: label.toLowerCase().replace(/\s+/g, "-"),
+  })
+)
+
+export const packageManagers = {
+  pnpm: "pnpm dlx shadcn add",
+  npm: "npx shadcn@latest add",
+  yarn: "yarn dlx shadcn add",
+  bun: "bunx --bun shadcn add",
+} as const
+export type PackageManager = keyof typeof packageManagers
 export type Item = typeof template
 export const staticNames = catalog.map(({ name }) => ({ name }))
 export const namespace = (origin: string) =>

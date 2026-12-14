@@ -21,7 +21,8 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - `pnpm dev` builds the registry and starts the site.
 - `pnpm themes:build` after editing presets; `pnpm themes:report` prints every contrast ratio.
 - `pnpm lint:blocks` checks block source for hardcoded colours, radii and shadows.
-- `/` browses blocks, `/demo` previews the full template, and `/specimen` shows all presets.
+- `/` is the landing page, `/blocks` browses blocks (⌘K searches everything), `/demo` previews
+  the full template, and `/specimen` shows all presets. Block pages have Preview and Code tabs.
 - For new public blocks, add the registry chunk to `apps/www/lib/catalog.ts` and the
   example to `apps/www/app/preview/[name]/page.tsx`. The site test checks both against the built registry.
 - `pnpm test:ui` runs Playwright and axe against the latest production build.
@@ -56,8 +57,9 @@ the standard `shadcn` CLI; there is no runtime package, CLI or installer of our 
 - Type: `font-heading tracking-heading` for headings, `tracking-copy` for body text,
   `font-mono tracking-label` for uppercase labels and `font-mono` for numbers
   (add `tabular-nums` for figures).
-- Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-float` only on
-  floating layers (popovers, menus, dialogs); everything else uses a border.
+- Shape: `rounded-sm` … `rounded-2xl` (all derived from `--radius`). `shadow-card` on resting
+  surfaces (cards, frames, panels), `shadow-float` only on floating layers (popovers, menus,
+  dialogs); everything else uses a border alone.
 - Layout: `py-section` between sections, `px-gutter` for page edges, `max-w-page` for the
   content width.
 

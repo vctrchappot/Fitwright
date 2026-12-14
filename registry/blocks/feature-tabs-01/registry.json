@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-tabs-01",
+      "type": "registry:block",
+      "title": "Feature tabs",
+      "description": "Let visitors step through features with keyboard-accessible tabs that swap a framed product view.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "@fitwright/product-frame",
+        "@fitwright/micro-ui",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "feature-tabs-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-tabs-01/feature-tabs-01.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

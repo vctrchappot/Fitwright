@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useSyncExternalStore } from "react"
+import { useState, useSyncExternalStore, type ReactNode } from "react"
 import { Check, Copy, Sparkles } from "lucide-react"
 
 const subscribe = () => () => {}
@@ -72,16 +72,42 @@ export function CopyButton({
   )
 }
 
-export function Snippet({ value, label }: { value: string; label: string }) {
+export function Snippet({
+  value,
+  label,
+  title,
+  children,
+}: {
+  value: string
+  label: string
+  /** File name or language shown in the bar above the code. */
+  title?: string
+  /** Highlighted markup to show instead of the plain value. */
+  children?: ReactNode
+}) {
   return (
-    <div className="flex min-w-0 items-start justify-between gap-2 rounded-lg border bg-muted/40 p-2">
-      <pre
-        tabIndex={0}
-        className="min-w-0 p-2 font-mono text-[13px] leading-6 wrap-anywhere whitespace-pre-wrap"
-      >
-        <code>{value}</code>
-      </pre>
-      <CopyButton compact value={value} label={label} />
+    <div className="min-w-0 overflow-hidden rounded-xl border bg-card shadow-card">
+      {title ? (
+        <div className="flex h-11 items-center justify-between gap-3 border-b bg-muted/40 pr-1 pl-4">
+          <span className="truncate font-mono text-xs text-muted-foreground">
+            {title}
+          </span>
+          <CopyButton compact value={value} label={label} />
+        </div>
+      ) : null}
+      <div className="relative flex min-w-0 items-start gap-2">
+        <pre
+          tabIndex={0}
+          className="min-w-0 flex-1 overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        >
+          {children ?? <code>{value}</code>}
+        </pre>
+        {!title && (
+          <div className="p-1.5">
+            <CopyButton compact value={value} label={label} />
+          </div>
+        )}
+      </div>
     </div>
   )
 }

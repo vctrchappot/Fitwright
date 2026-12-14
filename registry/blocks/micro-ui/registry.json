@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "micro-ui",
+      "type": "registry:component",
+      "title": "Micro UI",
+      "description": "Use small product views (monitor list, latency chart, region bars, uptime strip, alert card, on-call rota, incident timeline and terminal) inside frames and bento cells.",
+      "files": [
+        {
+          "path": "micro-ui.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/micro-ui/micro-ui.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

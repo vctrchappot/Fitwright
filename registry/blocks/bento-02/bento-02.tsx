@@ -111,7 +111,7 @@ export function Bento02({
         {cards.map((card) => (
           <article
             key={card.title}
-            className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground md:first:row-span-2"
+            className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-card md:first:row-span-2"
           >
             {card.visual && (
               <div

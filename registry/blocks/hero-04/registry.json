@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-04",
+      "type": "registry:block",
+      "title": "Product hero",
+      "description": "Lead with an announcement, a centred headline and a tilted browser frame showing the product overview.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/reveal",
+        "@fitwright/section-header",
+        "@fitwright/backdrop",
+        "@fitwright/product-frame",
+        "@fitwright/micro-ui",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "hero-04.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-04/hero-04.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

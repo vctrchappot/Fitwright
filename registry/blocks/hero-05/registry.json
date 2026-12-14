@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-05",
+      "type": "registry:block",
+      "title": "Hero with URL check",
+      "description": "Turn the hero into the first step: a URL field and submit button beside a latency readout and stacked alerts.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/reveal",
+        "@fitwright/section-header",
+        "@fitwright/backdrop",
+        "@fitwright/micro-ui",
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "hero-05.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-05/hero-05.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

@@ -4,8 +4,9 @@
 //   node scripts/sync-registry.mjs --check  fail if it is out of date
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 
-const registryDir = new URL("../registry/", import.meta.url).pathname
+const registryDir = fileURLToPath(new URL("../registry/", import.meta.url))
 const rootFile = join(registryDir, "registry.json")
 const groups = ["themes", "blocks"]
 

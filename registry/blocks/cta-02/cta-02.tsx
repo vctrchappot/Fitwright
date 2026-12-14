@@ -19,7 +19,7 @@ export function Cta02({
     <SectionShell id={id} spacing="compact" className="border-t">
       <div className="col-span-full flex flex-col items-start justify-between gap-6 rounded-2xl bg-primary p-6 text-primary-foreground md:flex-row md:items-center lg:gap-12 lg:p-10">
         <div className="grid max-w-xl gap-3">
-          <h2 className="font-heading text-2xl font-semibold tracking-heading text-balance lg:text-3xl">
+          <h2 className="font-heading text-2xl font-medium tracking-heading text-balance lg:text-3xl">
             {title}
           </h2>
           <p className="leading-relaxed tracking-copy text-pretty">

@@ -95,7 +95,7 @@ export function AccountForm({
       )}
       <h1
         id={id}
-        className="font-heading text-3xl font-semibold tracking-heading text-balance sm:text-4xl"
+        className="font-heading text-3xl font-medium tracking-heading text-balance sm:text-4xl"
       >
         {title}
       </h1>

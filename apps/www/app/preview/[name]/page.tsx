@@ -1,5 +1,14 @@
 import { notFound } from "next/navigation"
 
+import { Hero04 } from "@/registry/blocks/hero-04/hero-04"
+import { Hero05 } from "@/registry/blocks/hero-05/hero-05"
+import { Hero06 } from "@/registry/blocks/hero-06/hero-06"
+import { Hero07 } from "@/registry/blocks/hero-07/hero-07"
+import { Hero08 } from "@/registry/blocks/hero-08/hero-08"
+import { Bento03 } from "@/registry/blocks/bento-03/bento-03"
+import { Bento04 } from "@/registry/blocks/bento-04/bento-04"
+import { FeatureSplit03 } from "@/registry/blocks/feature-split-03/feature-split-03"
+import { FeatureTabs01 } from "@/registry/blocks/feature-tabs-01/feature-tabs-01"
 import { Sidebar01 } from "@/registry/blocks/sidebar-01/sidebar-01"
 import { PageHeader01 } from "@/registry/blocks/page-header-01/page-header-01"
 import { KpiRow01 } from "@/registry/blocks/kpi-row-01/kpi-row-01"
@@ -81,6 +90,41 @@ const examples = new Map([
   ["bento-02", <Bento02 key="bento-02" />],
   ["feature-split-02", <FeatureSplit02 key="feature-split-02" />],
   ["hero-03", <Hero03 key="hero-03" />],
+  [
+    "hero-04",
+    <Hero04
+      key="hero-04"
+      announcement={{
+        badge: "New",
+        label: "Status pages for every team",
+        href: "/preview/feature-split-02",
+      }}
+      primary={{ label: "Start free trial", href: "/preview/sign-up-01" }}
+      secondary={{ label: "See the dashboard", href: "/preview/dashboard" }}
+    />,
+  ],
+  ["hero-05", <Hero05 key="hero-05" />],
+  ["bento-03", <Bento03 key="bento-03" />],
+  ["bento-04", <Bento04 key="bento-04" />],
+  ["feature-split-03", <FeatureSplit03 key="feature-split-03" />],
+  ["feature-tabs-01", <FeatureTabs01 key="feature-tabs-01" />],
+  [
+    "hero-06",
+    <Hero06
+      key="hero-06"
+      primary={{ label: "Get started", href: "/docs" }}
+      secondary={{ label: "Read the docs", href: "/docs" }}
+    />,
+  ],
+  ["hero-07", <Hero07 key="hero-07" />],
+  [
+    "hero-08",
+    <Hero08
+      key="hero-08"
+      primary={{ label: "Start free trial", href: "/preview/sign-up-01" }}
+      secondary={{ label: "See the dashboard", href: "/preview/dashboard" }}
+    />,
+  ],
   [
     "pricing-02",
     <Pricing02 key="pricing-02" enquiryEmail="sales@example.com" />,

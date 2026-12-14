@@ -28,7 +28,7 @@ const steps = [
         ].map(([city, ms, line]) => (
           <div
             key={city}
-            className="flex items-center justify-between gap-2 rounded-lg border bg-card px-3 py-2 text-xs font-medium tracking-copy"
+            className="flex items-center justify-between gap-2 rounded-lg border bg-card px-3 py-2 text-xs font-medium tracking-copy shadow-card"
           >
             {city}
             <svg
@@ -51,7 +51,7 @@ const steps = [
     description:
       "A second region retries the request to rule out a local connection problem.",
     illustration: (
-      <div className="w-full max-w-60 rounded-xl border bg-card p-4">
+      <div className="w-full max-w-60 rounded-xl border bg-card p-4 shadow-card">
         <div className="flex items-center justify-between text-xs font-medium tracking-copy">
           <span>Checkout</span>
           <span className="font-mono text-muted-foreground tabular-nums">
@@ -86,7 +86,7 @@ const steps = [
       <div className="relative w-full max-w-60">
         <div className="absolute inset-x-5 -bottom-4 h-12 rounded-xl border bg-background" />
         <div className="absolute inset-x-2.5 -bottom-2 h-12 rounded-xl border bg-background" />
-        <div className="relative space-y-3 rounded-xl border bg-card p-3 text-xs tracking-copy lg:p-4">
+        <div className="relative space-y-3 rounded-xl border bg-card p-3 text-xs tracking-copy shadow-card lg:p-4">
           <div className="flex items-center gap-2 font-medium">
             <svg
               viewBox="0 0 24 24"

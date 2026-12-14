@@ -4,9 +4,9 @@ import { audit, capture } from "./review.mjs"
 test.use({ permissions: ["clipboard-read", "clipboard-write"] })
 
 test("browse and preview", async ({ page }, info) => {
-  await page.goto("/")
+  await page.goto("/blocks")
   const cards = page.getByRole("article")
-  await expect(cards).toHaveCount(30)
+  await expect(cards).toHaveCount(39)
   for (const frame of await page.locator("iframe").all()) {
     await frame.scrollIntoViewIfNeeded()
     await expect(frame.contentFrame().locator("[data-preset]")).toBeVisible()
@@ -21,10 +21,10 @@ test("browse and preview", async ({ page }, info) => {
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain("@fitwright/hero-01")
   await page.getByRole("button", { name: "Features", exact: true }).click()
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(10)
   await page.getByRole("searchbox").fill("missing")
   await page.getByText("Clear filters").click()
-  await expect(cards).toHaveCount(30)
+  await expect(cards).toHaveCount(39)
   await page.getByRole("link", { name: "Pricing comparison" }).click()
   await expect(page).toHaveURL(/blocks\/pricing-01$/)
   const preview = page.frameLocator("iframe")
@@ -113,7 +113,7 @@ test("registry discovery and documentation", async ({
 test("resume a filtered search and install the selected preset", async ({
   page,
 }) => {
-  await page.goto("/")
+  await page.goto("/blocks")
   await page.getByRole("button", { name: "Application", exact: true }).click()
   await page.keyboard.press("/")
   const search = page.getByRole("searchbox")

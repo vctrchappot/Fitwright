@@ -133,7 +133,7 @@ export function SettingsForm01({
         <fieldset disabled={pending} className="grid min-w-0 gap-5">
           <section
             id="workspace"
-            className="rounded-xl border bg-card p-5 text-card-foreground sm:p-6"
+            className="rounded-xl border bg-card p-5 text-card-foreground shadow-card sm:p-6"
           >
             <h2 className={heading}>
               <Mail aria-hidden="true" />
@@ -187,7 +187,7 @@ export function SettingsForm01({
           </section>
           <section
             id="notifications"
-            className="rounded-xl border bg-card px-5 pt-5 pb-1 text-card-foreground sm:px-6 sm:pt-6 sm:pb-2"
+            className="rounded-xl border bg-card px-5 pt-5 pb-1 text-card-foreground shadow-card sm:px-6 sm:pt-6 sm:pb-2"
           >
             <h2 className={heading}>
               <Bell aria-hidden="true" />
@@ -228,7 +228,7 @@ export function SettingsForm01({
           </section>
           <section
             id="recipients"
-            className="rounded-xl border bg-card p-5 text-card-foreground sm:p-6"
+            className="rounded-xl border bg-card p-5 text-card-foreground shadow-card sm:p-6"
           >
             <h2 className={heading}>
               <Users aria-hidden="true" />
