@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef } from "react"
 import { filterSuffix, updateOptions, useViewOptions } from "./view-options"
-import { ArrowUpRight, Search, X, LayoutGrid } from "lucide-react"
+import { ArrowUpRight, Search, X, LayoutGrid, Sparkles } from "lucide-react"
 import type { Item } from "@/lib/catalog"
 import { CopyButton } from "./copy"
 import { Frame } from "./frame"
@@ -50,9 +50,17 @@ const compact = new Set([
 export function Gallery({ items }: { items: Item[] }) {
   const options = useViewOptions()
   const query = options.get("q") ?? ""
-  const categories = ["All blocks", ...new Set(items.map((i) => i.category))]
+  const groups = [...new Set(items.map((i) => i.category))]
+  const categories = [
+    { label: "All blocks", count: items.length },
+    { label: "New", count: items.filter((i) => i.isNew).length },
+    ...groups.map((label) => ({
+      label,
+      count: items.filter((i) => i.category === label).length,
+    })),
+  ]
   const category =
-    categories.find((label) => label === options.get("category")) ??
+    categories.find(({ label }) => label === options.get("category"))?.label ??
     "All blocks"
   const suffix = filterSuffix(query, category === "All blocks" ? "" : category)
   const search = useRef<HTMLInputElement>(null)
@@ -82,8 +90,7 @@ export function Gallery({ items }: { items: Item[] }) {
       )
         return
       event.preventDefault()
-      document.getElementById("blocks")?.scrollIntoView()
-      search.current?.focus({ preventScroll: true })
+      search.current?.focus()
       search.current?.select()
     }
     window.addEventListener("keydown", focusSearch)
@@ -95,80 +102,111 @@ export function Gallery({ items }: { items: Item[] }) {
   ]
   const visible = ordered.filter(
     (i) =>
-      (category === "All blocks" || category === i.category) &&
+      (category === "All blocks" ||
+        category === i.category ||
+        (category === "New" && i.isNew)) &&
       [i.name, i.title, i.description, i.category]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase())
   )
+  const searchBox = (
+    <div className="flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring">
+      <Search aria-hidden="true" className="size-4 shrink-0" />
+      <input
+        type="search"
+        ref={search}
+        aria-keyshortcuts="/"
+        aria-label="Search blocks"
+        value={query}
+        onChange={(e) => filter({ q: e.target.value })}
+        className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+        placeholder="Filter blocks…"
+      />
+      {query ? (
+        <button
+          type="button"
+          className="cursor-pointer"
+          onClick={() => {
+            filter({ q: "" })
+            search.current?.focus()
+          }}
+          aria-label="Clear search"
+        >
+          <X className="size-4" />
+        </button>
+      ) : (
+        <kbd
+          aria-hidden="true"
+          className="rounded-sm border bg-background px-1.5 font-mono text-xs"
+        >
+          /
+        </kbd>
+      )}
+    </div>
+  )
   return (
-    <>
-      <div id="blocks" className="scroll-mt-5" />
-      <div className="mb-6 border-t bg-background xl:sticky xl:top-0 xl:z-20 xl:mb-1">
-        <div className="flex flex-col-reverse justify-between gap-3 pt-5 xl:flex-row xl:items-center xl:pb-5">
+    <div
+      id="blocks"
+      className="scroll-mt-20 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-12"
+    >
+      <aside className="mb-6 lg:sticky lg:top-20 lg:mb-0 lg:self-start">
+        <div className="flex flex-col gap-4">
+          {searchBox}
           <div
             role="group"
             aria-label="Filter by category"
-            className="grid grid-cols-4 gap-1 sm:flex sm:flex-wrap"
+            className="-mx-gutter flex gap-1 overflow-x-auto px-gutter pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
           >
-            {categories.map((label) => (
+            {categories.map(({ label, count }) => (
               <button
                 key={label}
+                type="button"
                 aria-pressed={label === category}
                 onClick={() =>
                   filter({ category: label === "All blocks" ? "" : label })
                 }
-                className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-[0.8125rem] font-medium tracking-copy text-muted-foreground hover:bg-muted aria-pressed:bg-secondary aria-pressed:text-foreground max-[360px]:text-xs sm:min-h-9 sm:px-2.5 sm:text-sm"
+                className="flex h-9 shrink-0 cursor-pointer items-center gap-2.5 rounded-lg px-3 text-sm font-medium tracking-copy whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground aria-pressed:bg-secondary aria-pressed:text-foreground max-lg:border max-lg:aria-pressed:border-transparent lg:px-2.5"
               >
                 {label === "All blocks" && (
-                  <LayoutGrid className="hidden size-4 sm:block" />
+                  <LayoutGrid aria-hidden="true" className="size-4" />
+                )}
+                {label === "New" && (
+                  <Sparkles aria-hidden="true" className="size-4" />
                 )}
                 {label}
+                <span
+                  aria-hidden="true"
+                  className="ml-auto font-mono text-xs text-muted-foreground tabular-nums"
+                >
+                  {count}
+                </span>
               </button>
             ))}
           </div>
-          <div className="flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring xl:w-52">
-            <Search className="size-4" />
-            <input
-              type="search"
-              ref={search}
-              aria-keyshortcuts="/"
-              aria-label="Search blocks"
-              value={query}
-              onChange={(e) => filter({ q: e.target.value })}
-              className="min-w-0 flex-1 text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-              placeholder="Search blocks…"
-            />
-            {query ? (
-              <button
-                onClick={() => {
-                  filter({ q: "" })
-                  search.current?.focus()
-                }}
-                aria-label="Clear search"
-              >
-                <X className="size-4" />
-              </button>
-            ) : (
-              <kbd
-                aria-hidden="true"
-                className="hidden rounded-sm border px-1.5 font-mono text-xs sm:block"
-              >
-                /
-              </kbd>
-            )}
+          <div className="hidden rounded-xl border bg-muted/40 p-4 text-sm tracking-copy lg:block">
+            <p className="font-medium">Need a whole page?</p>
+            <p className="mt-1 text-muted-foreground">
+              Five templates combine these blocks into finished pages.
+            </p>
+            <Link
+              href="/templates"
+              className="mt-3 inline-flex items-center gap-1 font-medium hover:underline"
+            >
+              Browse templates{" "}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+            </Link>
           </div>
         </div>
+      </aside>
+      <div className="min-w-0">
         <div
           role="status"
-          className={
-            suffix
-              ? "flex items-center gap-3 pt-3 text-sm text-muted-foreground xl:pt-0 xl:pb-4"
-              : "sr-only"
-          }
+          className="mb-5 flex min-h-6 items-center gap-3 text-sm tracking-copy text-muted-foreground"
         >
           <span>
             {visible.length} {visible.length === 1 ? "block" : "blocks"}
+            {category !== "All blocks" && ` in ${category}`}
           </span>
           {suffix && (
             <button
@@ -180,91 +218,79 @@ export function Gallery({ items }: { items: Item[] }) {
             </button>
           )}
         </div>
-      </div>
-      <div className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10">
-        {ordered.map((i) => (
-          <article
-            hidden={!visible.includes(i)}
-            key={i.name}
-            className="group relative min-w-0 scroll-mt-32 rounded-xl"
-          >
-            <div
-              inert
-              aria-hidden="true"
-              className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] group-hover:border-primary/30 motion-safe:transition-colors ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-2 lg:gap-x-8">
+          {ordered.map((i) => (
+            <article
+              hidden={!visible.includes(i)}
+              key={i.name}
+              className="group relative min-w-0 scroll-mt-32 rounded-xl"
             >
-              <Frame
-                name={i.name}
-                title={i.title}
-                thumbnail
-                width={previewWidths[i.name] ?? 1120}
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2 pt-4">
-              <div>
-                <h2 className="font-medium tracking-copy">
-                  <Link
-                    className="flex items-center gap-2 group-hover:text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2"
-                    href={i.path + suffix}
-                  >
-                    {i.title}
-                    <ArrowUpRight className="size-4 text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:transition-[opacity,translate] motion-safe:group-hover:translate-x-0" />
-                  </Link>
-                </h2>
-                <p className="mt-1 text-[0.8125rem] tracking-copy text-muted-foreground">
-                  {i.category} · {i.name}
-                </p>
-              </div>
-              <CopyButton
-                compact
-                label={`Copy install command for ${i.name}`}
-                value={i.command}
-              />
-            </div>
-          </article>
-        ))}
-        {visible.length === items.length && (
-          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 md:col-span-2 md:items-center md:py-12">
-            <p className="font-mono text-xs tracking-label text-primary uppercase">
-              Templates
-            </p>
-            <h2 className="font-heading text-3xl font-semibold tracking-heading">
-              See how the blocks fit together
-            </h2>
-            <div className="flex flex-wrap gap-5 text-sm font-medium">
-              <Link
-                href="/templates"
-                className="inline-flex items-center gap-1 text-primary hover:underline"
+              <div
+                inert
+                aria-hidden="true"
+                className={`gallery-canvas pointer-events-none flex items-center overflow-hidden rounded-xl border px-[4%] group-hover:border-foreground/20 motion-safe:transition-colors ${compact.has(i.name) ? "aspect-[2.5]" : "aspect-[1.55]"}`}
               >
-                View templates <ArrowUpRight className="size-4" />
-              </Link>
-              <Link className="underline underline-offset-4" href="/demo">
-                Open demo
-              </Link>
-            </div>
+                <Frame
+                  name={i.name}
+                  title={i.title}
+                  thumbnail
+                  width={previewWidths[i.name] ?? 1120}
+                />
+              </div>
+              <div className="flex items-start justify-between gap-2 pt-3.5">
+                <div className="min-w-0">
+                  <h2 className="font-medium tracking-copy">
+                    <Link
+                      className="flex items-center gap-2 after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2"
+                      href={i.path + suffix}
+                    >
+                      {i.title}
+                      {i.isNew && (
+                        <span className="rounded-md bg-primary px-1.5 py-px text-[0.6875rem] font-medium text-primary-foreground">
+                          New
+                        </span>
+                      )}
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="size-4 text-muted-foreground opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:transition-[opacity,translate] motion-safe:group-hover:translate-x-0"
+                      />
+                    </Link>
+                  </h2>
+                  <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
+                    {i.category} · {i.name}
+                  </p>
+                </div>
+                <CopyButton
+                  compact
+                  label={`Copy install command for ${i.name}`}
+                  value={i.command}
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+        {!visible.length && (
+          <div className="rounded-xl border border-dashed py-20 text-center">
+            <Search
+              aria-hidden="true"
+              className="mx-auto mb-4 size-6 text-muted-foreground"
+            />
+            <h2 className="font-heading text-xl font-medium tracking-heading">
+              No blocks found
+            </h2>
+            <p className="mx-auto mt-2 max-w-sm px-4 text-sm leading-6 text-muted-foreground">
+              Try a shorter search or choose another category.
+            </p>
+            <button
+              type="button"
+              className="mt-5 cursor-pointer rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
+              onClick={reset}
+            >
+              Show all blocks
+            </button>
           </div>
         )}
       </div>
-      {!visible.length && (
-        <div className="rounded-xl border border-dashed py-20 text-center">
-          <Search
-            aria-hidden="true"
-            className="mx-auto mb-4 size-6 text-muted-foreground"
-          />
-          <h2 className="font-heading text-xl font-medium tracking-heading">
-            No blocks found
-          </h2>
-          <p className="mx-auto mt-2 max-w-sm px-4 text-sm leading-6 text-muted-foreground">
-            Try a shorter search or choose another category.
-          </p>
-          <button
-            className="mt-5 cursor-pointer rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted"
-            onClick={reset}
-          >
-            Show all blocks
-          </button>
-        </div>
-      )}
-    </>
+    </div>
   )
 }

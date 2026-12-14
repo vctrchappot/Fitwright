@@ -52,7 +52,7 @@ and `passwordRule` for the registration hint and minimum length (12 by default).
 
 ## Marketing blocks
 
-Open `/` or `/blocks` to search by name or filter by category.
+Open `/blocks` to filter by category, or press ⌘K (Ctrl K) anywhere to search blocks, templates and docs.
 Each `/blocks/<name>` page includes interactive previews, preset controls,
 installation and usage examples, and a copyable agent prompt.
 Visit `/templates` for complete pages, `/demo` for the Relayline example,

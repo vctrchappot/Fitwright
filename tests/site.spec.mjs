@@ -4,7 +4,7 @@ import { audit, capture } from "./review.mjs"
 test.use({ permissions: ["clipboard-read", "clipboard-write"] })
 
 test("browse and preview", async ({ page }, info) => {
-  await page.goto("/")
+  await page.goto("/blocks")
   const cards = page.getByRole("article")
   await expect(cards).toHaveCount(39)
   for (const frame of await page.locator("iframe").all()) {
@@ -113,7 +113,7 @@ test("registry discovery and documentation", async ({
 test("resume a filtered search and install the selected preset", async ({
   page,
 }) => {
-  await page.goto("/")
+  await page.goto("/blocks")
   await page.getByRole("button", { name: "Application", exact: true }).click()
   await page.keyboard.press("/")
   const search = page.getByRole("searchbox")

@@ -48,12 +48,27 @@ type CatalogChunk = {
     name: string
     title: string
     description: string
-    registryDependencies: string[]
+    registryDependencies?: string[]
+    files: { path: string; target?: string }[]
   }[]
 }
 
+// Blocks added with the showcase layer. Shown with a "New" badge.
+const fresh = new Set([
+  "hero-04",
+  "hero-05",
+  "hero-06",
+  "hero-07",
+  "hero-08",
+  "bento-03",
+  "bento-04",
+  "feature-split-03",
+  "feature-tabs-01",
+])
+
 function entry(chunk: CatalogChunk, category: string, component: string) {
-  const { name, title, description, registryDependencies } = chunk.items[0]
+  const { name, title, description, files } = chunk.items[0]
+  const registryDependencies = chunk.items[0].registryDependencies ?? []
   return {
     name,
     title,
@@ -61,6 +76,14 @@ function entry(chunk: CatalogChunk, category: string, component: string) {
     category,
     component,
     registryDependencies,
+    files: files.map((file) => ({
+      path: file.path,
+      target: (file.target ?? file.path).replace(
+        /^@components\//,
+        "components/"
+      ),
+    })),
+    isNew: fresh.has(name),
     path: `/blocks/${name}`,
     source: `/r/${name}.json`,
     command: `pnpm dlx shadcn add @fitwright/${name}`,
@@ -118,6 +141,23 @@ export const templates = [
   entry(serviceLanding, "Template", "ServiceLanding"),
 ]
 export const catalog = [...blocks, ...templates]
+
+/** Categories in catalogue order, with the number of blocks in each. */
+export const categories = [...new Set(blocks.map((b) => b.category))].map(
+  (label) => ({
+    label,
+    count: blocks.filter((b) => b.category === label).length,
+    slug: label.toLowerCase().replace(/\s+/g, "-"),
+  })
+)
+
+export const packageManagers = {
+  pnpm: "pnpm dlx shadcn add",
+  npm: "npx shadcn@latest add",
+  yarn: "yarn dlx shadcn add",
+  bun: "bunx --bun shadcn add",
+} as const
+export type PackageManager = keyof typeof packageManagers
 export type Item = typeof template
 export const staticNames = catalog.map(({ name }) => ({ name }))
 export const namespace = (origin: string) =>
