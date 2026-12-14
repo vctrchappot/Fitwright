@@ -9,6 +9,8 @@ import { Frame } from "./frame"
 
 // Size the live examples by composition so compact controls stay legible.
 const previewWidths: Record<string, number> = {
+  "empty-state-01": 720,
+  "settings-form-01": 1440,
   "page-header-01": 540,
   "navbar-01": 540,
   "navbar-02": 540,

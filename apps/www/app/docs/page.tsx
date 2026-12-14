@@ -17,6 +17,7 @@ export default function Docs() {
         >
           <a href="#setup">Getting started</a>
           <a href="#dashboard">Dashboard</a>
+          <a href="#settings">Settings</a>
           <a href="#auth">Account forms</a>
           <a href="#order">Page order</a>
           <a href="#pairing">Pairing blocks</a>
@@ -85,6 +86,25 @@ export default function Docs() {
             value="pnpm dlx shadcn add @fitwright/dashboard"
             label="Copy dashboard command"
           />
+          <h2 id="settings">Workspace settings</h2>
+          <p>
+            The <Link href="/blocks/settings">settings page</Link> combines
+            section navigation with a{" "}
+            <Link href="/blocks/settings-form-01">notification form</Link> and
+            an{" "}
+            <Link href="/blocks/empty-state-01">illustrated empty state</Link>.
+            Preview changes reset on reload.
+          </p>
+          <Snippet
+            value="pnpm dlx shadcn add @fitwright/settings"
+            label="Copy settings command"
+          />
+          <p>
+            Pass saved preferences through <code>form.initialValues</code>.
+            Supply <code>form.onSave</code> in a client component to persist
+            edits. If the save fails, throw an error to keep the draft available
+            for retry.
+          </p>
           <h2 id="auth">Account forms</h2>
           <p>
             Use <Link href="/blocks/sign-in-01">Sign in</Link> at{" "}

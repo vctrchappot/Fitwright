@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "settings-form-01",
+      "type": "registry:block",
+      "title": "Notification settings",
+      "description": "Edit workspace details, choose email alerts and manage additional recipients.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/empty-state-01",
+        "button",
+        "input",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "settings-form-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/settings-form-01/settings-form-01.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

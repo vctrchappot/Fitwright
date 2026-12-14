@@ -20,6 +20,15 @@ pnpm check    # validate, typecheck, lint, build, run browser checks and test a 
 
 See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
+## Workspace settings
+
+After installing a preset, run `pnpm dlx shadcn add @fitwright/settings`.
+Render `Settings` with `form={{ initialValues, onSave }}` in a client component.
+The handler receives a validated `SettingsValues` object. Reject the promise
+on failure to keep the draft available for retry. Without a handler, changes
+reset on reload. Install `@fitwright/settings-form-01` or `@fitwright/empty-state-01`
+individually to use them in another layout.
+
 ## Dashboard
 
 After installing a preset, run `pnpm dlx shadcn add @fitwright/dashboard`.

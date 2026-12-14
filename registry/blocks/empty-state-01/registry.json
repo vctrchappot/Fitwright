@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "empty-state-01",
+      "type": "registry:block",
+      "title": "Illustrated empty state",
+      "description": "Pair an illustration and a short explanation with a next step, standalone or inside a panel.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "empty-state-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/empty-state-01/empty-state-01.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,9 @@ import { PageHeader01 } from "@/registry/blocks/page-header-01/page-header-01"
 import { KpiRow01 } from "@/registry/blocks/kpi-row-01/kpi-row-01"
 import { ChartCard01 } from "@/registry/blocks/chart-card-01/chart-card-01"
 import { DataTable01 } from "@/registry/blocks/data-table-01/data-table-01"
+import { EmptyState01 } from "@/registry/blocks/empty-state-01/empty-state-01"
+import { SettingsForm01 } from "@/registry/blocks/settings-form-01/settings-form-01"
+import { Settings } from "@/registry/blocks/settings/settings"
 import { Dashboard } from "@/registry/blocks/dashboard/dashboard"
 import { SignIn01 } from "@/registry/blocks/sign-in-01/sign-in-01"
 import { SignUp01 } from "@/registry/blocks/sign-up-01/sign-up-01"
@@ -37,6 +40,8 @@ import { presets } from "@/lib/presets"
 export const metadata = { robots: { index: false } }
 
 const examples = new Map([
+  ["settings", <Settings key="settings" />],
+  ["settings-form-01", <SettingsForm01 key="settings-form-01" />],
   ["chart-card-01", <ChartCard01 key="chart-card-01" />],
   ["kpi-row-01", <KpiRow01 key="kpi-row-01" />],
   ["page-header-01", <PageHeader01 key="page-header-01" />],
@@ -170,7 +175,18 @@ export default async function Example({
         ? { state: state as "error" | "loading" }
         : {}
   const example =
-    name === "dashboard" ? (
+    name === "empty-state-01" ? (
+      <EmptyState01
+        action={
+          <a
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:underline"
+            href={`/preview/settings?preset=${theme}#recipients`}
+          >
+            Manage recipients
+          </a>
+        }
+      />
+    ) : name === "dashboard" ? (
       <Dashboard monitors={tableProps} />
     ) : name === "data-table-01" ? (
       <DataTable01 {...tableProps} />

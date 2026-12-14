@@ -9,6 +9,7 @@ export function Header() {
   const path = usePathname()
   const template =
     path.endsWith("-landing") ||
+    path === "/blocks/settings" ||
     path === "/blocks/dashboard" ||
     path === "/blocks/pricing-page"
   const { resolvedTheme, setTheme } = useTheme()

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Workspace settings",
+      "description": "Configure workspace notifications and recipients on a single page with section navigation.",
+      "registryDependencies": [
+        "@fitwright/sidebar-01",
+        "@fitwright/page-header-01",
+        "@fitwright/settings-form-01"
+      ],
+      "files": [
+        {
+          "path": "settings.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/settings/settings.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

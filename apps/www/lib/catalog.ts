@@ -3,6 +3,9 @@ import pageHeader01 from "@/registry/blocks/page-header-01/registry.json"
 import kpiRow01 from "@/registry/blocks/kpi-row-01/registry.json"
 import chartCard01 from "@/registry/blocks/chart-card-01/registry.json"
 import dataTable01 from "@/registry/blocks/data-table-01/registry.json"
+import emptyState01 from "@/registry/blocks/empty-state-01/registry.json"
+import settingsForm01 from "@/registry/blocks/settings-form-01/registry.json"
+import settings from "@/registry/blocks/settings/registry.json"
 import dashboard from "@/registry/blocks/dashboard/registry.json"
 import signIn01 from "@/registry/blocks/sign-in-01/registry.json"
 import signUp01 from "@/registry/blocks/sign-up-01/registry.json"
@@ -63,6 +66,8 @@ export const blocks = [
   entry(testimonials02, "Social proof", "Testimonials02"),
   entry(navbar02, "Navigation", "Navbar02"),
   entry(pageHeader01, "Application", "PageHeader01"),
+  entry(emptyState01, "Application", "EmptyState01"),
+  entry(settingsForm01, "Application", "SettingsForm01"),
   entry(kpiRow01, "Application", "KpiRow01"),
   entry(dataTable01, "Application", "DataTable01"),
   entry(featureGrid02, "Features", "FeatureGrid02"),
@@ -80,6 +85,7 @@ export const blocks = [
 export const template = entry(landing, "Template", "SaasLanding")
 export const templates = [
   entry(dashboard, "Template", "Dashboard"),
+  entry(settings, "Template", "Settings"),
   template,
   entry(pricingPage, "Template", "PricingPage"),
   entry(serviceLanding, "Template", "ServiceLanding"),

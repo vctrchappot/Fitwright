@@ -161,6 +161,18 @@ export default function Page() {
 }
 EOF
 
+step "Install workspace settings and its nested empty state"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/settings -y)
+expect "$APP/components/fitwright/settings-form-01/settings-form-01.tsx" "@/components/fitwright/empty-state-01/empty-state-01" "empty state import rewritten"
+mkdir -p "$APP/app/settings"
+cat > "$APP/app/settings/page.tsx" <<'EOF'
+import { Settings } from "@/components/fitwright/settings/settings"
+
+export default function Page() {
+  return <Settings />
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"

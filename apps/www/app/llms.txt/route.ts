@@ -25,6 +25,9 @@ ${presets.map((p) => `- pnpm dlx shadcn add @fitwright/preset-${p.name} — ${p.
 ## Blocks and templates
 ${catalog.map((i) => `- [${i.name}](${origin}${i.path}) — ${i.description} [Registry item](${origin}${i.source})\n  ${i.command}`).join("\n")}
 
+## Workspace settings
+Install settings for the page, settings-form-01 for the form or empty-state-01 for a standalone prompt. Pass form.initialValues and form.onSave to Settings. Without a save handler, changes reset on reload.
+
 ## Dashboard
 Install dashboard for the full monitoring workspace. Pass real data into metrics, chart and monitors. The sample export contains the entire monitor list. For a custom page, wrap page-header-01, kpi-row-01, chart-card-01 and data-table-01 in sidebar-01.
 
