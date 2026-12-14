@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "bento-04",
+      "type": "registry:block",
+      "title": "Metrics bento",
+      "description": "Back a claim with one large chart and four figures, one of them on the brand colour.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "@fitwright/micro-ui"
+      ],
+      "files": [
+        {
+          "path": "bento-04.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/bento-04/bento-04.tsx"
+        }
+      ]
+    }
+  ]
+}

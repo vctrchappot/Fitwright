@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "reveal",
+      "type": "registry:component",
+      "title": "Reveal",
+      "description": "Use to stagger a short entrance on first paint without script; it respects reduced motion.",
+      "files": [
+        {
+          "path": "reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/reveal/reveal.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "bento-03",
+      "type": "registry:block",
+      "title": "Product bento",
+      "description": "Walk through an incident in five tiles, each showing a small live view of the product.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "@fitwright/micro-ui"
+      ],
+      "files": [
+        {
+          "path": "bento-03.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/bento-03/bento-03.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-08",
+      "type": "registry:block",
+      "title": "Bento hero",
+      "description": "Split a large headline from its pitch and show the product as a bento of live tiles.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/reveal",
+        "@fitwright/micro-ui",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "hero-08.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-08/hero-08.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

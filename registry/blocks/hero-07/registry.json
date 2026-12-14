@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-07",
+      "type": "registry:block",
+      "title": "Mobile app hero",
+      "description": "Present a companion app with a short benefit list, download links and a phone showing live notifications.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/reveal",
+        "@fitwright/section-header",
+        "@fitwright/backdrop",
+        "@fitwright/product-frame",
+        "@fitwright/micro-ui",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "hero-07.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-07/hero-07.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

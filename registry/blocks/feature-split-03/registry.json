@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-split-03",
+      "type": "registry:block",
+      "title": "Framed feature rows",
+      "description": "Alternate copy and checklists with framed product views on a dotted stage.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "@fitwright/backdrop",
+        "@fitwright/product-frame",
+        "@fitwright/micro-ui"
+      ],
+      "files": [
+        {
+          "path": "feature-split-03.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-split-03/feature-split-03.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

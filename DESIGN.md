@@ -54,6 +54,37 @@ service works. Each example should make a claim the next example can prove.
    after running `pnpm check`. Also inspect the width where a sidebar or
    column first appears. Check one line above and below the fold.
 
+## Showcase layer
+
+Four shared items give blocks the depth of a product page without breaking
+the token rules. Build new variants from them before drawing something new.
+
+- `product-frame` puts a product view in a browser, code window or phone. The
+  bordered bezel replaces a shadow. `tilt` leans it back on wide screens; crop
+  long frames with a fixed height and a bottom mask instead of `fade` when the
+  section should end on the frame.
+- `backdrop` draws a faded grid, dot field or glow from `--border` and
+  `chart-1`. Use one per section and place the glow behind the artwork.
+- `micro-ui` holds small, typed product views: monitor list, latency chart,
+  uptime strip, alert card and terminal. Status uses a dot and a word, so the
+  monochrome preset still reads.
+- `reveal` staggers an entrance on first paint through `@starting-style`.
+  It needs no script, shows content immediately with reduced motion and is
+  meant for the first screen only.
+
+Give a decorative product view `role="img"` and an `aria-label` that states
+what it shows. Interactive controls never go inside one.
+
+Each hero variant answers a different question: product overview (hero-04),
+first step in the hero (hero-05), developer workflow (hero-06), companion app
+(hero-07) and dashboard at a glance (hero-08).
+
+The feature blocks follow the same split. Feature tabs step through a flow,
+the product bento shows one question per tile, framed rows explain a feature
+in depth and the metrics bento backs a claim with figures. `micro-ui` covers
+region bars, the on-call rota and the incident timeline for these. Keep one
+tile or row per question and reuse the same fictional data across a page.
+
 ## Template details to preserve
 
 - The studio pairs a warm courtyard rendering with a monochrome drawing.

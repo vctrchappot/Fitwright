@@ -1,3 +1,12 @@
+import hero04 from "@/registry/blocks/hero-04/registry.json"
+import hero05 from "@/registry/blocks/hero-05/registry.json"
+import hero06 from "@/registry/blocks/hero-06/registry.json"
+import hero07 from "@/registry/blocks/hero-07/registry.json"
+import hero08 from "@/registry/blocks/hero-08/registry.json"
+import bento03 from "@/registry/blocks/bento-03/registry.json"
+import bento04 from "@/registry/blocks/bento-04/registry.json"
+import featureSplit03 from "@/registry/blocks/feature-split-03/registry.json"
+import featureTabs01 from "@/registry/blocks/feature-tabs-01/registry.json"
 import sidebar01 from "@/registry/blocks/sidebar-01/registry.json"
 import pageHeader01 from "@/registry/blocks/page-header-01/registry.json"
 import kpiRow01 from "@/registry/blocks/kpi-row-01/registry.json"
@@ -60,9 +69,13 @@ function entry(chunk: CatalogChunk, category: string, component: string) {
 }
 
 export const blocks = [
+  entry(hero04, "Hero", "Hero04"),
   entry(hero, "Hero", "Hero01"),
+  entry(hero08, "Hero", "Hero08"),
   entry(signUp01, "Auth", "SignUp01"),
   entry(grid, "Features", "FeatureGrid01"),
+  entry(bento03, "Features", "Bento03"),
+  entry(featureTabs01, "Features", "FeatureTabs01"),
   entry(pricing, "Conversion", "Pricing01"),
   entry(signIn01, "Auth", "SignIn01"),
   entry(chartCard01, "Application", "ChartCard01"),
@@ -71,6 +84,9 @@ export const blocks = [
   entry(bento01, "Features", "Bento01"),
   entry(stats01, "Social proof", "Stats01"),
   entry(hero03, "Hero", "Hero03"),
+  entry(hero05, "Hero", "Hero05"),
+  entry(hero06, "Hero", "Hero06"),
+  entry(hero07, "Hero", "Hero07"),
   entry(pricing02, "Conversion", "Pricing02"),
   entry(testimonials02, "Social proof", "Testimonials02"),
   entry(navbar02, "Navigation", "Navbar02"),
@@ -81,6 +97,8 @@ export const blocks = [
   entry(dataTable01, "Application", "DataTable01"),
   entry(featureGrid02, "Features", "FeatureGrid02"),
   entry(bento02, "Features", "Bento02"),
+  entry(featureSplit03, "Features", "FeatureSplit03"),
+  entry(bento04, "Features", "Bento04"),
   entry(featureSplit02, "Features", "FeatureSplit02"),
   entry(cta02, "Conversion", "Cta02"),
   entry(split, "Features", "FeatureSplit01"),

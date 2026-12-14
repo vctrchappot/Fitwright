@@ -166,7 +166,10 @@ outputs.set(
 
 for (const [file, content] of outputs) {
   const rel = relative(root, file)
-  const current = existsSync(file) ? readFileSync(file, "utf8") : null
+  // Git may check files out with CRLF on Windows; compare the text only.
+  const current = existsSync(file)
+    ? readFileSync(file, "utf8").replaceAll("\r\n", "\n")
+    : null
   if (current === content) continue
   if (check) {
     fail(`${rel} is out of date. Run \`pnpm themes:build\`.`)

@@ -2,16 +2,27 @@ import { test, expect } from "@playwright/test"
 import { presets } from "../registry/themes/presets.mjs"
 import { audit, capture } from "./review.mjs"
 
+const blocks = [
+  "navbar-02",
+  "feature-grid-02",
+  "bento-02",
+  "feature-split-02",
+  "hero-04",
+  "hero-05",
+  "hero-06",
+  "hero-07",
+  "hero-08",
+  "bento-03",
+  "bento-04",
+  "feature-split-03",
+  "feature-tabs-01",
+]
+
 for (const mode of ["light", "dark"]) {
-  test(`marketing variants ${mode}`, async ({ page }, info) => {
-    await page.emulateMedia({ colorScheme: mode })
-    for (const { name } of presets) {
-      for (const block of [
-        "navbar-02",
-        "feature-grid-02",
-        "bento-02",
-        "feature-split-02",
-      ]) {
+  for (const block of blocks) {
+    test(`${block} ${mode}`, async ({ page }, info) => {
+      await page.emulateMedia({ colorScheme: mode })
+      for (const { name } of presets) {
         await page.goto(`/preview/${block}?preset=${name}`)
         if (block === "navbar-02") {
           const menu = page.getByRole("button", { name: "Menu" })
@@ -40,9 +51,23 @@ for (const mode of ["light", "dark"]) {
           await expect(sample).toContainText("09:38 UTC")
           expect(await panel.evaluate((node) => node.offsetHeight)).toBe(height)
         }
+        if (block === "feature-tabs-01") {
+          const alerts = page.getByRole("tab", {
+            name: /Alert the right person/,
+          })
+          await page.getByRole("tab", { name: /Check from everywhere/ }).focus()
+          // shadcn's Tabs keeps Base UI horizontal, so arrows move left/right.
+          await page.keyboard.press("ArrowRight")
+          await expect(alerts).toBeFocused()
+          await page.keyboard.press("Enter")
+          await expect(alerts).toHaveAttribute("aria-selected", "true")
+          await expect(
+            page.getByRole("tabpanel", { name: /Alert the right person/ })
+          ).toContainText("Jonas Keller")
+        }
         await audit(page, info, block + "-" + name)
         await capture(info, block + "-" + name, page.locator("[data-preset]"))
       }
-    }
-  })
+    })
+  }
 }

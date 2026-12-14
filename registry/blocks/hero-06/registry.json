@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "hero-06",
+      "type": "registry:block",
+      "title": "Developer hero",
+      "description": "Speak to engineers with an install command, docs link and a terminal window running the product.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/reveal",
+        "@fitwright/section-header",
+        "@fitwright/backdrop",
+        "@fitwright/product-frame",
+        "@fitwright/micro-ui",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "hero-06.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/hero-06/hero-06.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}
