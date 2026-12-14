@@ -1,3 +1,7 @@
+import navbar02 from "@/registry/blocks/navbar-02/registry.json"
+import featureGrid02 from "@/registry/blocks/feature-grid-02/registry.json"
+import bento02 from "@/registry/blocks/bento-02/registry.json"
+import featureSplit02 from "@/registry/blocks/feature-split-02/registry.json"
 import hero03 from "@/registry/blocks/hero-03/registry.json"
 import pricing02 from "@/registry/blocks/pricing-02/registry.json"
 import testimonials02 from "@/registry/blocks/testimonials-02/registry.json"
@@ -45,6 +49,10 @@ export const blocks = [
   entry(hero03, "Hero", "Hero03"),
   entry(pricing02, "Conversion", "Pricing02"),
   entry(testimonials02, "Social proof", "Testimonials02"),
+  entry(navbar02, "Navigation", "Navbar02"),
+  entry(featureGrid02, "Features", "FeatureGrid02"),
+  entry(bento02, "Features", "Bento02"),
+  entry(featureSplit02, "Features", "FeatureSplit02"),
   entry(cta02, "Conversion", "Cta02"),
   entry(split, "Features", "FeatureSplit01"),
   entry(stories, "Social proof", "Testimonials01"),

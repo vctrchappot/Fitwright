@@ -70,10 +70,16 @@ export function Gallery({ items }: { items: Item[] }) {
                 title={i.title}
                 thumbnail
                 width={
-                  i.name === "hero-01" || i.name === "bento-01"
+                  [
+                    "hero-01",
+                    "bento-01",
+                    "bento-02",
+                    "feature-grid-02",
+                  ].includes(i.name)
                     ? 1200
                     : [
                           "navbar-01",
+                          "navbar-02",
                           "footer-01",
                           "logo-cloud-01",
                           "stats-01",
@@ -107,7 +113,7 @@ export function Gallery({ items }: { items: Item[] }) {
           </article>
         ))}
         {visible.length === items.length && (
-          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 xl:p-8">
+          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 lg:col-span-3 lg:items-center lg:text-center xl:p-8">
             <p className="font-mono text-xs tracking-label text-primary uppercase">
               Templates
             </p>

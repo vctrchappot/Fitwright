@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "navbar-02",
+      "type": "registry:block",
+      "title": "Collapsible navigation",
+      "description": "Frame a product wordmark, links and action in a bordered bar with an expandable mobile menu.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "navbar-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/navbar-02/navbar-02.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

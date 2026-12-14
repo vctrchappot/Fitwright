@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-grid-02",
+      "type": "registry:block",
+      "title": "Icon feature grid",
+      "description": "Summarise a set of product capabilities in a compact grid with icons and shared borders.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "feature-grid-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-grid-02/feature-grid-02.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "bento-02",
+      "type": "registry:block",
+      "title": "Network coverage bento",
+      "description": "Explain coverage, latency and uptime with three replaceable illustrations.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header"
+      ],
+      "files": [
+        {
+          "path": "bento-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/bento-02/bento-02.tsx"
+        }
+      ]
+    }
+  ]
+}

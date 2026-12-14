@@ -117,6 +117,20 @@ export default function Page() {
 }
 EOF
 
+step "Install and compose the alternate marketing blocks"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/navbar-02 @fitwright/feature-grid-02 @fitwright/bento-02 @fitwright/feature-split-02 -y)
+mkdir -p "$APP/app/features"
+cat > "$APP/app/features/page.tsx" <<'EOF'
+import { Navbar02 } from "@/components/fitwright/navbar-02/navbar-02"
+import { FeatureGrid02 } from "@/components/fitwright/feature-grid-02/feature-grid-02"
+import { Bento02 } from "@/components/fitwright/bento-02/bento-02"
+import { FeatureSplit02 } from "@/components/fitwright/feature-split-02/feature-split-02"
+
+export default function Page() {
+  return <><Navbar02 /><main><FeatureGrid02 /><Bento02 /><FeatureSplit02 /></main></>
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"

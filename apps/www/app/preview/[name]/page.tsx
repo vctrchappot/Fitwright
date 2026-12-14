@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation"
 
+import { Navbar02 } from "@/registry/blocks/navbar-02/navbar-02"
+import { FeatureGrid02 } from "@/registry/blocks/feature-grid-02/feature-grid-02"
+import { Bento02 } from "@/registry/blocks/bento-02/bento-02"
+import { FeatureSplit02 } from "@/registry/blocks/feature-split-02/feature-split-02"
 import { Hero03 } from "@/registry/blocks/hero-03/hero-03"
 import { Pricing02 } from "@/registry/blocks/pricing-02/pricing-02"
 import { Testimonials02 } from "@/registry/blocks/testimonials-02/testimonials-02"
@@ -35,6 +39,22 @@ const examples = new Map([
       }}
     />,
   ],
+  [
+    "navbar-02",
+    <Navbar02
+      key="navbar-02"
+      brand={{ label: "Relayline", href: "/demo" }}
+      links={[
+        { label: "Features", href: "/preview/feature-grid-02" },
+        { label: "Coverage", href: "/preview/bento-02" },
+        { label: "Updates", href: "/preview/feature-split-02" },
+      ]}
+      action={{ label: "Pricing", href: "/preview/pricing-page" }}
+    />,
+  ],
+  ["feature-grid-02", <FeatureGrid02 key="feature-grid-02" />],
+  ["bento-02", <Bento02 key="bento-02" />],
+  ["feature-split-02", <FeatureSplit02 key="feature-split-02" />],
   ["hero-03", <Hero03 key="hero-03" />],
   [
     "pricing-02",

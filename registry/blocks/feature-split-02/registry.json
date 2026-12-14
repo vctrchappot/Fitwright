@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "feature-split-02",
+      "type": "registry:block",
+      "title": "Incident update switcher",
+      "description": "Let visitors switch between three stages of a sample incident beside a product benefit.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/section-header",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "feature-split-02.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/feature-split-02/feature-split-02.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}
