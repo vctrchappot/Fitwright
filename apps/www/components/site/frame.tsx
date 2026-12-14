@@ -46,7 +46,11 @@ export function Frame({
     }
   }, [])
   const h =
-    thumbnail && (name.endsWith("-landing") || name === "pricing-page")
+    thumbnail &&
+    (name.endsWith("-landing") ||
+      name === "pricing-page" ||
+      name === "dashboard" ||
+      name === "sidebar-01")
       ? Math.min(height, 900)
       : height
   return (

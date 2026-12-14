@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "dashboard",
+      "type": "registry:block",
+      "title": "Monitoring dashboard",
+      "description": "Explore a day of uptime and latency data, filter endpoints and download a report.",
+      "registryDependencies": [
+        "@fitwright/sidebar-01",
+        "@fitwright/page-header-01",
+        "@fitwright/kpi-row-01",
+        "@fitwright/chart-card-01",
+        "@fitwright/data-table-01",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "dashboard.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/dashboard/dashboard.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

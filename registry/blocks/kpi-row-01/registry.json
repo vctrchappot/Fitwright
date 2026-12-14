@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "kpi-row-01",
+      "type": "registry:block",
+      "title": "Metric strip",
+      "description": "Compare three key figures with trend lines and supporting context.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "kpi-row-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/kpi-row-01/kpi-row-01.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

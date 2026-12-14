@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "page-header-01",
+      "type": "registry:block",
+      "title": "Page header",
+      "description": "Set the page title, reporting window and actions above a workspace.",
+      "registryDependencies": [
+        "@fitwright/section-shell"
+      ],
+      "files": [
+        {
+          "path": "page-header-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/page-header-01/page-header-01.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
       "name": "feature-grid-01",
       "type": "registry:block",
       "title": "Illustrated feature grid",
-      "description": "Explain a process in parallel columns with replaceable line illustrations.",
+      "description": "Explain a process in parallel columns with replaceable product previews.",
       "registryDependencies": [
         "@fitwright/section-shell",
         "@fitwright/section-header"

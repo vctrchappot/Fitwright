@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "chart-card-01",
+      "type": "registry:block",
+      "title": "Response time chart",
+      "description": "Switch between median and P95 response times, inspect individual readings and expand the data.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "chart-card-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/chart-card-01/chart-card-01.tsx"
+        }
+      ]
+    }
+  ]
+}

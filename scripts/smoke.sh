@@ -149,6 +149,17 @@ export default function Page() {
 }
 EOF
 
+step "Install the dashboard and its five application blocks"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/dashboard -y)
+mkdir -p "$APP/app/dashboard"
+cat > "$APP/app/dashboard/page.tsx" <<'EOF'
+import { Dashboard } from "@/components/fitwright/dashboard/dashboard"
+
+export default function Page() {
+  return <Dashboard />
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"

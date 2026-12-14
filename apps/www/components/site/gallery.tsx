@@ -7,6 +7,25 @@ import type { Item } from "@/lib/catalog"
 import { CopyButton } from "./copy"
 import { Frame } from "./frame"
 
+// Size the live examples by composition so compact controls stay legible.
+const previewWidths: Record<string, number> = {
+  "page-header-01": 540,
+  "navbar-01": 540,
+  "navbar-02": 540,
+  "footer-01": 540,
+  "logo-cloud-01": 540,
+  "stats-01": 540,
+  "chart-card-01": 760,
+  "kpi-row-01": 780,
+  "sidebar-01": 1280,
+  "sign-up-01": 1200,
+  "hero-01": 1200,
+  "bento-01": 1200,
+  "bento-02": 1200,
+  "feature-grid-02": 1200,
+  "data-table-01": 860,
+}
+
 export function Gallery({ items }: { items: Item[] }) {
   const [query, setQuery] = useState("")
   const [category, setCategory] = useState("All blocks")
@@ -20,23 +39,25 @@ export function Gallery({ items }: { items: Item[] }) {
   )
   return (
     <>
-      <div className="mb-6 flex flex-col-reverse justify-between gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="mb-6 flex flex-col-reverse justify-between gap-4 border-t pt-6 xl:flex-row xl:items-center">
+        <div className="flex flex-wrap gap-1">
           {["All blocks", ...new Set(items.map((i) => i.category))].map(
             (label) => (
               <button
                 key={label}
                 aria-pressed={label === category}
                 onClick={() => setCategory(label)}
-                className="flex h-9 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background"
+                className="flex h-9 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted aria-pressed:bg-foreground aria-pressed:text-background sm:px-2.5"
               >
-                {label === "All blocks" && <LayoutGrid className="size-4" />}
+                {label === "All blocks" && (
+                  <LayoutGrid className="hidden size-4 sm:block" />
+                )}
                 {label}
               </button>
             )
           )}
         </div>
-        <div className="flex h-10 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring lg:w-60">
+        <div className="flex h-10 items-center gap-2 rounded-lg border px-3 text-sm text-muted-foreground focus-within:ring-2 focus-within:ring-ring xl:w-52">
           <Search className="size-4" />
           <input
             type="search"
@@ -53,46 +74,28 @@ export function Gallery({ items }: { items: Item[] }) {
           )}
         </div>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div className="grid gap-x-6 gap-y-8 md:grid-cols-2 lg:gap-x-8 lg:gap-y-10">
         {items.map((i) => (
           <article
             hidden={!visible.includes(i)}
             key={i.name}
-            className="group relative min-w-0 rounded-xl border transition-colors hover:border-primary/60"
+            className="group relative min-w-0 rounded-xl"
           >
             <div
               inert
               aria-hidden="true"
-              className="gallery-canvas pointer-events-none flex aspect-[1.55] items-center overflow-hidden rounded-t-xl border-b px-[7%]"
+              className="gallery-canvas pointer-events-none flex aspect-[1.55] items-center overflow-hidden rounded-xl border px-[4%] transition-colors group-hover:border-primary/50"
             >
               <Frame
                 name={i.name}
                 title={i.title}
                 thumbnail
-                width={
-                  [
-                    "sign-up-01",
-                    "hero-01",
-                    "bento-01",
-                    "bento-02",
-                    "feature-grid-02",
-                  ].includes(i.name)
-                    ? 1200
-                    : [
-                          "navbar-01",
-                          "navbar-02",
-                          "footer-01",
-                          "logo-cloud-01",
-                          "stats-01",
-                        ].includes(i.name)
-                      ? 540
-                      : 1120
-                }
+                width={previewWidths[i.name] ?? 1120}
               />
             </div>
-            <div className="flex items-center justify-between gap-2 py-4 pr-4 pl-5">
+            <div className="flex items-center justify-between gap-2 pt-3">
               <div>
-                <h2 className="font-medium tracking-copy">
+                <h2 className="font-semibold tracking-copy">
                   <Link
                     className="flex items-center gap-2 group-hover:text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2"
                     href={i.path}
@@ -101,8 +104,8 @@ export function Gallery({ items }: { items: Item[] }) {
                     <ArrowUpRight className="size-4 opacity-0 group-hover:opacity-100" />
                   </Link>
                 </h2>
-                <p className="mt-1 font-mono text-xs text-muted-foreground">
-                  {i.name}
+                <p className="mt-0.5 text-sm tracking-copy text-muted-foreground">
+                  {i.category} · {i.name}
                 </p>
               </div>
               <CopyButton
@@ -114,7 +117,7 @@ export function Gallery({ items }: { items: Item[] }) {
           </article>
         ))}
         {visible.length === items.length && (
-          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 lg:col-span-1 xl:p-8">
+          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 md:col-span-2 md:items-center md:py-12">
             <p className="font-mono text-xs tracking-label text-primary uppercase">
               Templates
             </p>

@@ -7,6 +7,10 @@ import { usePathname } from "next/navigation"
 
 export function Header() {
   const path = usePathname()
+  const template =
+    path.endsWith("-landing") ||
+    path === "/blocks/dashboard" ||
+    path === "/blocks/pricing-page"
   const { resolvedTheme, setTheme } = useTheme()
   return (
     <header className="border-b">
@@ -32,10 +36,8 @@ export function Header() {
           }).map(([label, href]) => {
             const active =
               href === path ||
-              (href === "/" &&
-                path.startsWith("/blocks") &&
-                !path.endsWith("-landing")) ||
-              (href === "/templates" && path.endsWith("-landing"))
+              (href === "/" && path.startsWith("/blocks") && !template) ||
+              (href === "/templates" && template)
             return (
               <Link
                 key={href}

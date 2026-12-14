@@ -94,14 +94,14 @@ export function Pricing01({
             <article
               key={name}
               data-featured={!!badge}
-              className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground data-[featured=true]:border-primary sm:p-6 md:p-5 lg:gap-6 lg:p-8"
+              className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground data-[featured=true]:border-primary/60 data-[featured=true]:bg-linear-to-b data-[featured=true]:from-primary/5 data-[featured=true]:to-card sm:p-6 md:p-5 lg:gap-6 lg:p-8"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-h-9 flex-wrap items-center justify-between gap-2">
                 <h3 className="font-heading text-xl font-semibold tracking-heading">
                   {name}
                 </h3>
                 {badge && (
-                  <span className="rounded-md bg-primary px-2 py-1 font-mono text-xs text-primary-foreground">
+                  <span className="rounded-md border border-primary/20 bg-card px-2 py-1 text-xs font-medium tracking-copy text-primary">
                     {badge}
                   </span>
                 )}

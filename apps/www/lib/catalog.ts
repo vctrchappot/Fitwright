@@ -1,3 +1,9 @@
+import sidebar01 from "@/registry/blocks/sidebar-01/registry.json"
+import pageHeader01 from "@/registry/blocks/page-header-01/registry.json"
+import kpiRow01 from "@/registry/blocks/kpi-row-01/registry.json"
+import chartCard01 from "@/registry/blocks/chart-card-01/registry.json"
+import dataTable01 from "@/registry/blocks/data-table-01/registry.json"
+import dashboard from "@/registry/blocks/dashboard/registry.json"
 import signIn01 from "@/registry/blocks/sign-in-01/registry.json"
 import signUp01 from "@/registry/blocks/sign-up-01/registry.json"
 import navbar02 from "@/registry/blocks/navbar-02/registry.json"
@@ -43,10 +49,12 @@ function entry(chunk: typeof hero, category: string, component: string) {
 
 export const blocks = [
   entry(hero, "Hero", "Hero01"),
+  entry(signUp01, "Auth", "SignUp01"),
   entry(grid, "Features", "FeatureGrid01"),
   entry(pricing, "Conversion", "Pricing01"),
   entry(signIn01, "Auth", "SignIn01"),
-  entry(signUp01, "Auth", "SignUp01"),
+  entry(chartCard01, "Application", "ChartCard01"),
+  entry(sidebar01, "Application", "Sidebar01"),
   entry(hero02, "Hero", "Hero02"),
   entry(bento01, "Features", "Bento01"),
   entry(stats01, "Social proof", "Stats01"),
@@ -54,6 +62,9 @@ export const blocks = [
   entry(pricing02, "Conversion", "Pricing02"),
   entry(testimonials02, "Social proof", "Testimonials02"),
   entry(navbar02, "Navigation", "Navbar02"),
+  entry(pageHeader01, "Application", "PageHeader01"),
+  entry(kpiRow01, "Application", "KpiRow01"),
+  entry(dataTable01, "Application", "DataTable01"),
   entry(featureGrid02, "Features", "FeatureGrid02"),
   entry(bento02, "Features", "Bento02"),
   entry(featureSplit02, "Features", "FeatureSplit02"),
@@ -68,6 +79,7 @@ export const blocks = [
 ]
 export const template = entry(landing, "Template", "SaasLanding")
 export const templates = [
+  entry(dashboard, "Template", "Dashboard"),
   template,
   entry(pricingPage, "Template", "PricingPage"),
   entry(serviceLanding, "Template", "ServiceLanding"),

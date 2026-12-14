@@ -16,6 +16,7 @@ export default function Docs() {
           className="mb-10 flex flex-wrap gap-4 text-sm text-muted-foreground lg:sticky lg:top-12 lg:flex-col lg:self-start"
         >
           <a href="#setup">Getting started</a>
+          <a href="#dashboard">Dashboard</a>
           <a href="#auth">Account forms</a>
           <a href="#order">Page order</a>
           <a href="#pairing">Pairing blocks</a>
@@ -73,6 +74,17 @@ export default function Docs() {
             pricing before publishing. Connect the navigation and closing action
             to your own signup flow.
           </p>
+          <h2 id="dashboard">Dashboard</h2>
+          <p>
+            The <Link href="/blocks/dashboard">monitoring dashboard</Link>{" "}
+            combines a sidebar, page header, metrics, chart and table. Replace
+            the sample data through <code>metrics</code>, <code>chart</code> and{" "}
+            <code>monitors</code>. The report exports all monitors as JSON.
+          </p>
+          <Snippet
+            value="pnpm dlx shadcn add @fitwright/dashboard"
+            label="Copy dashboard command"
+          />
           <h2 id="auth">Account forms</h2>
           <p>
             Use <Link href="/blocks/sign-in-01">Sign in</Link> at{" "}

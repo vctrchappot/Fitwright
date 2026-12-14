@@ -1,5 +1,11 @@
 import { notFound } from "next/navigation"
 
+import { Sidebar01 } from "@/registry/blocks/sidebar-01/sidebar-01"
+import { PageHeader01 } from "@/registry/blocks/page-header-01/page-header-01"
+import { KpiRow01 } from "@/registry/blocks/kpi-row-01/kpi-row-01"
+import { ChartCard01 } from "@/registry/blocks/chart-card-01/chart-card-01"
+import { DataTable01 } from "@/registry/blocks/data-table-01/data-table-01"
+import { Dashboard } from "@/registry/blocks/dashboard/dashboard"
 import { SignIn01 } from "@/registry/blocks/sign-in-01/sign-in-01"
 import { SignUp01 } from "@/registry/blocks/sign-up-01/sign-up-01"
 import { Navbar02 } from "@/registry/blocks/navbar-02/navbar-02"
@@ -31,6 +37,20 @@ import { presets } from "@/lib/presets"
 export const metadata = { robots: { index: false } }
 
 const examples = new Map([
+  ["dashboard", <Dashboard key="dashboard" />],
+  ["data-table-01", <DataTable01 key="data-table-01" />],
+  ["chart-card-01", <ChartCard01 key="chart-card-01" />],
+  ["kpi-row-01", <KpiRow01 key="kpi-row-01" />],
+  ["page-header-01", <PageHeader01 key="page-header-01" />],
+  [
+    "sidebar-01",
+    <Sidebar01 key="nav-app">
+      <PageHeader01 />
+      <KpiRow01 />
+      <ChartCard01 />
+      <DataTable01 />
+    </Sidebar01>,
+  ],
   [
     "hero-02",
     <Hero02

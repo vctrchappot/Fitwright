@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Workspace sidebar",
+      "description": "A collapsible navigation rail with an account summary, mobile menu and a slot for page content.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "sidebar-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/sidebar-01/sidebar-01.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

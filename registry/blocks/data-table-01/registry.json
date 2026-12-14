@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "data-table-01",
+      "type": "registry:block",
+      "title": "Monitor table",
+      "description": "Search endpoints by name or host and sort them by response time.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "input",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "data-table-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/data-table-01/data-table-01.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

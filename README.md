@@ -20,6 +20,14 @@ pnpm check    # validate, typecheck, lint, build, run browser checks and test a 
 
 See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
+## Dashboard
+
+After installing a preset, run `pnpm dlx shadcn add @fitwright/dashboard`.
+Render `Dashboard` and replace the example metrics, chart series and monitors
+with your data. Supply ordered chart labels and one non-negative reading
+per label for each series. The JSON report exports all monitors, including
+rows hidden by the current search. Override `header.actions` to change it.
+
 ## Account forms
 
 Install a preset and run `pnpm dlx shadcn add @fitwright/sign-in-01 @fitwright/sign-up-01`.

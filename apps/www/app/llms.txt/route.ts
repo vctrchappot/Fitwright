@@ -8,7 +8,7 @@ export function GET(request: Request) {
   return new Response(
     `# Fitwright
 
-> Editable React 19 marketing and authentication blocks for Tailwind CSS v4 and shadcn Base UI.
+> Editable React 19 marketing, application and authentication blocks for Tailwind CSS v4 and shadcn Base UI.
 
 ## Setup
 - [Installation and usage](${origin}/docs)
@@ -24,6 +24,9 @@ ${presets.map((p) => `- pnpm dlx shadcn add @fitwright/preset-${p.name} — ${p.
 
 ## Blocks and templates
 ${catalog.map((i) => `- [${i.name}](${origin}${i.path}) — ${i.description} [Registry item](${origin}${i.source})\n  ${i.command}`).join("\n")}
+
+## Dashboard
+Install dashboard for the full monitoring workspace. Pass real data into metrics, chart and monitors. The sample export contains the entire monitor list. For a custom page, wrap page-header-01, kpi-row-01, chart-card-01 and data-table-01 in sidebar-01.
 
 ## Authentication
 Use sign-in-01 and sign-up-01 on /signin and /signup. Without an action they only preview the interface. Provide a POST endpoint or React form action and handle authentication in your app.
