@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation"
 
+import { SignIn01 } from "@/registry/blocks/sign-in-01/sign-in-01"
+import { SignUp01 } from "@/registry/blocks/sign-up-01/sign-up-01"
 import { Navbar02 } from "@/registry/blocks/navbar-02/navbar-02"
 import { FeatureGrid02 } from "@/registry/blocks/feature-grid-02/feature-grid-02"
 import { Bento02 } from "@/registry/blocks/bento-02/bento-02"
@@ -140,14 +142,27 @@ export default async function Example({
   params: Promise<{ name: string }>
   searchParams: Promise<{ preset?: string }>
 }) {
-  const example = examples.get((await params).name)
-  if (!example) notFound()
+  const { name } = await params
   const { preset } = await searchParams
-  return (
-    <div
-      data-preset={presets.find((p) => p.name === preset)?.name ?? "default"}
-    >
-      {example}
-    </div>
-  )
+  const theme = presets.find((p) => p.name === preset)?.name ?? "default"
+  const example =
+    name === "sign-in-01" ? (
+      <SignIn01
+        alternate={{
+          label: "Create an account",
+          href: `/preview/sign-up-01?preset=${theme}`,
+        }}
+      />
+    ) : name === "sign-up-01" ? (
+      <SignUp01
+        alternate={{
+          label: "Sign in",
+          href: `/preview/sign-in-01?preset=${theme}`,
+        }}
+      />
+    ) : (
+      examples.get(name)
+    )
+  if (!example) notFound()
+  return <div data-preset={theme}>{example}</div>
 }

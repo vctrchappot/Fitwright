@@ -5,7 +5,9 @@
   "description": "Source of truth for Fitwright blocks. Built to JSON by `pnpm registry:build`.",
   "devDependencies": {
     "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "lucide-react": "^1.91.0",
-    "react": "catalog:"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   }
 }

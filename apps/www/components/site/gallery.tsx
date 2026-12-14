@@ -71,6 +71,7 @@ export function Gallery({ items }: { items: Item[] }) {
                 thumbnail
                 width={
                   [
+                    "sign-up-01",
                     "hero-01",
                     "bento-01",
                     "bento-02",
@@ -113,7 +114,7 @@ export function Gallery({ items }: { items: Item[] }) {
           </article>
         ))}
         {visible.length === items.length && (
-          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 lg:col-span-3 lg:items-center lg:text-center xl:p-8">
+          <div className="flex flex-col items-start justify-center gap-4 rounded-xl border bg-muted/40 p-6 lg:col-span-1 xl:p-8">
             <p className="font-mono text-xs tracking-label text-primary uppercase">
               Templates
             </p>

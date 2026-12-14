@@ -3,7 +3,7 @@ import { Header } from "@/components/site/header"
 import { Gallery } from "@/components/site/gallery"
 import { Blueprint } from "@/components/site/blueprint"
 
-export const metadata = { title: "Marketing blocks · Fitwright" }
+export const metadata = { title: "React blocks · Fitwright" }
 export default function Home() {
   return (
     <>
@@ -16,11 +16,11 @@ export default function Home() {
               blocks
             </p>
             <h1 className="font-heading text-4xl font-semibold tracking-heading sm:text-5xl lg:text-6xl">
-              Marketing blocks
+              React blocks
             </h1>
             <p className="mt-4 max-w-lg leading-relaxed tracking-copy text-pretty text-muted-foreground sm:text-lg">
-              Responsive sections for React and shadcn/ui. Install the source,
-              swap the content and make it yours.
+              Marketing sections and auth forms for React and shadcn/ui. Install
+              the source, swap the content and make it yours.
             </p>
           </div>
           <Blueprint />

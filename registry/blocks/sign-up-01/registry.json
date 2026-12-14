@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "sign-up-01",
+      "type": "registry:block",
+      "title": "Sign up",
+      "description": "A registration form with a configurable password rule and an illustrated product panel.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/account-form"
+      ],
+      "files": [
+        {
+          "path": "sign-up-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/sign-up-01/sign-up-01.tsx"
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ export default function Docs() {
           className="mb-10 flex flex-wrap gap-4 text-sm text-muted-foreground lg:sticky lg:top-12 lg:flex-col lg:self-start"
         >
           <a href="#setup">Getting started</a>
+          <a href="#auth">Account forms</a>
           <a href="#order">Page order</a>
           <a href="#pairing">Pairing blocks</a>
           <a href="#styling">Styling</a>
@@ -71,6 +72,25 @@ export default function Docs() {
             Replace the fictional customer names, logos, testimonials and
             pricing before publishing. Connect the navigation and closing action
             to your own signup flow.
+          </p>
+          <h2 id="auth">Account forms</h2>
+          <p>
+            Use <Link href="/blocks/sign-in-01">Sign in</Link> at{" "}
+            <code>/signin</code> and{" "}
+            <Link href="/blocks/sign-up-01">Sign up</Link> at{" "}
+            <code>/signup</code>. The forms run in preview mode until you
+            provide an <code>action</code>.
+          </p>
+          <Snippet
+            value="pnpm dlx shadcn add @fitwright/sign-in-01 @fitwright/sign-up-01"
+            label="Copy account forms command"
+          />
+          <p>
+            Pass a POST endpoint or React form action to receive{" "}
+            <code>email</code> and <code>password</code>. Your app handles
+            validation, accounts and sessions. Match <code>passwordRule</code>{" "}
+            to your registration policy and set <code>recovery</code> if you
+            offer password resets.
           </p>
           <h2 id="order">Page order</h2>
           <p>

@@ -8,7 +8,7 @@ export function GET(request: Request) {
   return new Response(
     `# Fitwright
 
-> Editable React 19 marketing blocks for Tailwind CSS v4 and shadcn Base UI.
+> Editable React 19 marketing and authentication blocks for Tailwind CSS v4 and shadcn Base UI.
 
 ## Setup
 - [Installation and usage](${origin}/docs)
@@ -24,6 +24,9 @@ ${presets.map((p) => `- pnpm dlx shadcn add @fitwright/preset-${p.name} — ${p.
 
 ## Blocks and templates
 ${catalog.map((i) => `- [${i.name}](${origin}${i.path}) — ${i.description} [Registry item](${origin}${i.source})\n  ${i.command}`).join("\n")}
+
+## Authentication
+Use sign-in-01 and sign-up-01 on /signin and /signup. Without an action they only preview the interface. Provide a POST endpoint or React form action and handle authentication in your app.
 
 ## Composition
 Use saas-landing for a software product, service-landing for a studio or pricing-page for a usage-based plan finder. For a features page, navbar-02 links to feature-grid-02, bento-02 and feature-split-02 by default. Replace the example contact address and figures. Place the navbar before main and the footer after it. Use one hero with an h1. Match the navigation and action hrefs to section IDs on the page.

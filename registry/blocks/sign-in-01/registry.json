@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "sign-in-01",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "A centred email and password form with optional recovery link and a link to registration.",
+      "registryDependencies": [
+        "@fitwright/section-shell",
+        "@fitwright/account-form"
+      ],
+      "files": [
+        {
+          "path": "sign-in-01.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/sign-in-01/sign-in-01.tsx"
+        }
+      ]
+    }
+  ]
+}

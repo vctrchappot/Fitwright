@@ -131,6 +131,24 @@ export default function Page() {
 }
 EOF
 
+step "Install both account forms with their shared fields"
+(cd "$APP" && fresh "$SHADCN" add @fitwright/sign-in-01 @fitwright/sign-up-01 -y)
+mkdir -p "$APP/app/signin" "$APP/app/signup"
+cat > "$APP/app/signin/page.tsx" <<'EOF'
+import { SignIn01 } from "@/components/fitwright/sign-in-01/sign-in-01"
+
+export default function Page() {
+  return <SignIn01 />
+}
+EOF
+cat > "$APP/app/signup/page.tsx" <<'EOF'
+import { SignUp01 } from "@/components/fitwright/sign-up-01/sign-up-01"
+
+export default function Page() {
+  return <SignUp01 />
+}
+EOF
+
 step "Render it"
 BLOCK_FILE="$APP/components/fitwright/hero-01/hero-01.tsx"
 expect "$BLOCK_FILE" "@/components/fitwright/section-shell/section-shell" "section shell import rewritten"

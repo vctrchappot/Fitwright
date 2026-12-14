@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "account-form",
+      "type": "registry:component",
+      "title": "Account form",
+      "description": "Shared email and password fields with password visibility, pending state and a local preview.",
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "account-form.tsx",
+          "type": "registry:component",
+          "target": "@components/fitwright/account-form/account-form.tsx"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    }
+  ]
+}

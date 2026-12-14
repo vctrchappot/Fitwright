@@ -6,6 +6,7 @@
     "themes/preset-default/registry.json",
     "themes/preset-geist/registry.json",
     "themes/preset-system/registry.json",
+    "blocks/account-form/registry.json",
     "blocks/bento-01/registry.json",
     "blocks/bento-02/registry.json",
     "blocks/cta-01/registry.json",
@@ -30,6 +31,8 @@
     "blocks/section-header/registry.json",
     "blocks/section-shell/registry.json",
     "blocks/service-landing/registry.json",
+    "blocks/sign-in-01/registry.json",
+    "blocks/sign-up-01/registry.json",
     "blocks/stats-01/registry.json",
     "blocks/testimonials-01/registry.json",
     "blocks/testimonials-02/registry.json"

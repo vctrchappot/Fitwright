@@ -20,6 +20,17 @@ pnpm check    # validate, typecheck, lint, build, run browser checks and test a 
 
 See [AGENTS.md](AGENTS.md) for the layout and the rules every block follows.
 
+## Account forms
+
+Install a preset and run `pnpm dlx shadcn add @fitwright/sign-in-01 @fitwright/sign-up-01`.
+Render `SignIn01` at `/signin` and `SignUp01` at `/signup`, or set `alternate` on each to
+change the links. Both run locally in preview mode until you pass an `action`.
+
+Supply a POST endpoint or React form action that accepts `email` and `password`.
+Connect your authentication provider and handle validation and sessions in your app.
+Set `error` for a form-level message, `recovery` for an optional sign-in reset link,
+and `passwordRule` for the registration hint and minimum length (12 by default).
+
 ## Marketing blocks
 
 Open `/` or `/blocks` to search by name or filter by category.
